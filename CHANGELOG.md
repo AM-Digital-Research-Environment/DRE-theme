@@ -11,6 +11,8 @@ to create.
 
 ## [Unreleased]
 
+## [2.54.0] - 2026-11-30
+
 ### Added
 
 - **OpenAlex identifiers carry OpenAlex's own mark** instead of the generic link glyph, in the rail's *Same as* row and in *Identifiers & sources*. The mark is OpenAlex's favicon (public domain, via Wikimedia Commons), drawn in the text colour so it stays visible in dark mode. No record holds an OpenAlex id yet; the badges appear once the sync writes them.
@@ -848,7 +850,8 @@ were also checked in local compiled fixtures at mobile and desktop widths.
 Versions before 2.30.2 are documented in
 [GitHub Releases](https://github.com/AM-Digital-Research-Environment/DRE-theme/releases).
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.53.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.54.0...HEAD
+[2.54.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.53.0...v2.54.0
 [2.53.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.52.0...v2.53.0
 [2.52.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.51.0...v2.52.0
 [2.51.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.50.1...v2.51.0
