@@ -101,10 +101,16 @@ a canvas frozen in its initial palette.
 - `asset/css/dre-tokens-fallback.css` for CSS consumers;
 - `asset/css/dre-tokens-fallback.json` for JavaScript and configuration code.
 
+`npm run vendor:lint` copies both into each module's `scripts/lib/`.
+
 A module has two supported approaches:
 
-1. Load the fallback stylesheet before its own CSS and use bare
-   `var(--token-name)` calls.
+1. Load the fallback stylesheet with its own CSS and use bare
+   `var(--token-name)` calls. Every rule sits in the `dre-token-fallback`
+   cascade layer and the per-mode rules match `:root` only, so the live theme's
+   tokens win wherever it is present, in any load order: an unlayered
+   declaration beats a layered one, and `<body>` inherits rather than being
+   given a value of its own. DRE Visualizations serves it this way.
 2. Keep inline `var(--token-name, literal)` fallbacks and copy every literal from
    the generated JSON table.
 

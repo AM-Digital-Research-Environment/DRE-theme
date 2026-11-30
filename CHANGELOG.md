@@ -15,6 +15,10 @@ to create.
 
 - **OpenAlex identifiers carry OpenAlex's own mark** instead of the generic link glyph, in the rail's *Same as* row and in *Identifiers & sources*. The mark is OpenAlex's favicon (public domain, via Wikimedia Commons), drawn in the text colour so it stays visible in dark mode. No record holds an OpenAlex id yet; the badges appear once the sync writes them.
 
+### Changed
+
+- **The token fallback stylesheet can be served beside the theme safely.** `asset/css/dre-tokens-fallback.css`, the theme's tokens resolved for modules to use where the theme is absent, now sits in the `dre-token-fallback` cascade layer and sets its per-mode tokens on `:root` only. Served as it was, its `@media` dark rule outranked the theme's `:root` tokens, and its `[data-theme]` rules gave `<body>` a value of its own for `--ring-focus` and `--glow-sm`, which the theme sets on `:root` alone: an admin's brand colour would have lost to it. A probe on the live site found no token it overrides now, in light, dark or system mode. `npm run vendor:lint` also copies it into the modules, and DRE Visualizations serves it in place of its hand-kept dark aliases.
+
 ## [2.53.0] - 2026-11-25
 
 ### Changed

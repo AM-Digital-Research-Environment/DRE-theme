@@ -64,6 +64,13 @@ const artefacts = [
     to: ['scripts', 'lib', 'dre-tokens-fallback.json'],
     banner: '',
   },
+  // The same table as a layered stylesheet, for a module that serves it with
+  // its own and writes bare var(--token) (DRE Visualizations does).
+  {
+    from: join(ROOT, 'asset', 'css', 'dre-tokens-fallback.css'),
+    to: ['scripts', 'lib', 'dre-tokens-fallback.css'],
+    banner: '',
+  },
 ];
 
 const sha256 = (text) => createHash('sha256').update(text, 'utf8').digest('hex');
