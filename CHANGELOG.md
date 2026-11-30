@@ -19,6 +19,10 @@ to create.
 
 - **The token fallback stylesheet can be served beside the theme safely.** `asset/css/dre-tokens-fallback.css`, the theme's tokens resolved for modules to use where the theme is absent, now sits in the `dre-token-fallback` cascade layer and sets its per-mode tokens on `:root` only. Served as it was, its `@media` dark rule outranked the theme's `:root` tokens, and its `[data-theme]` rules gave `<body>` a value of its own for `--ring-focus` and `--glow-sm`, which the theme sets on `:root` alone: an admin's brand colour would have lost to it. A probe on the live site found no token it overrides now, in light, dark or system mode. `npm run vendor:lint` also copies it into the modules, and DRE Visualizations serves it in place of its hand-kept dark aliases.
 
+### Fixed
+
+- **The arrow on select menus follows dark mode** ([#69](https://github.com/AM-Digital-Research-Environment/DRE-theme/issues/69)). It was a fixed-blue image (`asset/img/arrow-down-blue.svg`, now removed) that stayed light-mode blue on dark fields, in the theme and in the modules alike. It is now drawn in the field's text colour, so it follows the colour scheme and the brand presets; in forced-colours mode the browser draws its own arrow.
+
 ## [2.53.0] - 2026-11-25
 
 ### Changed

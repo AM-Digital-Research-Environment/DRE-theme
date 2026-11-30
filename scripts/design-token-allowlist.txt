@@ -19,10 +19,10 @@ fontSize  asset/sass/components/navigation/_navigation.scss                     
 fontSize  asset/sass/components/pagination/_resources-pagination.scss             1
 fontSize  asset/sass/utilities/_accessibility.scss                                1
 
-# pxGeometry — 32 file(s), 189 finding(s)
+# pxGeometry — 32 file(s), 187 finding(s)
 pxGeometry  asset/sass/abstracts/variables/_breakpoints.scss                          5
 pxGeometry  asset/sass/abstracts/variables/_tokens.scss                               44
-pxGeometry  asset/sass/base/elements/_fields.scss                                     5
+pxGeometry  asset/sass/base/elements/_fields.scss                                     3
 pxGeometry  asset/sass/base/elements/_language-tag.scss                               9
 pxGeometry  asset/sass/base/elements/_media.scss                                      4
 pxGeometry  asset/sass/components/annotation/_annotation.scss                         2
