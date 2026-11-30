@@ -14,8 +14,11 @@
  * (1.32.1) is long fixed in production, but until 2.51.0 the theme's own
  * header moved `main` by about 0.15 on desktop browse and block pages. The
  * first nightly run on 2.51.0 (20 Nov 2026) had every surface under 0.1, the
- * media record closest at 0.098 (its linked-data section). Make it an `error`
- * after a week of clean nights (#45).
+ * media record closest at 0.098 (its linked-data section), but most nights
+ * since warned again on desktop: `main` shifted by about 0.157, page varying,
+ * not reproducible on a fast machine. lighthouse-live.mjs keeps the trace
+ * evidence of every run over the line (layoutShiftEvidence below); make it an
+ * `error` once that has found the cause and a week of nights is clean (#45).
  *
  * A surface marked `indexable: false` is noindex by design, so its SEO score is
  * not asserted. On every other surface an accidental noindex costs `is-crawlable`
@@ -114,4 +117,55 @@ export function summaryMarkdown(results, formFactor) {
         }
     }
     return lines.join('\n') + '\n';
+}
+
+/**
+ * What moved, from where to where, in a run whose layout shift went over the
+ * threshold (#45). The median report names the element that moved but not how
+ * far or from what state; the trace has both. Each LayoutShift event lists its
+ * moved nodes with their rect before and after ([x, y, width, height] in CSS
+ * pixels), and TraceElements maps the trace's node ids to selectors. The two
+ * screenshots around the largest shift show what collapsed or grew above it.
+ *
+ * @param {{traceEvents: object[]}} trace           artifacts.Trace
+ * @param {{nodeId: number, node: {selector?: string}}[]} traceElements artifacts.TraceElements
+ * @returns {{shifts: object[], before: string|null, after: string|null}}
+ *   shifts in time order (ms after navigation start), and the base64 JPEGs of
+ *   the last screenshot before and the first after the largest shift.
+ */
+export function layoutShiftEvidence(trace, traceElements = []) {
+    const events = trace?.traceEvents ?? [];
+    const selectors = new Map(traceElements.map(({ nodeId, node }) => [nodeId, node?.selector]));
+    const start = events.find(e => e.name === 'navigationStart' && e.args?.data?.isLoadingMainFrame)?.ts
+        ?? Math.min(...events.map(e => e.ts).filter(Number.isFinite));
+    const ms = ts => Math.round((ts - start) / 1000);
+    const shifts = events
+        .filter(e => e.name === 'LayoutShift' && e.args?.data?.weighted_score_delta > 0 && !e.args.data.had_recent_input)
+        .sort((a, b) => a.ts - b.ts)
+        .map(e => ({
+            ts: e.ts,
+            t: ms(e.ts),
+            score: Math.round(e.args.data.weighted_score_delta * 1000) / 1000,
+            nodes: (e.args.data.impacted_nodes ?? []).map(({ node_id: id, old_rect: from, new_rect: to }) => ({
+                selector: selectors.get(id) ?? `node ${id}`, from, to,
+            })),
+        }));
+    const largest = shifts.reduce((max, s) => (!max || s.score > max.score ? s : max), null);
+    const shots = events.filter(e => e.name === 'Screenshot' && e.args?.snapshot).sort((a, b) => a.ts - b.ts);
+    const before = largest ? shots.filter(e => e.ts < largest.ts).at(-1) : undefined;
+    const after = largest ? shots.find(e => e.ts >= largest.ts) : undefined;
+    return {
+        shifts: shifts.map(({ ts: _ts, ...rest }) => rest),
+        before: before?.args.snapshot ?? null,
+        after: after?.args.snapshot ?? null,
+    };
+}
+
+/** One log line per shift, largest first: "0.157 at 812 ms: main#site-main y 367→123". */
+export function describeShifts(shifts, limit = 3) {
+    return [...shifts].sort((a, b) => b.score - a.score).slice(0, limit).map(({ score, t, nodes }) => {
+        const moves = nodes.slice(0, 3).map(({ selector, from, to }) =>
+            from && to ? `${selector} y ${Math.round(from[1])}→${Math.round(to[1])}, h ${Math.round(from[3])}→${Math.round(to[3])}` : selector);
+        return `${score} at ${t} ms: ${moves.join('; ') || 'no node recorded'}`;
+    });
 }

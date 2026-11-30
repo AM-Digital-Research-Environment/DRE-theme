@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { assetOwner, evaluate, medianRun, summaryMarkdown, weightByOwner } from '../../scripts/lib/lighthouse-report.mjs';
+import { assetOwner, describeShifts, evaluate, layoutShiftEvidence, medianRun, summaryMarkdown, weightByOwner } from '../../scripts/lib/lighthouse-report.mjs';
 import { surfaces } from '../browser/surfaces.mjs';
 
 const base = 'https://data.africamultiple.uni-bayreuth.de';
@@ -74,4 +74,34 @@ test('the summary groups findings and asset weight under each surface owner', ()
     for (const owner of item.owners) assert.match(markdown, new RegExp(`### ${owner}`));
     assert.match(markdown, /\| Canonical Mirador item record \| 20\.0 \| 0\.0 \| 20\.0 \| 1 \|/);
     assert.match(markdown, /⚠️ Canonical Mirador item record: performance 40 < 80/);
+});
+
+test('layout-shift evidence names what moved, how far, and keeps the frames around the largest shift', () => {
+    const shift = (ts, score, nodes, recent = false) => ({
+        name: 'LayoutShift', ts, args: { data: { weighted_score_delta: score, had_recent_input: recent, impacted_nodes: nodes } },
+    });
+    const trace = {
+        traceEvents: [
+            { name: 'navigationStart', ts: 1_000_000, args: { data: { isLoadingMainFrame: true } } },
+            { name: 'Screenshot', ts: 1_300_000, args: { snapshot: 'early' } },
+            { name: 'Screenshot', ts: 1_700_000, args: { snapshot: 'before' } },
+            shift(1_800_000, 0.1572, [{ node_id: 7, old_rect: [0, 367, 1335, 5230], new_rect: [0, 123, 1335, 5230] }]),
+            { name: 'Screenshot', ts: 1_900_000, args: { snapshot: 'after' } },
+            shift(1_400_000, 0.002, [{ node_id: 9, old_rect: [0, 10, 50, 20], new_rect: [0, 12, 50, 20] }]),
+            shift(2_500_000, 0.5, [{ node_id: 7 }], true),
+        ],
+    };
+    const { shifts, before, after } = layoutShiftEvidence(trace, [{ nodeId: 7, node: { selector: 'body.item > main#site-main' } }]);
+
+    assert.deepEqual(shifts.map(({ t, score }) => [t, score]), [[400, 0.002], [800, 0.157]], 'time-ordered, input-driven shifts left out');
+    assert.equal(shifts[0].nodes[0].selector, 'node 9', 'an unmapped node keeps its id');
+    assert.equal(before, 'before');
+    assert.equal(after, 'after');
+    assert.deepEqual(describeShifts(shifts, 1), ['0.157 at 800 ms: body.item > main#site-main y 367→123, h 5230→5230']);
+});
+
+test('layout-shift evidence copes with a run that recorded no shift or no trace', () => {
+    assert.deepEqual(layoutShiftEvidence({ traceEvents: [] }), { shifts: [], before: null, after: null });
+    assert.deepEqual(layoutShiftEvidence(undefined), { shifts: [], before: null, after: null });
+    assert.deepEqual(describeShifts([]), []);
 });

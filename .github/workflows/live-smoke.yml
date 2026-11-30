@@ -85,8 +85,10 @@ jobs:
   # of three runs. Thresholds are warn-first (scripts/lib/lighthouse-report.mjs):
   # only accessibility and SEO fail the job; performance, layout shift and the
   # other metrics annotate, since performance swings between runs on a shared
-  # runner and CLS waits for a week of clean nights on 2.51.0 (#45). The job summary
-  # groups findings and transferred JS/CSS under each surface owner.
+  # runner and the desktop CLS of `main` still comes and goes (#45): a run over
+  # the threshold leaves its shifts and the screenshots around the largest one
+  # in the artifact. The job summary groups findings and transferred JS/CSS
+  # under each surface owner.
   lighthouse:
     name: Lighthouse (${{ matrix.form-factor }})
     runs-on: ubuntu-latest
@@ -127,7 +129,7 @@ jobs:
           LIVE_BASE_URL: https://data.africamultiple.uni-bayreuth.de
         run: npm run audit:lighthouse -- --form-factor=${{ matrix.form-factor }}
 
-      - name: Keep the median reports
+      - name: Keep the median reports and any layout-shift evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

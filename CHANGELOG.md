@@ -18,6 +18,7 @@ to create.
 ### Changed
 
 - **The token fallback stylesheet can be served beside the theme safely.** `asset/css/dre-tokens-fallback.css`, the theme's tokens resolved for modules to use where the theme is absent, now sits in the `dre-token-fallback` cascade layer and sets its per-mode tokens on `:root` only. Served as it was, its `@media` dark rule outranked the theme's `:root` tokens, and its `[data-theme]` rules gave `<body>` a value of its own for `--ring-focus` and `--glow-sm`, which the theme sets on `:root` alone: an admin's brand colour would have lost to it. A probe on the live site found no token it overrides now, in light, dark or system mode. `npm run vendor:lint` also copies it into the modules, and DRE Visualizations serves it in place of its hand-kept dark aliases.
+- Development tooling only: a nightly Lighthouse run whose layout shift is over the threshold now keeps its evidence in the artifact: `<surface>-run<n>-shifts.json`, with every shift's moved elements and their position before and after, and the screenshots either side of the largest shift; the log prints the largest shifts. The desktop shift of `main` by about 0.157 came back on 7 of the 10 nights after 2.51.0 and does not reproduce on a fast machine, so layout shift stays a warning until that evidence finds the cause (#45).
 
 ### Fixed
 

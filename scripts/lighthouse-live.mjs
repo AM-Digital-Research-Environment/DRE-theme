@@ -3,6 +3,8 @@
 //   npm run audit:lighthouse [-- --form-factor=mobile|desktop]
 //   LIGHTHOUSE_RUNS=3 (median kept), LIGHTHOUSE_SURFACES=a,b narrows, LIVE_BASE_URL overrides.
 // Median HTML reports and summary.json go to test-results/lighthouse/<form factor>/ (Git-ignored).
+// Any run, median or not, whose layout shift is over the threshold also leaves <surface>-run<n>-shifts.json
+// and the screenshots either side of its largest shift (#45).
 // Exits 1 on an `error` assertion; `warn` ones only annotate. Thresholds: scripts/lib/lighthouse-report.mjs.
 import { chromium } from '@playwright/test';
 import * as chromeLauncher from 'chrome-launcher';
@@ -10,7 +12,7 @@ import lighthouse from 'lighthouse';
 import desktopConfig from 'lighthouse/core/config/desktop-config.js';
 import { appendFile, mkdir, writeFile } from 'node:fs/promises';
 import { surfaces } from '../tests/browser/surfaces.mjs';
-import { evaluate, medianRun, summaryMarkdown, weightByOwner } from './lib/lighthouse-report.mjs';
+import { auditAssertions, describeShifts, evaluate, layoutShiftEvidence, medianRun, summaryMarkdown, weightByOwner } from './lib/lighthouse-report.mjs';
 
 const base = process.env.LIVE_BASE_URL || 'https://data.africamultiple.uni-bayreuth.de';
 const runs = Number(process.env.LIGHTHOUSE_RUNS || 3);
@@ -18,6 +20,22 @@ const only = process.env.LIGHTHOUSE_SURFACES?.split(',');
 const formFactorArg = process.argv.find(arg => arg.startsWith('--form-factor='))?.split('=')[1];
 const formFactors = formFactorArg ? [formFactorArg] : ['mobile', 'desktop'];
 const onlyCategories = ['performance', 'accessibility', 'best-practices', 'seo'];
+const clsMax = auditAssertions.find(({ id }) => id === 'cumulative-layout-shift').max;
+
+// The desktop shift of `main` comes and goes between nights and between the
+// three runs of one night, and does not reproduce on a fast machine, so the
+// evidence is kept from the runner itself, for every run that crossed the line.
+async function keepShiftEvidence(result, formFactor, surface, run, outDir) {
+    const cls = result.lhr.audits['cumulative-layout-shift']?.numericValue ?? 0;
+    if (cls <= clsMax[formFactor]) return;
+    const { shifts, before, after } = layoutShiftEvidence(result.artifacts?.Trace, result.artifacts?.TraceElements);
+    const stem = `${outDir}/${surface.id}-run${run + 1}`;
+    await writeFile(`${stem}-shifts.json`, JSON.stringify({ cls, shifts }, null, 2));
+    if (before) await writeFile(`${stem}-before.jpg`, Buffer.from(before, 'base64'));
+    if (after) await writeFile(`${stem}-after.jpg`, Buffer.from(after, 'base64'));
+    console.log(`${formFactor} ${surface.id} run ${run + 1}: CLS ${cls.toFixed(3)}`);
+    for (const line of describeShifts(shifts)) console.log(`    ${line}`);
+}
 
 async function resolvePath(surface) {
     if (surface.mode !== 'api-resolved') return surface.path;
@@ -40,6 +58,7 @@ try {
             for (let run = 0; run < runs; run++) {
                 const result = await lighthouse(url, { port: chrome.port, output: 'html', logLevel: 'error' }, config);
                 attempts.push(result);
+                await keepShiftEvidence(result, formFactor, surface, run, outDir);
             }
             const median = attempts.find(({ lhr }) => lhr === medianRun(attempts.map(({ lhr }) => lhr)));
             const findings = evaluate(median.lhr, formFactor, surface);
