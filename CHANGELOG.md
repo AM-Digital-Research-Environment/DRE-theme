@@ -14,6 +14,7 @@ to create.
 ### Changed
 
 - The shared design-token rules (`scripts/lib/token-rules.mjs`, vendored into DRE Visualizations, DRE Search and DRE Linked Data) read a `var()` fallback that Prettier wrapped over several lines as a fallback, not as active lengths; accept `-1px` to `-3px` hairlines such as an inset focus ring's `outline-offset: -2px`; and check two-hyphen logical longhands (`margin-inline-end`) against the spacing scale. The theme's own `pxGeometry` baseline drops from 187 findings to 173.
+- The development toolchain's `cross-spawn` (through ESLint) moves to 7.1.2 for a command-injection advisory affecting Windows (GHSA-ghv9-86vm-4v8m), which failed `npm run verify`'s audit; the theme ships none of it.
 
 ## [2.54.0] - 2026-11-30
 
