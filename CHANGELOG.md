@@ -11,6 +11,8 @@ to create.
 
 ## [Unreleased]
 
+## [2.56.0] - 2026-12-01
+
 ### Added
 
 - **`--sticky-top`**, where sticky panels pin: `--scroll-offset` (the header's height plus a gap) while the header shows, only the gap (`--space-6`) once it has slid away on scroll. DRE Search's filter column reads it; documented in `docs/DESIGN-INTEGRATION.md` and vendored into the modules' token tables.
@@ -866,7 +868,8 @@ were also checked in local compiled fixtures at mobile and desktop widths.
 Versions before 2.30.2 are documented in
 [GitHub Releases](https://github.com/AM-Digital-Research-Environment/DRE-theme/releases).
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.55.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.56.0...HEAD
+[2.56.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.55.0...v2.56.0
 [2.55.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.54.0...v2.55.0
 [2.54.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.53.0...v2.54.0
 [2.53.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.52.0...v2.53.0
