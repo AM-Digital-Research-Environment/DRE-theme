@@ -34,6 +34,9 @@
 
 .identifier-icon--openalex {
     width: 1.2em;
+    // Black in OpenAlex's artwork: the strongest ink, which turns light in dark
+    // mode, rather than the link colour it would take inside the rail's links.
+    color: var(--ink-strong);
 }
 
 // In the rail and the grouped record the mark leads the link's text. In the
