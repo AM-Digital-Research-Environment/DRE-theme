@@ -11,6 +11,8 @@ to create.
 
 ## [Unreleased]
 
+## [2.55.0] - 2026-12-01
+
 ### Changed
 
 - The shared design-token rules (`scripts/lib/token-rules.mjs`, vendored into DRE Visualizations, DRE Search and DRE Linked Data) read a `var()` fallback that Prettier wrapped over several lines as a fallback, not as active lengths; accept `-1px` to `-3px` hairlines such as an inset focus ring's `outline-offset: -2px`; and check two-hyphen logical longhands (`margin-inline-end`) against the spacing scale. The theme's own `pxGeometry` baseline drops from 187 findings to 173.
@@ -856,7 +858,8 @@ were also checked in local compiled fixtures at mobile and desktop widths.
 Versions before 2.30.2 are documented in
 [GitHub Releases](https://github.com/AM-Digital-Research-Environment/DRE-theme/releases).
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.54.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.55.0...HEAD
+[2.55.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.54.0...v2.55.0
 [2.54.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.53.0...v2.54.0
 [2.53.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.52.0...v2.53.0
 [2.52.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.51.0...v2.52.0
