@@ -11,6 +11,14 @@ to create.
 
 ## [Unreleased]
 
+### Added
+
+- **`--sticky-top`**, where sticky panels pin: `--scroll-offset` (the header's height plus a gap) while the header shows, only the gap (`--space-6`) once it has slid away on scroll. DRE Search's filter column reads it; documented in `docs/DESIGN-INTEGRATION.md` and vendored into the modules' token tables.
+
+### Fixed
+
+- The item record's sticky apparatus rail no longer leaves a header-sized gap above it while the header is hidden: it pins at `--sticky-top` and slides with the header.
+
 ## [2.55.0] - 2026-12-01
 
 ### Changed

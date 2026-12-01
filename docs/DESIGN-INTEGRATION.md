@@ -36,7 +36,7 @@ this table is a cross-repository breaking change.
 | Status | `--success`, `--success-bg`, `--warning`, `--warning-bg`, `--error`, `--error-bg`, `--info`, `--info-bg` |
 | Typography | `--font-display`, `--font-body`, `--font-mono`, `--text-2xs` through `--text-4xl`, `--leading-tight`, `--leading-snug`, `--leading-normal`, `--leading-relaxed` |
 | Spacing and geometry | `--space-1` through `--space-24`, semantic `--space-*` aliases, `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-xl`, `--radius-full`, `--size-control-sm` through `--size-control-xl` |
-| Layout | `--container-max`, `--container-gutter`, `--header-height`, `--scroll-offset`, `--rail-width`, `--label-col`, `--measure-narrow`, `--measure-base`, `--measure-wide` |
+| Layout | `--container-max`, `--container-gutter`, `--header-height`, `--scroll-offset`, `--sticky-top`, `--rail-width`, `--label-col`, `--measure-narrow`, `--measure-base`, `--measure-wide` |
 | Motion and depth | `--transition-fast`, `--transition-base`, `--transition-slow`, `--ease-out-quart`, `--ease-expo-out`, `--shadow-xs` through `--shadow-xl`, `--glow-sm`, `--lift-xs` |
 | Stacking | `--z-banner`, `--z-dropdown`, `--z-sticky`, `--z-header`, `--z-drawer`, `--z-stage`, `--z-modal`, `--z-tooltip` |
 | Found terms | `--highlight-bg`; `--dre-hl-bg` remains a deprecated compatibility alias |

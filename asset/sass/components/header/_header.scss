@@ -294,3 +294,9 @@ html:not(.js) .main-header:not(.nav-ready),
         .theme-toggle__icon--moon { display: inline-flex; }
     }
 }
+
+// The header has slid away: sticky panels move up into the space it left
+// (--sticky-top, abstracts/variables/_tokens.scss).
+:root:has(.main-header.is-scrolled-away) {
+    --sticky-top: var(--space-6);
+}

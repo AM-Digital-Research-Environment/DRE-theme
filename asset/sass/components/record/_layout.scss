@@ -94,9 +94,15 @@
         > .record-apparatus:last-child {
             @media (min-height: 40rem) {
                 position: sticky;
-                // Clear the sticky header, then breathe. Derived, so a header
-                // height change moves the panel with it.
-                top: var(--scroll-offset);
+                // Clear the sticky header, then breathe; follow it up when it
+                // slides away. Derived, so a header height change moves the
+                // panel with it.
+                top: var(--sticky-top);
+                transition: top 0.3s var(--ease-out-quart);
+
+                @media (prefers-reduced-motion: reduce) {
+                    transition: none;
+                }
             }
         }
     }
