@@ -19,15 +19,14 @@ fontSize  asset/sass/components/navigation/_navigation.scss                     
 fontSize  asset/sass/components/pagination/_resources-pagination.scss             1
 fontSize  asset/sass/utilities/_accessibility.scss                                1
 
-# pxGeometry — 32 file(s), 187 finding(s)
+# pxGeometry — 29 file(s), 173 finding(s)
 pxGeometry  asset/sass/abstracts/variables/_breakpoints.scss                          5
-pxGeometry  asset/sass/abstracts/variables/_tokens.scss                               44
+pxGeometry  asset/sass/abstracts/variables/_tokens.scss                               36
 pxGeometry  asset/sass/base/elements/_fields.scss                                     3
 pxGeometry  asset/sass/base/elements/_language-tag.scss                               9
 pxGeometry  asset/sass/base/elements/_media.scss                                      4
 pxGeometry  asset/sass/components/annotation/_annotation.scss                         2
 pxGeometry  asset/sass/components/back-to-top/_back-to-top.scss                       2
-pxGeometry  asset/sass/components/banner/_banner.scss                                 2
 pxGeometry  asset/sass/components/blocks/assets/_assets.scss                          1
 pxGeometry  asset/sass/components/blocks/carousel/_carousel.scss                      8
 pxGeometry  asset/sass/components/blocks/collecting/_collecting.scss                  3
@@ -38,19 +37,17 @@ pxGeometry  asset/sass/components/footer/_footer.scss                           
 pxGeometry  asset/sass/components/header/_header.scss                                 4
 pxGeometry  asset/sass/components/header/_search.scss                                 15
 pxGeometry  asset/sass/components/hierarchy/_hierarchy.scss                           4
-pxGeometry  asset/sass/components/linked-resources/_linked-resources.scss             1
 pxGeometry  asset/sass/components/local-contexts/_local-contexts.scss                 3
 pxGeometry  asset/sass/components/mapping/_mapping-map.scss                           4
 pxGeometry  asset/sass/components/navigation/_menu-drawer.scss                        4
-pxGeometry  asset/sass/components/navigation/_navigation.scss                         11
+pxGeometry  asset/sass/components/navigation/_navigation.scss                         10
 pxGeometry  asset/sass/components/page-title/_page-title.scss                         1
 pxGeometry  asset/sass/components/pwa/_pwa-install.scss                               4
 pxGeometry  asset/sass/components/resource-tag/_resource-tag.scss                     2
 pxGeometry  asset/sass/components/resources/_browse-controls.scss                     2
 pxGeometry  asset/sass/components/resources/_resource-list.scss                       9
 pxGeometry  asset/sass/components/user-bar/_user-bar.scss                             6
-pxGeometry  asset/sass/generic/_normalize.scss                                        1
-pxGeometry  asset/sass/utilities/_accessibility.scss                                  6
+pxGeometry  asset/sass/utilities/_accessibility.scss                                  5
 pxGeometry  asset/sass/utilities/_alignments.scss                                     1
 
 # radius — 6 file(s), 10 finding(s)
