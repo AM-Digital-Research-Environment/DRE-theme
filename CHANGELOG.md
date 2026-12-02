@@ -11,6 +11,8 @@ to create.
 
 ## [Unreleased]
 
+## [2.57.0] - 2026-12-02
+
 ### Fixed
 
 - **Publications file their place of publication under *Origins & context*.** `marcrel:pup` (on the ERef/EPub publication templates, 416 public records) was swept into *People & roles* by the `marcrel:` role prefix. Coordinates (`geo:lat`, `geo:long`) now join it there, and a project's access contact (`dcterms:mediator`) goes to *Rights & access*; both fell to *Further details*. The tests now cover a live publication template (Book chapter, template 14).
@@ -895,7 +897,8 @@ were also checked in local compiled fixtures at mobile and desktop widths.
 Versions before 2.30.2 are documented in
 [GitHub Releases](https://github.com/AM-Digital-Research-Environment/DRE-theme/releases).
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.56.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.57.0...HEAD
+[2.57.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.56.0...v2.57.0
 [2.56.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.55.0...v2.56.0
 [2.55.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.54.0...v2.55.0
 [2.54.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.53.0...v2.54.0
