@@ -91,7 +91,11 @@ dre_check($failures, $checks, 'a DOI is only read where a DOI is expected', Valu
 dre_check($failures, $checks, 'not a DOI', ValueReader::doiUrl('11.1234/abc') === '' && ValueReader::doiUrl('10.12/abc') === '');
 dre_check($failures, $checks, 'scheme, case, www., dx. and a trailing slash do not make two links different',
     ValueReader::comparableUrl('http://dx.doi.org/10.1/X/') === ValueReader::comparableUrl('https://doi.org/10.1/x')
-    && ValueReader::comparableUrl('https://www.wikidata.org/entity/Q42') === ValueReader::comparableUrl('http://wikidata.org/entity/Q42'));
+    && ValueReader::comparableUrl('https://www.wikidata.org/entity/Q42') === ValueReader::comparableUrl('http://wikidata.org/entity/Q42')
+    && ValueReader::comparableUrl('https://Example.ORG/a') === ValueReader::comparableUrl('https://example.org/a'));
+dre_check($failures, $checks, 'outside doi.org, a path or query that differs only in case is a different copy',
+    ValueReader::comparableUrl('https://example.org/item/AbC') !== ValueReader::comparableUrl('https://example.org/item/abc')
+    && ValueReader::comparableUrl('https://www.youtube.com/watch?v=AbC') !== ValueReader::comparableUrl('https://youtube.com/watch?v=abc'));
 $hosts = ['geonames.org' => 1, 'doi.org' => 2];
 dre_check($failures, $checks, 'a host matches itself, its subdomains and its www. form',
     ValueReader::matchHost('https://sws.geonames.org/1/', $hosts) === 'geonames.org'

@@ -322,7 +322,8 @@ final class RecordAccess extends AbstractHelper
         foreach (self::LINK_TERMS as $term) {
             foreach (ValueReader::values($resource, $term) as $value) {
                 $href = ValueReader::url($value, $term === 'bibo:doi');
-                // Scheme, dx./www. and a trailing slash do not make a second copy.
+                // Scheme, host case, dx./www., a trailing slash and a DOI's case
+                // do not make a second copy; another path's case does.
                 $key = ValueReader::comparableUrl($href);
                 if ($href === '' || isset($out[$key])) {
                     continue;

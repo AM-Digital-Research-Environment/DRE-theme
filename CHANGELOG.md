@@ -11,6 +11,11 @@ to create.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Online copies whose addresses differ only in case both show.** `ValueReader::comparableUrl()` lowercased the whole URL, so `/item/AbC` and `/item/abc` (or two YouTube `?v=` ids) collapsed into one link in *Access to this material* and among the *Same as* identities. Only the host, and a DOI's path, now ignore case: `http://dx.doi.org/10.1/X` and `https://doi.org/10.1/x` are still one DOI.
+- **Two tabs no longer overwrite each other's saved citation.** The shortlist answered another tab's save by writing back the citation shown on its own page, so one record open in APA in one tab and Chicago in another kept alternating in storage with no further input. A storage event now only re-reads and redraws the list; loading a record, opening the shortlist and changing the citation style still update it.
+
 ## [2.57.0] - 2026-12-02
 
 ### Fixed

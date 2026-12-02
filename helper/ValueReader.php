@@ -200,13 +200,19 @@ final class ValueReader extends AbstractHelper
     }
 
     /**
-     * One key per identifier: scheme, case, `www.`, `dx.` and a trailing slash
-     * do not make two links different (http://dx.doi.org/10.1/X and
-     * https://doi.org/10.1/x are one DOI).
+     * One key per identifier: scheme, host case, `www.`, `dx.` and a trailing
+     * slash do not make two links different (http://dx.doi.org/10.1/X and
+     * https://doi.org/10.1/x are one DOI). Only a DOI's path ignores case:
+     * elsewhere /watch?v=AbC and /watch?v=abc are two copies, so the path and
+     * query keep theirs.
      */
     public static function comparableUrl(string $href): string
     {
-        return strtolower((string) preg_replace('~^https?://(?:dx\.|www\.)?~i', '', rtrim(trim($href), '/')));
+        $rest = (string) preg_replace('~^https?://(?:dx\.|www\.)?~i', '', rtrim(trim($href), '/'));
+        $cut = strcspn($rest, '/?#');
+        $host = strtolower(substr($rest, 0, $cut));
+        $path = substr($rest, $cut);
+        return $host . ($host === 'doi.org' ? strtolower($path) : $path);
     }
 
     /**

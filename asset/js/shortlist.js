@@ -191,7 +191,10 @@
         // Long enough for a save sheet (iOS) to read it before the URL goes.
         setTimeout(() => URL.revokeObjectURL(url), 60000);
     });
-    window.addEventListener('storage', event => { if (event.key === key || event.key === null) { read(); enrichSavedRecord(); render(); } });
+    // Another tab's save is only shown, never answered with a write: two tabs
+    // showing one record in different citation styles would otherwise keep
+    // overwriting each other's citation through each other's storage events.
+    window.addEventListener('storage', event => { if (event.key === key || event.key === null) { read(); render(); } });
     // record.js announces every style change, pointer or arrow key alike.
     document.addEventListener('dre:citation-style', () => enrichSavedRecord());
     // Connection pages replace their cards without reloading the document.

@@ -202,6 +202,23 @@ test('visiting a saved detail page enriches only that record with its displayed 
     w.close();
 });
 
+test('another tab’s save is shown, not overwritten with this page’s citation', () => {
+    const d = shortlistFixture(), w = d.window, key = 'dre-research-shortlist-v1';
+    w.localStorage.setItem(key, JSON.stringify({version: 1, records: [{url: '/item/2', title: 'Record'}]}));
+    w.document.querySelector('[data-shortlist-save]').setAttribute('data-shortlist-detail', '');
+    w.document.body.insertAdjacentHTML('beforeend', `<section class="record-apparatus" data-shortlist-record-url="/item/2">
+        <p data-citation-panel="chicago">Chicago citation</p></section>`);
+    w.eval(source('utils.js'));w.eval(source('shortlist.js'));
+    assert.equal(JSON.parse(w.localStorage.getItem(key)).records[0].citation, 'Chicago citation');
+    // A second tab, showing the record in APA, saves its citation.
+    const other = JSON.stringify({version: 1, records: [{url: '/item/2', title: 'Record', citation: 'APA citation'}]});
+    w.localStorage.setItem(key, other);
+    w.dispatchEvent(new w.StorageEvent('storage', {key}));
+    assert.equal(w.localStorage.getItem(key), other);
+    assert.match(w.document.querySelector('[data-shortlist-list] li p').textContent, /APA citation/);
+    w.close();
+});
+
 test('undo respects the limit and retains unrestored records for a later undo', () => {
     const d = shortlistFixture(), w = d.window, key = 'dre-research-shortlist-v1';
     w.localStorage.setItem(key, JSON.stringify({version: 1, records: Array.from({length: 200}, (_, i) => ({url: '/item/' + (i + 3), title: 'Record ' + i}))}));

@@ -59,6 +59,9 @@ $record->values = [
         new ThemeTestValue('https://collections.uni-bayreuth.de/de/item/1', 'uri'),
         // The same copy written another way: scheme, www. and a trailing slash.
         new ThemeTestValue('http://www.collections.uni-bayreuth.de/de/item/1/', 'uri'),
+        // A path that differs only in case is another copy; a DOI's is not.
+        new ThemeTestValue('https://www.example.org/Archive', 'uri'),
+        new ThemeTestValue('http://dx.doi.org/10.1234/ABC', 'uri'),
     ],
     'bibo:doi' => [new ThemeTestValue('10.1234/abc')],
 ];
@@ -92,6 +95,7 @@ dre_check($failures, $checks, 'links are named by the system they lead to, dupli
         'https://collections.uni-bayreuth.de/de/item/1' => 'Collections@UBT, University of Bayreuth',
         'https://doi.org/10.1234/abc' => 'Publisher’s page (DOI)',
         'https://www.example.org/archive' => 'example.org',
+        'https://www.example.org/Archive' => 'example.org',
     ], json_encode($labels));
 dre_check($failures, $checks, 'the report mailto carries the record id and permalink',
     str_starts_with($access['reportMailto'], 'mailto:' . RecordAccess::DEFAULT_EMAIL . '?subject=')
