@@ -87,7 +87,7 @@ export const CONTRACT = [
       // The theme echoes `html` raw (view/common/record-apparatus.phtml), so
       // DRE SEO's escaping is part of the contract and must stay tested there.
       { type: 'includes', repo: 'seo', file: 'tests/Service/CitationFormatterTest.php', text: ['testNoFieldCarriesMarkupThroughAnyStyleOrKind'] },
-      { type: 'includes', repo: 'seo', file: 'src/View/Helper/Citation.php', text: ["htmlspecialchars($curated, ENT_QUOTES, 'UTF-8')"] },
+      { type: 'includes', repo: 'seo', file: 'src/View/Helper/Citation.php', text: [re(String.raw`htmlspecialchars\(\$curated, ENT_QUOTES(?: \| ENT_SUBSTITUTE)?, 'UTF-8'\)`)] },
       { type: 'includes', repo: 'theme', file: 'helper/RecordApparatus.php', text: ["has('dreCitation')", '$view->dreCitation($resource)'] },
       {
         type: 'reads', repo: 'theme', files: ['helper/RecordApparatus.php', 'view/common/record-apparatus.phtml'],

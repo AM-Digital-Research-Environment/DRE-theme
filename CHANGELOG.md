@@ -31,6 +31,7 @@ to create.
 - **The token fallback files carry the `--panel-*` tokens**, which `DESIGN-INTEGRATION.md` publishes as stable: the Sass reader stopped at the first `)` of `am-panel-tokens(var(--surface))` and dropped them. Re-vendor into the modules (`npm run vendor:lint`).
 - **The shared token rules see past a `//` comment that names a glob.** `// see asset/img/*.svg` opened a block comment that never closed, blinding the lint to the rest of `_mixins.scss` and all of `_error-page.scss` (and the same in every module's vendored copy). The four values it had hidden are now on the scales: the button padding (`--space-3` / `--space-6`, was 0.7rem / 1.4rem) and line height (`--leading-snug`), and the error-page title's line height (`--leading-tight`).
 - The translation template picks up strings marked `// @translate` after a closing bracket or semicolon: *Relevance*, *Date added*, *Item* and *Item set* were missing.
+- The theme–module contract accepts DRE SEO 1.3's escaping of the curated citation (`ENT_QUOTES | ENT_SUBSTITUTE`, stricter than the `ENT_QUOTES` it pinned).
 - Tests and CI: two layout checks that passed whatever the page loaded now look for the minified scripts; the stale-output check counts `scripts/build-css.mjs` as a CSS input; the contract-drift workflow runs when `dre-tokens-fallback.css` changes; the release workflow requires `asset/js/dist/` in the package.
 
 ### Removed
