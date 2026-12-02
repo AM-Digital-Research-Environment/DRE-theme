@@ -11,6 +11,8 @@ to create.
 
 ## [Unreleased]
 
+## [2.57.1] - 2026-12-02
+
 ### Fixed
 
 - **Online copies whose addresses differ only in case both show.** `ValueReader::comparableUrl()` lowercased the whole URL, so `/item/AbC` and `/item/abc` (or two YouTube `?v=` ids) collapsed into one link in *Access to this material* and among the *Same as* identities. Only the host, and a DOI's path, now ignore case: `http://dx.doi.org/10.1/X` and `https://doi.org/10.1/x` are still one DOI.
@@ -902,7 +904,8 @@ were also checked in local compiled fixtures at mobile and desktop widths.
 Versions before 2.30.2 are documented in
 [GitHub Releases](https://github.com/AM-Digital-Research-Environment/DRE-theme/releases).
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.57.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.57.1...HEAD
+[2.57.1]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.57.0...v2.57.1
 [2.57.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.56.0...v2.57.0
 [2.56.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.55.0...v2.56.0
 [2.55.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.54.0...v2.55.0
