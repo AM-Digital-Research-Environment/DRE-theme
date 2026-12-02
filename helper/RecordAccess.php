@@ -322,10 +322,12 @@ final class RecordAccess extends AbstractHelper
         foreach (self::LINK_TERMS as $term) {
             foreach (ValueReader::values($resource, $term) as $value) {
                 $href = ValueReader::url($value, $term === 'bibo:doi');
-                if ($href === '' || isset($out[$href])) {
+                // Scheme, dx./www. and a trailing slash do not make a second copy.
+                $key = ValueReader::comparableUrl($href);
+                if ($href === '' || isset($out[$key])) {
                     continue;
                 }
-                $out[$href] = ['label' => $translate(self::linkLabel($href)), 'href' => $href];
+                $out[$key] = ['label' => $translate(self::linkLabel($href)), 'href' => $href];
             }
         }
         return array_values($out);

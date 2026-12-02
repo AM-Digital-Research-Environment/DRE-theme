@@ -5,8 +5,9 @@
  * This markup was previously duplicated across seven templates (item,
  * item-set and media browse; the browse-preview block; site search; faceted
  * browse; and the hierarchy page) and had already started to drift between
- * copies. asset/js/browse.js toggles `.resource__meta` / `.resource__thumbnail`
- * on these nodes, so those class names are a contract — keep them in step.
+ * copies. The grid/list presentation is the container's class
+ * (`.resource-grid` / `.resource-list`, switched by asset/js/browse.js), so a
+ * card renders the same either way.
  *
  * @var \Laminas\View\Renderer\PhpRenderer $this
  * @var \Omeka\Api\Representation\AbstractResourceEntityRepresentation $resource
@@ -14,10 +15,8 @@
  * @var string|null $body             Card description; omitted when empty.
  * @var string      $bodyTruncate     '' | 'full' | 'fadeout' | 'ellipsis'
  * @var string      $thumbnail        Pre-rendered thumbnail HTML; '' for none.
- * @var bool        $isGrid           Grid (masonry) vs list presentation.
  * @var string      $tag              Wrapper element: 'div' (default) or 'li'.
  * @var string|null $typeClass        'item' | 'item-set' | 'media'; derived if null.
- * @var string      $decorationClass  Extra classes for the thumbnail wrapper.
  * @var bool        $showTags         Render the ResourceTags chip row.
  * @var bool        $showHeading      Render the title link (browse-preview can hide it).
  * @var int|null    $reveal           Stagger delay in ms for the entry animation.
@@ -26,12 +25,10 @@
 $escape = $this->plugin('escapeHtml');
 $escapeAttr = $this->plugin('escapeHtmlAttr');
 
-$isGrid = isset($isGrid) ? (bool) $isGrid : true;
 $tag = (isset($tag) && 'li' === $tag) ? 'li' : 'div';
 $thumbnail = isset($thumbnail) ? (string) $thumbnail : '';
 $body = $body ?? null;
 $bodyTruncate = (string) ($bodyTruncate ?? '');
-$decorationClass = trim((string) ($decorationClass ?? ''));
 $showTags = isset($showTags) ? (bool) $showTags : true;
 $showHeading = isset($showHeading) ? (bool) $showHeading : true;
 $reveal = $reveal ?? null;
@@ -54,7 +51,7 @@ $classes = [$typeClass, 'resource'];
     echo (null !== $reveal) ? ' data-rv-reveal="' . (int) $reveal . '"' : ''; ?>>
 
     <?php if ('' !== $thumbnail): ?>
-        <div class="resource__thumbnail<?php echo $decorationClass ? ' ' . $escapeAttr($decorationClass) : ''; ?>">
+        <div class="resource__thumbnail">
             <?php echo $resource->linkRaw($thumbnail); ?>
         </div>
     <?php endif; ?>

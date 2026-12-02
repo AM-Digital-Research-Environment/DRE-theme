@@ -103,7 +103,6 @@ if ($title) {
                     echo $this->partial('common/resource-card', $this->ResourceCardData($item, ['thumbnailSize' => 'square']) + [
                         'bodyTruncate' => $bodyTruncate,
                         'tag' => 'li',
-                        'isGrid' => false,
                     ]);
                 endforeach; ?>
             </ul>

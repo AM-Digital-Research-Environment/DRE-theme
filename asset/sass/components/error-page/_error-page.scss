@@ -27,7 +27,7 @@
     margin: 0 0 var(--space-4);
     font-family: var(--font-display);
     font-size: var(--text-3xl);
-    line-height: 1.15;
+    line-height: var(--leading-tight);
     color: var(--ink-strong);
 }
 

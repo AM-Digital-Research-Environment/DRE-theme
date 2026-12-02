@@ -30,7 +30,7 @@ abstract: >-
   record layer that renders item metadata in named scholarly groups with
   citation, DOI, permalink and licence in a sticky rail. The token layer is a
   published contract, consumed by name by the Cluster's DRE Search and
-  ResourceVisualizations modules.
+  DRE Visualizations modules.
 
 version: 2.56.0
 date-released: 2026-12-01

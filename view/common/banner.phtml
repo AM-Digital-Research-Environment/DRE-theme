@@ -102,7 +102,7 @@ $formatNumber = $this->plugin('FormatNumber');
             <?php // Deliberately OUTSIDE __headline: the headline is staggered on
                   // arrival, and the field must be usable the instant it paints. ?>
             <?php if ($searchAction): ?>
-                <form class="site-banner__search" role="search" method="GET" action="<?php echo $escAttr($searchAction); ?>">
+                <form class="site-banner__search" role="search" aria-label="<?php echo $escAttr($translate('Search the collection')); ?>" method="GET" action="<?php echo $escAttr($searchAction); ?>">
                     <label class="sr-only" for="site-banner-search"><?php echo $escHtml($translate('Search the collection')); ?></label>
                     <input class="site-banner__search-input" type="search" id="site-banner-search"
                         name="<?php echo $escAttr($searchParam); ?>"
@@ -116,7 +116,7 @@ $formatNumber = $this->plugin('FormatNumber');
         <?php // The catalogue column — what is IN the archive, as an index. The
               // hairlines are real borders here (one column, no wrapping), so
               // they can't dangle the way a wrapping grid's gap rules would. ?>
-        <aside class="site-banner__column">
+        <aside class="site-banner__column" aria-label="<?php echo $escAttr($translate('About the collection')); ?>">
             <?php if ($stats): ?>
                 <div class="site-banner__catalogue">
                     <h2 class="site-banner__catalogue-title"><?php echo $escHtml($statsTitle); ?></h2>

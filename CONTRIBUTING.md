@@ -29,12 +29,12 @@ the theme; `npm run verify` runs only the theme's half of it.
 ## Changing a token or a shared lint rule
 
 The modules carry copies of `scripts/lib/token-rules.mjs` and the generated
-`asset/css/dre-tokens-fallback.json`. After changing either, with the module
+`asset/css/dre-tokens-fallback.json` and `.css`. After changing either, with the module
 repositories checked out beside this one under their GitHub names:
 
 ```bash
 npm run build:tokens   # when a token changed
-npm run vendor:lint    # copies both, plus a hash manifest, into ../DREVisualizations, ../DRESearch and ../DRE-LinkedData
+npm run vendor:lint    # copies all three, plus a hash manifest, into ../DREVisualizations, ../DRESearch and ../DRE-LinkedData
 ```
 
 A module that is not checked out is reported as missing, and

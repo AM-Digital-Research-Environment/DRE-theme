@@ -37,6 +37,12 @@ const FIXTURES = [
     sampleLabel: 'numbered essay with a machine-generated abstract and a full text',
     out: join(ROOT, 'tests', 'fixtures', 'cluster-chronicles-template.json'),
   },
+  {
+    templateId: 14, // a publication template (the ERef/EPub sync's book chapter)
+    sampleItemId: 29922, // a chapter with a place of publication (marcrel:pup)
+    sampleLabel: 'book chapter with a place of publication, editors and an ISBN',
+    out: join(ROOT, 'tests', 'fixtures', 'publication-template.json'),
+  },
 ];
 
 async function getJson(path) {

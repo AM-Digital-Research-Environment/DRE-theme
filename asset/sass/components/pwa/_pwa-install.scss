@@ -78,7 +78,7 @@
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-lg);
     font-size: $font__sm-size;
-    line-height: var(--line-height-normal);
+    line-height: var(--leading-normal);
 
     // A small pointer up toward the button cluster.
     &::before {

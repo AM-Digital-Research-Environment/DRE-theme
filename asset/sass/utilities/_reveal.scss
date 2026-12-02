@@ -13,12 +13,17 @@
 // reduced-motion visitors.
 // ==========================================================================
 
-[data-reveal="hidden"] {
-    opacity: 0;
-    transform: translateY(0.75rem);   // 12px — matches the module's translateY(12px)
+// On both states: a transition runs with the value of the state it goes TO, so
+// declared only on "hidden" the arrival at "shown" had none and cards snapped in.
+[data-reveal] {
     transition:
         opacity 0.5s cubic-bezier(0.19, 1, 0.22, 1),
         transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+[data-reveal="hidden"] {
+    opacity: 0;
+    transform: translateY(0.75rem);   // 12px — matches the module's translateY(12px)
     will-change: opacity, transform;
 }
 

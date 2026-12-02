@@ -62,12 +62,20 @@ msgstr ""
 msgid "0 results"
 msgstr ""
 
-#: view/omeka/site/item/browse.phtml:44
+#: view/omeka/site/item/browse.phtml:43
 msgid "A project’s collection."
 msgstr ""
 
-#: view/common/resource-values.phtml:165
+#: view/common/resource-values.phtml:166
 msgid "about %s words"
+msgstr ""
+
+#: view/common/banner.phtml:119
+msgid "About the collection"
+msgstr ""
+
+#: view/omeka/site/item/show.phtml:133
+msgid "About this record"
 msgstr ""
 
 #: helper/ResourceGroups.php:64
@@ -143,7 +151,7 @@ msgstr ""
 msgid "Authors & named persons"
 msgstr ""
 
-#: view/layout/layout.phtml:234
+#: view/layout/layout.phtml:241
 msgid "Back to top"
 msgstr ""
 
@@ -183,7 +191,7 @@ msgstr ""
 msgid "Browser storage is unavailable. This list will last for this page only. Export it to keep a copy."
 msgstr ""
 
-#: view/common/resource-values.phtml:192
+#: view/common/resource-values.phtml:193
 msgid "by %s"
 msgstr ""
 
@@ -213,7 +221,7 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: view/common/header.phtml:107
+#: view/common/header.phtml:120
 msgid "Close menu"
 msgstr ""
 
@@ -246,8 +254,8 @@ msgid "Continue to %s."
 msgstr ""
 
 #: view/common/record-apparatus-rows.phtml:57
-#: view/common/record-apparatus.phtml:100
-#: view/common/record-apparatus.phtml:94
+#: view/common/record-apparatus.phtml:101
+#: view/common/record-apparatus.phtml:95
 msgid "Copied"
 msgstr ""
 
@@ -260,13 +268,17 @@ msgid "Copy citation"
 msgstr ""
 
 #: helper/RecordApparatus.php:84
-#: view/common/record-apparatus.phtml:101
+#: view/common/record-apparatus.phtml:102
 msgid "Copy link"
 msgstr ""
 
 #: helper/RecordApparatus.php:133
 #: view/common/record-linked-data.phtml:26
 msgid "Copy permanent link"
+msgstr ""
+
+#: helper/BrowseSort.php:98
+msgid "Date added"
 msgstr ""
 
 #: view/common/numeric-timestamp.phtml:19
@@ -302,7 +314,7 @@ msgstr ""
 msgid "Digital Research Environment (DRE)"
 msgstr ""
 
-#: view/common/header.phtml:79
+#: view/common/header.phtml:92
 msgid "Dismiss"
 msgstr ""
 
@@ -314,7 +326,7 @@ msgstr ""
 msgid "DOI"
 msgstr ""
 
-#: view/common/record-apparatus.phtml:109
+#: view/common/record-apparatus.phtml:110
 msgid "Download"
 msgstr ""
 
@@ -362,19 +374,19 @@ msgstr ""
 msgid "Formats"
 msgstr ""
 
-#: view/common/record-access.phtml:146
+#: view/common/record-access.phtml:148
 msgid "Found a mistake in this record? Tell the DRE."
 msgstr ""
 
-#: helper/ResourceGroups.php:158
+#: helper/ResourceGroups.php:162
 msgid "Full text"
 msgstr ""
 
-#: view/common/resource-values.phtml:163
+#: view/common/resource-values.phtml:164
 msgid "Full text loaded"
 msgstr ""
 
-#: helper/ResourceGroups.php:168
+#: helper/ResourceGroups.php:172
 msgid "Further details"
 msgstr ""
 
@@ -406,7 +418,7 @@ msgstr ""
 msgid "How to reach the material, and how to reuse what AMIRA publishes."
 msgstr ""
 
-#: helper/ResourceGroups.php:142
+#: helper/ResourceGroups.php:146
 msgid "Identifiers & sources"
 msgstr ""
 
@@ -418,7 +430,7 @@ msgstr ""
 msgid "In the collection"
 msgstr ""
 
-#: view/common/header.phtml:77
+#: view/common/header.phtml:90
 msgid "Install app"
 msgstr ""
 
@@ -440,6 +452,14 @@ msgstr ""
 msgid "It comes from %s. The original material is kept elsewhere: the images or files shown here are copies for reference and may show only part of it."
 msgstr ""
 
+#: helper/ResourceTags.php:25
+msgid "Item"
+msgstr ""
+
+#: helper/ResourceTags.php:26
+msgid "Item set"
+msgstr ""
+
 #: view/common/block-layout/item-with-metadata.phtml:62
 #: view/common/linked-resources.phtml:29
 #: view/omeka/site/index/search.phtml:19
@@ -454,8 +474,8 @@ msgstr ""
 #: view/common/linked-resources.phtml:28
 #: view/hierarchy/site/index/hierarchy.phtml:80
 #: view/omeka/site/index/search.phtml:18
-#: view/omeka/site/item/browse.phtml:59
-#: view/omeka/site/item/browse.phtml:61
+#: view/omeka/site/item/browse.phtml:58
+#: view/omeka/site/item/browse.phtml:60
 msgid "Items"
 msgstr ""
 
@@ -479,7 +499,7 @@ msgstr ""
 msgid "Licence of the material"
 msgstr ""
 
-#: helper/RecordLinkedData.php:126
+#: helper/RecordLinkedData.php:129
 #: view/common/record-linked-data.phtml:34
 msgid "Linked data"
 msgstr ""
@@ -503,7 +523,7 @@ msgstr ""
 msgid "Loading connections…"
 msgstr ""
 
-#: view/common/resource-values.phtml:162
+#: view/common/resource-values.phtml:163
 msgid "Loading the full text…"
 msgstr ""
 
@@ -511,10 +531,11 @@ msgstr ""
 msgid "Locations"
 msgstr ""
 
-#: view/common/resource-values.phtml:191
+#: view/common/resource-values.phtml:192
 msgid "Machine-generated"
 msgstr ""
 
+#: helper/ResourceTags.php:27
 #: view/common/linked-resources.phtml:30
 #: view/common/resource-page-block-layout/media-list.phtml:8
 #: view/omeka/site/index/search.phtml:20
@@ -553,7 +574,7 @@ msgstr ""
 msgid "Months"
 msgstr ""
 
-#: view/common/record-access.phtml:152
+#: view/common/record-access.phtml:154
 msgid "More about access"
 msgstr ""
 
@@ -591,7 +612,7 @@ msgstr ""
 msgid "No pages match this search."
 msgstr ""
 
-#: view/common/record-access.phtml:138
+#: view/common/record-access.phtml:140
 msgid "No reply?"
 msgstr ""
 
@@ -599,7 +620,7 @@ msgstr ""
 msgid "No saved records yet."
 msgstr ""
 
-#: view/common/resource-values.phtml:178
+#: view/common/resource-values.phtml:179
 msgid "no. %s"
 msgstr ""
 
@@ -607,7 +628,7 @@ msgstr ""
 msgid "None linked to this record."
 msgstr ""
 
-#: view/common/record-access.phtml:123
+#: view/common/record-access.phtml:125
 msgid "Not %s: it keeps the material but does not handle access requests."
 msgstr ""
 
@@ -635,8 +656,8 @@ msgstr ""
 msgid "Open media record"
 msgstr ""
 
-#: view/common/header.phtml:106
-#: view/common/header.phtml:109
+#: view/common/header.phtml:119
+#: view/common/header.phtml:122
 msgid "Open menu"
 msgstr ""
 
@@ -644,11 +665,11 @@ msgstr ""
 msgid "Open results as a page"
 msgstr ""
 
-#: view/common/record-access.phtml:116
+#: view/common/record-access.phtml:118
 msgid "or the project’s researchers, listed on this page"
 msgstr ""
 
-#: view/common/record-access.phtml:119
+#: view/common/record-access.phtml:121
 msgid "or the research team of %s"
 msgstr ""
 
@@ -694,7 +715,7 @@ msgstr ""
 msgid "Pagination, top"
 msgstr ""
 
-#: view/omeka/site/media/show.phtml:22
+#: view/omeka/site/media/show.phtml:21
 msgid "Part of %s"
 msgstr ""
 
@@ -733,7 +754,7 @@ msgstr ""
 msgid "Previous"
 msgstr ""
 
-#: view/common/header.phtml:127
+#: view/common/header.phtml:140
 msgid "Primary navigation"
 msgstr ""
 
@@ -743,7 +764,7 @@ msgid_plural "principal investigators"
 msgstr[0] ""
 msgstr[1] ""
 
-#: view/common/resource-values.phtml:205
+#: view/common/resource-values.phtml:206
 #: view/common/value-annotation-resource-values.phtml:42
 msgid "Private"
 msgstr ""
@@ -792,7 +813,7 @@ msgstr ""
 msgid "RDSpace, University of Bayreuth"
 msgstr ""
 
-#: view/common/resource-values.phtml:164
+#: view/common/resource-values.phtml:165
 msgid "Read the full text"
 msgstr ""
 
@@ -820,6 +841,10 @@ msgstr ""
 msgid "Relationship"
 msgstr ""
 
+#: helper/BrowseSort.php:53
+msgid "Relevance"
+msgstr ""
+
 #: view/common/resource-page-block-layout/linked-resources.phtml:21
 msgid "Reload page"
 msgstr ""
@@ -828,7 +853,7 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
-#: view/common/record-access.phtml:149
+#: view/common/record-access.phtml:151
 #: view/common/record-access.phtml:48
 msgid "Report an error in this record"
 msgstr ""
@@ -841,16 +866,16 @@ msgstr ""
 msgid "Research items"
 msgstr ""
 
-#: view/common/header.phtml:64
+#: view/common/header.phtml:77
 #: view/common/shortlist.phtml:9
 msgid "Research shortlist"
 msgstr ""
 
-#: helper/ResourceGroups.php:131
+#: helper/ResourceGroups.php:134
 msgid "Rights & access"
 msgstr ""
 
-#: helper/RecordLinkedData.php:134
+#: helper/RecordLinkedData.php:137
 msgid "Same as"
 msgstr ""
 
@@ -898,6 +923,7 @@ msgstr ""
 msgid "Search results for “%s”"
 msgstr ""
 
+#: view/common/banner.phtml:105
 #: view/common/banner.phtml:106
 #: view/common/dre-search-redirect.phtml:54
 #: view/common/dre-search-redirect.phtml:56
@@ -906,11 +932,11 @@ msgstr ""
 #: view/common/error-page.phtml:51
 #: view/hierarchy/site/index/hierarchy.phtml:86
 #: view/omeka/site/item-set/browse.phtml:25
-#: view/omeka/site/item/browse.phtml:77
+#: view/omeka/site/item/browse.phtml:76
 msgid "Search the collection"
 msgstr ""
 
-#: view/omeka/site/item/browse.phtml:75
+#: view/omeka/site/item/browse.phtml:74
 msgid "Search these records"
 msgstr ""
 
@@ -934,7 +960,7 @@ msgstr ""
 msgid "Selected relationship"
 msgstr ""
 
-#: view/common/header.phtml:128
+#: view/common/header.phtml:141
 msgid "Show submenu for “%s”"
 msgstr ""
 
@@ -950,7 +976,7 @@ msgstr ""
 msgid "Site pages"
 msgstr ""
 
-#: view/layout/layout.phtml:213
+#: view/layout/layout.phtml:220
 msgid "Skip to main content"
 msgstr ""
 
@@ -991,11 +1017,11 @@ msgstr ""
 msgid "Submit"
 msgstr ""
 
-#: view/common/header.phtml:88
+#: view/common/header.phtml:101
 msgid "Switch to dark mode"
 msgstr ""
 
-#: view/common/header.phtml:87
+#: view/common/header.phtml:100
 msgid "Switch to light mode"
 msgstr ""
 
@@ -1013,11 +1039,11 @@ msgid_plural "The collections %s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: view/common/record-access.phtml:131
+#: view/common/record-access.phtml:133
 msgid "The Digital Research Environment (DRE): %s"
 msgstr ""
 
-#: view/common/resource-values.phtml:164
+#: view/common/resource-values.phtml:165
 msgid "The full text could not be loaded. Try again"
 msgstr ""
 
@@ -1029,11 +1055,11 @@ msgstr ""
 msgid "The project team described its material following the curation guidelines of the Digital Research Environment (DRE) and answers for the descriptions. AMIRA holds the descriptions only, not the material."
 msgstr ""
 
-#: view/common/record-access.phtml:116
+#: view/common/record-access.phtml:118
 msgid "The project’s researchers, listed on this page"
 msgstr ""
 
-#: view/common/record-access.phtml:120
+#: view/common/record-access.phtml:122
 msgid "The research team of %s"
 msgstr ""
 
@@ -1053,7 +1079,7 @@ msgstr ""
 msgid "The viewer is unavailable. Please try reloading the page."
 msgstr ""
 
-#: view/omeka/site/item/browse.phtml:45
+#: view/omeka/site/item/browse.phtml:44
 msgid "These records come from %s. The project’s page presents them with its description, its team and their visualisations."
 msgstr ""
 
@@ -1086,11 +1112,11 @@ msgstr ""
 msgid "Title (Z–A)"
 msgstr ""
 
-#: view/common/header.phtml:78
+#: view/common/header.phtml:91
 msgid "To install this app, tap the Share button, then “Add to Home Screen”."
 msgstr ""
 
-#: view/common/header.phtml:86
+#: view/common/header.phtml:99
 msgid "Toggle dark mode"
 msgstr ""
 
@@ -1169,7 +1195,7 @@ msgstr ""
 msgid "Workers in/from Bahia"
 msgstr ""
 
-#: view/common/record-access.phtml:139
+#: view/common/record-access.phtml:141
 msgid "Write to the DRE: %s"
 msgstr ""
 

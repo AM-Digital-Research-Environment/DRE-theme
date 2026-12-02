@@ -28,7 +28,6 @@ if ($itemSetShow) {
 $layout = $this->BrowseLayout();
 $isGrid = $layout['isGrid'];
 
-$bodyTerm = $layout['bodyTerm'];
 $bodyTruncate = $layout['truncate'];
 
 ?>
@@ -97,7 +96,6 @@ $bodyTruncate = $layout['truncate'];
     foreach ($items as $item):
         echo $this->partial('common/resource-card', array_merge($this->ResourceCardData($item), [
             'bodyTruncate' => $bodyTruncate,
-            'isGrid' => $isGrid,
             'reveal' => $revealIndex < 6 ? $revealIndex * 70 : null,
         ]));
         $revealIndex++;

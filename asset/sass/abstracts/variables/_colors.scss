@@ -151,7 +151,9 @@
   // it. Surface-relative here so quiet/balanced keep riding the page scale.
   --masthead-sunken:       var(--surface-sunken);
   --masthead-field-bg:     var(--surface);
-  --masthead-field-border: var(--border-strong);
+  // The field's fill is the band's own, so its outline is all that marks it:
+  // held to 3:1 like every field (--border-strong was 1.9:1 light, 2.3:1 dark).
+  --masthead-field-border: var(--field-border);
   --flag:    var(--primary);
   --numeral: var(--ink-strong);
   --cta-bg:  var(--primary);
@@ -312,7 +314,7 @@ body[data-brand="bold"] {
   --masthead-ink-soft:     oklch(82% 0.026 150);   // 8.5:1
   --masthead-rule:         oklch(74% 0.09 88);
   --masthead-field-bg:     oklch(17% 0.016 165);
-  --masthead-field-border: oklch(40% 0.045 165);
+  --masthead-field-border: oklch(58% 0.045 165);   // 3.5:1 on the ground, 4.6:1 on the field
   --masthead-hair:         oklch(36% 0.040 165);
   --masthead-sunken:       oklch(22% 0.050 165);
   --numeral:               oklch(80% 0.085 88);    // 9.2:1 on the panel

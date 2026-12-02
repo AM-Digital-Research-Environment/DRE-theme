@@ -11,6 +11,32 @@ to create.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Publications file their place of publication under *Origins & context*.** `marcrel:pup` (on the ERef/EPub publication templates, 416 public records) was swept into *People & roles* by the `marcrel:` role prefix. Coordinates (`geo:lat`, `geo:long`) now join it there, and a project's access contact (`dcterms:mediator`) goes to *Rights & access*; both fell to *Further details*. The tests now cover a live publication template (Book chapter, template 14).
+- **A project link saved in the admin form still names its project.** `ProjectCollections::projectsOf()` accepted only `resource` / `resource:item` values, but the Research Items template types `dcterms:isPartOf` as a custom vocabulary, which is what the admin form saves: such a record would have lost its catalogue-record notice and *Access to this material* panel. Links typed to item sets or media are still excluded, and a link must lead to an item of the project class.
+- **Cards arrive with their reveal motion again**, instead of snapping in: the transition was declared on the hidden state only, and a transition runs with the value of the state it goes to. Cards not yet scrolled into view now print (the print reset came before the reveal rules in the stylesheet), and a card starting in the bottom strip of a page that cannot scroll it higher no longer stays hidden (`reveal.js` observes the full viewport).
+- **The masthead search field's outline clears 3:1** (WCAG 1.4.11) in the balanced and quiet presences (`--field-border`, was 1.9:1 light and 2.3:1 dark) and in bold dark (was 1.6:1); the token lint now asserts it wherever the field's fill does not mark it. The carousel's arrows show their chevron at rest (it was painted the button's own green), and the selected citation style carries a primary underline.
+- **Keyboard and screen-reader users can reach the iOS install hint.** It follows its button in the tab order and takes focus on its Dismiss control; before, Tab landed on the theme toggle and closed it.
+- "Read the full text" finds a text whose opening is mostly whitespace (OCR and PDF layers), which reported *Could not load*.
+- Accessibility: a single-style citation no longer names a plain paragraph (`aria-labelledby` without a role); the item-with-metadata block's field groups are `h3` under its per-item `h2` (were `h4`); the home banner's search form and catalogue column and the record rail carry accessible names; the advanced-search time toggles name their checkbox, not its label.
+- Online copies and *Same as* links written two ways (`http://dx.doi.org/…` and `https://doi.org/…`, a trailing slash, `www.`) are listed once, and an IdRef IRI (`…/027193632/id`) shows its identifier, not `id`.
+- *Who to ask* no longer offers "the research team" again after naming the PIs when the team is only its PIs.
+- A failing DRE Search no longer takes every page down: `dreSearchAssets()` and the header's `dreSearchBar()` are guarded like the other module helpers, logging through `IntegrationWarning` and falling back to core search. `dreSearchAssets()` is no longer echoed before the doctype.
+- The Linked resources block runs no further queries for a record nothing links to, and reuses the count it already has; a project's record count hydrates no record.
+- The research shortlist's CSV export is served as `text/csv` and its download URL lives a minute (a save sheet on iOS could outlast the second it had).
+
+### Changed
+
+- **The token fallback files carry the `--panel-*` tokens**, which `DESIGN-INTEGRATION.md` publishes as stable: the Sass reader stopped at the first `)` of `am-panel-tokens(var(--surface))` and dropped them. Re-vendor into the modules (`npm run vendor:lint`).
+- **The shared token rules see past a `//` comment that names a glob.** `// see asset/img/*.svg` opened a block comment that never closed, blinding the lint to the rest of `_mixins.scss` and all of `_error-page.scss` (and the same in every module's vendored copy). The four values it had hidden are now on the scales: the button padding (`--space-3` / `--space-6`, was 0.7rem / 1.4rem) and line height (`--leading-snug`), and the error-page title's line height (`--leading-tight`).
+- The translation template picks up strings marked `// @translate` after a closing bracket or semicolon: *Relevance*, *Date added*, *Item* and *Item set* were missing.
+- Tests and CI: two layout checks that passed whatever the page loaded now look for the minified scripts; the stale-output check counts `scripts/build-css.mjs` as a CSS input; the contract-drift workflow runs when `dre-tokens-fallback.css` changes; the release workflow requires `asset/js/dist/` in the package.
+
+### Removed
+
+- Dead code: the unused `ubt.webp` image, the resource card's `$isGrid` and `$decorationClass` parameters with the thumbnail-decoration toggle in `browse.js` and its style, unused template locals, an unreachable `readonly` in the pagination, and dead Sass declarations. Internal uses of the deprecated `--line-height-*` aliases now read `--leading-*`.
+
 ## [2.56.0] - 2026-12-01
 
 ### Added

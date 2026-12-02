@@ -1,6 +1,4 @@
 <?php
-$translate = $this->plugin('translate');
-$escape = $this->plugin('escapeHtml');
 
 // browse.js fetches Masonry itself, and only where the engine cannot lay the
 // grid out natively (display: grid-lanes).
@@ -46,7 +44,6 @@ $showBody = in_array('resource-body', $this->components);
                 'showBody' => $showBody, 'showThumbnail' => $showThumbnail,
             ]), [
                 'bodyTruncate' => $bodyTruncate,
-                'isGrid' => $isGrid,
                 'showHeading' => $showHeading,
                 'showTags' => $showHeading,
                 // The block's resourceType is a controller name ("item"), not

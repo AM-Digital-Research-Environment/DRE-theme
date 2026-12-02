@@ -21,6 +21,7 @@ on:
     paths:
       - scripts/lib/token-rules.mjs
       - asset/css/dre-tokens-fallback.json
+      - asset/css/dre-tokens-fallback.css
       - scripts/vendor-lint.mjs
       - scripts/lib/integration-contract.mjs
       - scripts/check-integration-contract.mjs

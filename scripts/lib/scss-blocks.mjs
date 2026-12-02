@@ -38,6 +38,9 @@ export function blockBody(src, opener, fromIndex = 0) {
   return null;
 }
 
+/** `@include name;` or `@include name(args);`, args nesting up to two levels of parentheses. */
+const INCLUDE = /@include\s+([\w-]+)\s*(?:\(((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\))?\s*;/g;
+
 /**
  * `--name: value;` pairs declared directly in a block, in source order.
  *
@@ -58,8 +61,11 @@ export function declarations(body, mixins = new Map(), seen = new Set()) {
       // Expanded IN PLACE, so a declaration written after the include still
       // wins — which is exactly how dark overrides --masthead-field-bg. Matched
       // globally because a one-line block can carry several
-      // (`:root { @include a; @include b; }`).
-      for (const include of bare.matchAll(/@include\s+([\w-]+)\s*(?:\(([^)]*)\))?\s*;/g)) {
+      // (`:root { @include a; @include b; }`). The argument list may nest two
+      // levels of parentheses (`var(--surface)`, `color-mix(…, var(--x))`):
+      // `[^)]*` stopped at the first `)`, so the include never matched and
+      // every --panel-* token was missing from the fallback files.
+      for (const include of bare.matchAll(INCLUDE)) {
         const mixin = mixins.get(include[1]);
         if (!mixin || seen.has(include[1])) continue;
         const args = include[2] ? splitTopLevelArgs(include[2]) : [];

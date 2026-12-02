@@ -40,10 +40,4 @@ figure {
         z-index: 2;
         pointer-events: none;
     }
-
-    &--thumbnail {
-        img {
-            border-radius: var(--radius-md);
-        }
-    }
 }

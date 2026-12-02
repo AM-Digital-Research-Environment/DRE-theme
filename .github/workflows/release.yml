@@ -157,7 +157,7 @@ jobs:
           do
             grep -qxF "DRE-theme/$required" "$RUNNER_TEMP/paths.txt" || { echo "::error::missing from package: $required"; fail=1; }
           done
-          for dir in helper/ asset/fonts/ asset/img/ asset/js/; do
+          for dir in helper/ asset/fonts/ asset/img/ asset/js/ asset/js/dist/; do
             grep -q "^DRE-theme/$dir" "$RUNNER_TEMP/paths.txt" || { echo "::error::missing from package: $dir"; fail=1; }
           done
 

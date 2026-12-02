@@ -35,12 +35,15 @@
                 }
                 o.unobserve(el);
             });
-        }, { rootMargin: '0px 0px -8% 0px' });
+        });
 
         // Only what is still below the fold waits to arrive. Cards already on
         // screen have been painted by now; hiding them would flash them out and
         // back in and delay the largest paint. All reads before any write.
-        const fold = window.innerHeight * 0.92;
+        // The fold is the viewport's own edge, as is the observer's root: with
+        // a shrunk root (-8%) a card starting in the bottom strip of a page that
+        // cannot scroll it higher never intersected and stayed hidden.
+        const fold = window.innerHeight;
         const pending = Array.from(els).filter((el) => el.getBoundingClientRect().top >= fold);
         pending.forEach((el) => {
             el.setAttribute('data-reveal', 'hidden');

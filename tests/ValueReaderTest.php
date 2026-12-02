@@ -105,6 +105,8 @@ dre_check($failures, $checks, 'RecordAccess and RecordLinkedData read hosts the 
     && RecordLinkedData::register('https://www.wikidata.org/entity/Q42') === ['label' => 'Wikidata', 'id' => 'Q42']
     && RecordAccess::linkLabel('https://www.example.org/x') === 'example.org'
     && RecordLinkedData::register('https://www.example.org/x') === ['label' => 'example.org', 'id' => '']);
+dre_check($failures, $checks, "IdRef's entity IRI ends in /id: the identifier is the segment before",
+    RecordLinkedData::register('https://www.idref.fr/027193632/id') === ['label' => 'IdRef', 'id' => '027193632']);
 
 // --- The project predicate -------------------------------------------------------
 $project = new ReaderTestResource('A project', 1797);

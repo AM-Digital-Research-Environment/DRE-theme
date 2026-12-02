@@ -62,10 +62,6 @@
         height: auto;
         max-width: 100%;
 
-        img {
-            outline-offset: -10px;
-        }
-
         @include bp-up($md) {
             max-width: 150px;
         }
@@ -76,10 +72,6 @@
 
         @include bp-up($xl) {
             max-width: 370px;
-
-            img {
-                outline-offset: -20px;
-            }
         }
     }
 }

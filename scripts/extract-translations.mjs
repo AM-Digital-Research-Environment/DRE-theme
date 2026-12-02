@@ -72,7 +72,9 @@ function poEscape(s) {
 const STR = `(?:'((?:[^'\\\\]|\\\\.)*)'|"((?:[^"\\\\]|\\\\.)*)")`;
 const RE_TRANSLATE = new RegExp(`(?:->|\\$)translate\\s*\\(\\s*${STR}`, 'g');
 const RE_PLURAL = new RegExp(`(?:->|\\$)translatePlural\\s*\\(\\s*${STR}\\s*,\\s*${STR}`, 'g');
-const RE_MARKER = new RegExp(`${STR}\\s*,?\\s*//\\s*@translate`, 'g');
+// The string may close an array or a call and end a statement before the
+// marker: `'Item'], // @translate`, `'Relevance'; // @translate`.
+const RE_MARKER = new RegExp(`${STR}\\s*[)\\]]*\\s*[;,]?\\s*//\\s*@translate`, 'g');
 
 const lineOf = (src, index) => src.slice(0, index).split('\n').length;
 const pick = (m, a, b) => (m[a] !== undefined ? phpString(m[a], "'") : phpString(m[b], '"'));

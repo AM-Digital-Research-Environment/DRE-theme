@@ -92,9 +92,10 @@ helper first.
   header bar (layout chrome) has the bundle on every page, not only on pages
   with a search block.
 - **Absent:** guarded by `has('dreSearchAssets')`; nothing is injected.
-- **Not guarded against a throw.** The call is not in a `try`, and the layout
-  runs on every page: a helper that throws is a site-wide 500. The helper
-  itself only reads the current site.
+- **Guarded against a throw:** the call is in a `try` (the layout runs on
+  every page); a failure is logged through `IntegrationWarning` and the page
+  renders without the bundle. The return value is not echoed: it is `''`, and
+  output there would precede the doctype.
 
 ### `dreSearchBar`
 
@@ -127,8 +128,9 @@ helper first.
     whether `filtered()` links exist.
 - **Absent:** the header renders `common/main-header-search` (core site
   search), and every search link goes to core search.
-- **Not guarded against a throw**, like `dreSearchAssets`, and for the same
-  reason a site-wide risk.
+- **Guarded against a throw:** both bars render up front in a `try`; a
+  failure is logged through `IntegrationWarning` and both fall back to core
+  search.
 
 ### `dreCitation`
 
@@ -181,7 +183,7 @@ helper first.
   first crumb *Home* (the trail names it by the site title), and leaves the
   last unlinked.
 - **Absent, `null`, fewer than two crumbs or throwing:** *Home › record*. A throw
-  is caught silently here, without an `IntegrationWarning`.
+  is caught and logged through `IntegrationWarning`, at most once an hour.
 
 ### `dreLinkedData`
 
@@ -432,14 +434,14 @@ crawlers `alternate`). The theme adds neither.
 ### `config/identity-authorities.php`
 
 DRE Linked Data's table of the authorities whose IRIs are identity links
-(Wikidata, Library of Congress, GND, VIAF, ORCID, ISNI, ROR, GeoNames: a
+(Wikidata, Library of Congress, GND, VIAF, ORCID, ISNI, ROR, GeoNames, OpenAlex: a
 `label`, a `pattern` and the `canonical` IRI). DRE SEO carries a byte-identical
 copy; both modules pin its sha256 in their tests. It drives `dreLinkedData`'s
 `sameAs` and DRE SEO's JSON-LD `sameAs`.
 
 The theme does not read the table. It labels each `sameAs` IRI by host with
 its own `RecordLinkedData::REGISTERS`, which also covers registers the table
-does not (DOI, IdRef, OpenAlex, BnF). The contract check asserts that every
+does not (DOI, IdRef, BnF). The contract check asserts that every
 authority's canonical host has an entry there with the same label, so a new
 authority is not shown as a bare host name.
 

@@ -86,12 +86,13 @@
         if (changed) persist(false);
     }
     function syncButtons() {
+        const saved = new Set(records.map(record => record.url));
         document.querySelectorAll('[data-shortlist-save]').forEach(button => {
-            if (!safeUrl(button.dataset.url)) return;
+            const url = safeUrl(button.dataset.url);
+            if (!url) return;
             button.hidden = false;
             // A toggle keeps one name; only its pressed state changes.
-            const saved = records.some(record => record.url === safeUrl(button.dataset.url));
-            button.setAttribute('aria-pressed', String(saved));
+            button.setAttribute('aria-pressed', String(saved.has(url)));
         });
         document.querySelectorAll('[data-shortlist-count]').forEach(node => { node.textContent = records.length; });
     }
@@ -181,13 +182,14 @@
         const content = format === 'json' ? JSON.stringify({version: 1, records}, null, 2)
             // The BOM makes Excel read the CSV as UTF-8 rather than the legacy
             // code page, which would garble accented titles.
-            : format === 'csv' ? '﻿' + ['Title,URL,Citation', ...records.map(r => [r.title, r.url, r.citation].map(csv).join(','))].join('\r\n')
+            : format === 'csv' ? '\uFEFF' + ['Title,URL,Citation', ...records.map(r => [r.title, r.url, r.citation].map(csv).join(','))].join('\r\n')
                 : records.map(r => '- ' + md(r.citation || r.title) + ' — ' + r.url).join('\n');
-        const url = URL.createObjectURL(new Blob([content], {type: format === 'json' ? 'application/json' : 'text/plain;charset=utf-8'}));
+        const url = URL.createObjectURL(new Blob([content], {type: {json: 'application/json', csv: 'text/csv;charset=utf-8'}[format] ?? 'text/plain;charset=utf-8'}));
         const link = document.createElement('a');
         link.href = url; link.download = 'research-shortlist.' + format;
         document.body.append(link); link.click(); link.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        // Long enough for a save sheet (iOS) to read it before the URL goes.
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
     });
     window.addEventListener('storage', event => { if (event.key === key || event.key === null) { read(); enrichSavedRecord(); render(); } });
     // record.js announces every style change, pointer or arrow key alike.

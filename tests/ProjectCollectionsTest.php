@@ -23,6 +23,11 @@ class CollectionTestResource extends ThemeTestResource
     public function value(string $term, array $options = [])
     {
         $all = $this->values[$term] ?? [];
+        // Core's value() keeps only the listed data types, by exact name.
+        if (isset($options['type'])) {
+            $types = array_map('strtolower', (array) $options['type']);
+            $all = array_values(array_filter($all, fn ($v) => in_array(strtolower($v->type()), $types, true)));
+        }
         return ($options['all'] ?? false) ? $all : ($all[0] ?? null);
     }
 }
@@ -61,6 +66,12 @@ $helper->setView($view);
 $set->values['dcterms:isPartOf'] = [new ThemeTestValue('', 'resource:item', $section), new ThemeTestValue('', 'resource:item', $project)];
 dre_check($failures, $checks, 'an item set names its project through dcterms:isPartOf, skipping a non-project link',
     $helper->projectOf($set) === $project && $queries === []);
+
+// Saved in the admin form, the link carries the template's custom vocabulary
+// as its data type, not resource:item: it still names the project.
+$set->values['dcterms:isPartOf'] = [new ThemeTestValue('', 'customvocab:6', $project)];
+dre_check($failures, $checks, 'a project link typed by the template\'s custom vocabulary (customvocab:6) still counts',
+    ProjectCollections::projectsOf($set) === [$project]);
 
 unset($set->values['dcterms:isPartOf']);
 $found = ['items' => [$section, $project]];

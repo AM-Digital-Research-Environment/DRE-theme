@@ -5,26 +5,16 @@
     padding-right: 45px;
 
     .slick-arrow {
-        // Keep the filled-primary disc the bare-button base used to give these:
-        // the chevron mask flips to white on hover (below), which only reads on
-        // the green fill. The declarations after the include restore the round
-        // 40px outline shape.
+        // The filled-primary disc of a primary button, its chevron in the
+        // button's own label colour: --primary-contrast reads on the fill at
+        // rest and on hover, in both schemes (the chevron was painted --primary,
+        // green on green, and only showed on hover). The declarations after the
+        // include restore the round 40px outline shape.
         @include primary-button;
         border: 1px solid $color__hr;
         border-radius: 50%;
         height: 40px;
         width: 40px;
-
-        &:hover {
-            //background-color: transparent;
-
-            .slick-prev-icon,
-            .slick-next-icon {
-                &::before {
-                    background-color: $color__white;
-                }
-            }
-        }
 
         &.slick-next {
             padding-left: 3px;
@@ -36,36 +26,12 @@
             left: -45px;
         }
 
-        .slick-prev-icon,
-        .slick-next-icon {
-            &::before {
-                content: "";
-                display: inline-block;
-                width: 22px;
-                height: 22px;
-                background-color: $color__buttons;
-                -webkit-mask-repeat: no-repeat;
-                mask-repeat: no-repeat;
-                -webkit-mask-position: center;
-                mask-position: center;
-                -webkit-mask-size: contain;
-                mask-size: contain;
-                transition: background-color var(--transition-base);
-            }
+        .slick-prev-icon::before {
+            @include svg-icon($icon-chevron-left, 22px, var(--primary-contrast));
         }
 
-        .slick-prev-icon {
-            &::before {
-                -webkit-mask-image: url($icon-chevron-left);
-                mask-image: url($icon-chevron-left);
-            }
-        }
-
-        .slick-next-icon {
-            &::before {
-                -webkit-mask-image: url($icon-chevron-right);
-                mask-image: url($icon-chevron-right);
-            }
+        .slick-next-icon::before {
+            @include svg-icon($icon-chevron-right, 22px, var(--primary-contrast));
         }
     }
 

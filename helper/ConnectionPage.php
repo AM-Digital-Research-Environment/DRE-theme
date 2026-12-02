@@ -79,8 +79,10 @@ final class ConnectionPage extends AbstractHelper
         [$type, $spec] = explode(':', $property, 2);
         $spec = $spec ?: null;
         $base = self::narrow($builder($type, $spec), $state, true);
-        $total = self::distinctCount($base);
-        $classes = self::classes(self::classRows(self::narrow($builder($type, $spec), $state, false)));
+        // A whole type was just counted, narrowed as $base is, in the loop above.
+        // A record nothing links to (most leaf items) skips the remaining queries.
+        $total = $spec === null ? $typeTotals[$type] : self::distinctCount($base);
+        $classes = $setTotal === 0 ? [] : self::classes(self::classRows(self::narrow($builder($type, $spec), $state, false)));
         if ($state['class'] !== null && !in_array($state['class'], array_column($classes, 'id'), true)) {
             // The selected kind stays listed (and undoable) when nothing matches it.
             $class = $state['class'] ? $entityManager->find('Omeka\Entity\ResourceClass', $state['class']) : null;
@@ -93,7 +95,7 @@ final class ConnectionPage extends AbstractHelper
         $page = min($state['page'], max(1, (int) ceil($total / $perPage)));
         $direction = $state['sort'] === 'title-desc' ? 'DESC' : 'ASC';
         // DISTINCT needs its ORDER BY columns selected (MySQL error 3065).
-        $ids = (clone $base)->select(['resource.id id', 'resource.title title'])->distinct()
+        $ids = $total === 0 ? [] : (clone $base)->select(['resource.id id', 'resource.title title'])->distinct()
             ->orderBy('resource.title', $direction)->addOrderBy('resource.id', $direction)->setFirstResult(($page - 1) * $perPage)
             ->setMaxResults($perPage)->getQuery()->getArrayResult();
         $subjectValues = [];

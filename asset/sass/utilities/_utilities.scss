@@ -14,10 +14,11 @@
 --------------------------------------------- */
 @forward "visibility";
 
-/* Print
---------------------------------------------- */
-@forward "print";
-
 /* Reveal-on-scroll (shared arrival grammar)
 --------------------------------------------- */
 @forward "reveal";
+
+/* Print — last: its resets (e.g. a not-yet-revealed card printing visible)
+   tie on specificity with the screen rules and must come after them.
+--------------------------------------------- */
+@forward "print";

@@ -109,9 +109,12 @@ final class ResourceGroups extends AbstractHelper
                 'dcterms:type', 'dcterms:language', 'dcterms:audience',
                 // The number follows the series it numbers: the record renders
                 // the pair as one "Series: Cluster Chronicles no. 4" row.
+                // marcrel:pup is the publications' "Place of publication": named
+                // here so the people group's marcrel: sweep does not take it.
                 'dcterms:isPartOf', 'bibo:number', 'frapo:isFundedBy', 'dcterms:publisher',
-                'bibo:presentedAt', 'dre:series', 'dre:generatedBy',
-                'dcterms:spatial', 'dcterms:provenance', 'dcterms:temporal',
+                'marcrel:pup', 'bibo:presentedAt', 'dre:series', 'dre:generatedBy',
+                // geo:lat / geo:long: the coordinates on Location and Organisation records.
+                'dcterms:spatial', 'geo:lat', 'geo:long', 'dcterms:provenance', 'dcterms:temporal',
                 'dcterms:date', 'dcterms:created', 'dcterms:issued',
                 'fabio:hasDateCollected', 'dcterms:dateAccepted',
                 'dcterms:available', 'dcterms:valid', 'dcterms:modified',
@@ -132,7 +135,8 @@ final class ResourceGroups extends AbstractHelper
             'layout' => self::LAYOUT_ROWS,
             'terms' => [
                 'dcterms:license', 'dcterms:rights', 'dcterms:rightsHolder',
-                'dcterms:accessRights', 'dcterms:dateCopyrighted',
+                // dcterms:mediator: a project's access contact (RecordAccess).
+                'dcterms:accessRights', 'dcterms:mediator', 'dcterms:dateCopyrighted',
                 'dre:security', 'dcterms:format', 'dcterms:medium',
                 'dcterms:extent',
             ],

@@ -56,7 +56,8 @@ foreach ($this->ResourceGroups($values) as $group) {
     }
     if ($rendered) $groups[] = $group + ['rendered' => $rendered, 'id' => $prefix . '-' . $group['key']];
 }
-$headingTag = $recordChrome ? 'h2' : 'h4';
+// Under a block's per-item h2 (item-with-metadata) the groups are the next level.
+$headingTag = $recordChrome ? 'h2' : 'h3';
 // ?full-text=1 renders every full text whole: where "Read the full text" leads
 // for a private value, and what fulltext.js reads it from (see below).
 $fullTextWhole = '1' === $this->params()->fromQuery('full-text');

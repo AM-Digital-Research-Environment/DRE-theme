@@ -49,12 +49,14 @@
         say(container.dataset.loading);
         if (recovery) recovery.hidden = true;
         container.setAttribute('aria-busy', 'true');
-        const endpoint = new URL(container.dataset.connectionEndpoint, location.href);
-        const params = connectionState(destination);
-        stateKeys.forEach(key => {
-            if (params.has(key)) endpoint.searchParams.set(key, params.get(key));
-        });
         try {
+            // Inside the try: a malformed endpoint fails like any other request
+            // (message shown, busy state cleared), not with aria-busy left set.
+            const endpoint = new URL(container.dataset.connectionEndpoint, location.href);
+            const params = connectionState(destination);
+            stateKeys.forEach(key => {
+                if (params.has(key)) endpoint.searchParams.set(key, params.get(key));
+            });
             const response = await fetch(endpoint, { signal: state.controller.signal, headers: { Accept: 'text/html' } });
             if (!response.ok) throw new Error('Connection request failed');
             const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
@@ -73,10 +75,14 @@
             current.replaceWith(replacement);
             shown.set(container, state.key);
             document.dispatchEvent(new CustomEvent('dre:connections-loaded'));
-            // Re-applying the filters already shown is not a new place in history.
-            if (push && stateKey(new URL(location.href)) !== state.key) history.pushState(null, '', destination);
             // The content is in place from here on: nothing below may fall
             // through to the "failed" message over a block that loaded.
+            // Re-applying the filters already shown is not a new place in
+            // history. Safari throttles pushState with a SecurityError: the
+            // address then lags the block, which is all that is lost.
+            try {
+                if (push && stateKey(new URL(location.href)) !== state.key) history.pushState(null, '', destination);
+            } catch { /* see above */ }
             const result = replacement.querySelector('[data-lr-status]') || replacement.querySelector('.resources-linked__summary');
             say(result ? window.DREUtils.normaliseSpace(result.textContent) : '');
             if (active) (sameControl || replacement.querySelector('summary'))?.focus();

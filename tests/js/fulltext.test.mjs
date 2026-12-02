@@ -77,6 +77,17 @@ test('the API value is matched by its opening, not trusted by index', async () =
     f.w.close();
 });
 
+test('a text whose opening is mostly whitespace still matches its opening', async () => {
+    const f = fixture();
+    // OCR and PDF text layers pad with runs of spaces and blank lines.
+    const padded = 'The opening words of a long transcript,' + ' \n'.repeat(400) + 'and then everything after them.';
+    f.respond(() => ({ ok: true, json: async () => ({ 'bibo:content': [{ '@value': padded }] }) }));
+    f.click();
+    await settle();
+    assert.equal(f.text.textContent, padded);
+    f.w.close();
+});
+
 test('a private value is read from the record page itself', async () => {
     const f = fixture({ fromPage: true });
     f.respond(() => ({ ok: true, text: async () => `<span id="v-text-0">${WHOLE}</span>` }));

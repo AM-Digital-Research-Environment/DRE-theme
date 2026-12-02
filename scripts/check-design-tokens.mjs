@@ -326,4 +326,29 @@ for (const [modeName, tokens] of Object.entries(modeTokens)) {
   checkNonText(modeName, tokens, '--focus-color', ['--background', '--surface', '--surface-raised']);
 }
 
+// The masthead's search field, in every brand presence. Its edge is either its
+// fill against the band (bold light: a pale field on the dark plate) or, when
+// the fill is too close to the band to mark it, its border, which then has to
+// clear 3:1 against the band AND the fill. --masthead-field-border shipped at
+// 1.6–2.4:1 in balanced, quiet and bold dark before this was asserted.
+const mastheads = {
+  'balanced light': modeTokens.light,
+  'balanced dark': modeTokens.dark,
+  'brand=bold light': new Map([...modeTokens.light, ...tokensOf('body[data-brand="bold"]')]),
+  'brand=bold dark': new Map([...modeTokens.dark, ...tokensOf('@mixin am-masthead-bold-dark')]),
+};
+for (const [modeName, tokens] of Object.entries(mastheads)) {
+  const lookup = (n) => (n === '--primary-base' ? seed : tokens.get(n)) ?? null;
+  let fill;
+  try {
+    fill = contrastRatioResolved('var(--masthead-field-bg)', 'var(--masthead-bg)', lookup);
+  } catch (err) {
+    findings.push(`_colors.scss  ${modeName}: the masthead field cannot be resolved (${err.message})`);
+    continue;
+  }
+  if (fill < NON_TEXT) {
+    checkNonText(`${modeName} masthead`, tokens, '--masthead-field-border', ['--masthead-bg', '--masthead-field-bg']);
+  }
+}
+
 report('Design-token contract (incl. computed WCAG text and non-text contrast, both modes)', findings);

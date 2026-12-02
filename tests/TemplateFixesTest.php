@@ -146,8 +146,8 @@ dre_check($failures, $checks, 'a record page renders just its grouped fields und
 dre_check($failures, $checks, 'a record page loads no section-link script',
     !array_filter($view->assets, fn($asset) => str_contains($asset, 'section-links')));
 $embedded = $view->render('common/resource-values', ['resource' => $resource, 'values' => $values, 'recordChrome' => false]);
-dre_check($failures, $checks, 'embedded values use h4 group titles',
-    !str_contains($embedded, '<h2') && str_contains($embedded, '<h4 class="record__group-title">'));
+dre_check($failures, $checks, 'embedded values use h3 group titles, under the block\'s per-item h2',
+    !str_contains($embedded, '<h2') && str_contains($embedded, '<h3 class="record__group-title">'));
 
 // --- Value-annotation popover body: one flat list, no record apparatus -----
 $linked = new class extends ThemeTestResource {

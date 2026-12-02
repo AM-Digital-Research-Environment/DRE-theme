@@ -21,6 +21,11 @@ class AccessTestResource extends ThemeTestResource
     public function value(string $term, array $options = [])
     {
         $all = $this->values[$term] ?? [];
+        // Core's value() keeps only the listed data types, by exact name.
+        if (isset($options['type'])) {
+            $types = array_map('strtolower', (array) $options['type']);
+            $all = array_values(array_filter($all, fn ($v) => in_array(strtolower($v->type()), $types, true)));
+        }
         return ($options['all'] ?? false) ? $all : ($all[0] ?? null);
     }
     public function media(): array { return $this->mediaList; }
@@ -52,6 +57,8 @@ $record->values = [
     'fabio:hasURL' => [
         new ThemeTestValue('https://www.example.org/archive', 'uri'),
         new ThemeTestValue('https://collections.uni-bayreuth.de/de/item/1', 'uri'),
+        // The same copy written another way: scheme, www. and a trailing slash.
+        new ThemeTestValue('http://www.collections.uni-bayreuth.de/de/item/1/', 'uri'),
     ],
     'bibo:doi' => [new ThemeTestValue('10.1234/abc')],
 ];
@@ -292,6 +299,9 @@ dre_check($failures, $checks, 'the panel names the PI and the holder that is not
     str_contains($panel, '>Vierke, Ulf</a>') && str_contains($panel, 'Not Iwalewahaus Bayreuth: it keeps the material'));
 dre_check($failures, $checks, 'the team is a link to the project page, never a list of names',
     str_contains($panel, 'or the research team of <a href="/s/a/item/1790">Of Art Worlds</a>') && !str_contains($panel, 'Researcher, 1'));
+$panel = $view->render('common/record-access', ['resource' => $record, 'access' => ['researchers' => []] + $access]);
+dre_check($failures, $checks, 'a team that is only its PIs is not offered again as "the research team"',
+    str_contains($panel, '>Vierke, Ulf</a>') && !str_contains($panel, 'research team of'));
 dre_check($failures, $checks, 'without a form module the report is a mailto', str_contains($panel, 'class="record-access__report-link" href="mailto:'));
 dre_check($failures, $checks, 'the panel titles are escaped', !str_contains($panel . $notice, '<untitled>'));
 

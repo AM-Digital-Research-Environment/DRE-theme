@@ -71,8 +71,23 @@ check(
     ($chronicles['template']['propertyCount'] ?? 0) > 0 && $uncovered === [],
     implode(', ', $uncovered)
 );
+// A publication template (14, Book chapter): the ERef/EPub sync's records carry
+// marcrel:pup, a place, which the marcrel: prefix would otherwise file under
+// the people.
+$publication = json_decode((string) file_get_contents(__DIR__ . '/fixtures/publication-template.json'), true);
+$uncovered = [];
+foreach ($publication['template']['properties'] ?? [] as $property) {
+    if (null === ResourceGroups::groupKeyFor($property['term'])) {
+        $uncovered[] = $property['term'] . ' ("' . $property['label'] . '")';
+    }
+}
+check(
+    'every property on the live "Book chapter" publication template is placed in a named group',
+    ($publication['template']['propertyCount'] ?? 0) > 0 && $uncovered === [],
+    implode(', ', $uncovered)
+);
 // A real record of each template: every term it carries is placed.
-foreach (['Research Items' => $fixture, 'Cluster Chronicles' => $chronicles] as $label => $data) {
+foreach (['Research Items' => $fixture, 'Cluster Chronicles' => $chronicles, 'publication' => $publication] as $label => $data) {
     $sample = $data['sampleItem'] ?? [];
     $unplaced = array_values(array_filter($sample['terms'] ?? [], fn ($term) => null === ResourceGroups::groupKeyFor($term)));
     check(
@@ -101,6 +116,9 @@ $mustLandIn = [
     'dcterms:abstract' => 'abstract',
     'dcterms:subject' => 'subjects',
     'frapo:isFundedBy' => 'origins',
+    'marcrel:pup' => 'origins',
+    'geo:lat' => 'origins',
+    'dcterms:mediator' => 'rights',
     'dcterms:license' => 'rights',
     'dre:id' => 'identifiers',
     'fabio:hasURL' => 'identifiers',

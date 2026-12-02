@@ -48,7 +48,7 @@ $landmark = match ($position) {
                     echo $this->queryToHiddenInputs($removeQueries); ?>
                     <label>
                         <?php echo $this->escapeHtml($translate('Page')); ?>
-                        <input type="text" name="page" class="page-input-top" value="<?php echo (int) $currentPage; ?>" size="4" <?php echo ($pageCount == 1) ? 'readonly' : ''; ?> aria-label="<?php echo $this->escapeHtmlAttr($translate('Page')); ?>">
+                        <input type="text" name="page" class="page-input-top" value="<?php echo (int) $currentPage; ?>" size="4" aria-label="<?php echo $this->escapeHtmlAttr($translate('Page')); ?>">
                     </label>
                     <span class="page-count"><?php echo $this->escapeHtml($format->translate('of %s', $formatNumber($pageCount))); ?></span>
                     <input type="submit" class="gotopage-btn" value="<?php echo $this->escapeHtmlAttr($translate('Go')); ?>">

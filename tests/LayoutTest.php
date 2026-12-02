@@ -93,7 +93,7 @@ $site = new class($services) extends ThemeNavSite {
     public function getServiceLocator() { return $this->services; }
 };
 
-$render = function (array $themeSettings = [], string $requestUrl = 'https://theme.test/s/a/page/about', array $settingsValues = []) use ($site, $settings): array {
+$render = function (array $themeSettings = [], string $requestUrl = 'https://theme.test/s/a/page/about', array $settingsValues = [], array $callbacks = []) use ($site, $settings): array {
     $view = new LayoutTestView();
     $view->requestUrl = $requestUrl;
     $view->themeSettings = $themeSettings;
@@ -112,6 +112,7 @@ $render = function (array $themeSettings = [], string $requestUrl = 'https://the
     $view->callbacks['url'] = fn($route, $params = [], $options = []) => '/s/a/' . ($params['controller'] ?? $route);
     $view->callbacks['assetUrl'] = fn($file, $module = null) => '/themes/dre/asset/' . $file . '?v=2.33.0';
     $view->callbacks['format'] = fn($number) => number_format((float) $number);
+    foreach ($callbacks as $name => $callback) $view->callbacks[$name] = $callback;
     // Fresh statistics each render: the cache lives in the stub settings.
     $settings->values = [];
     $html = $view->render('layout/layout', ['site' => $site]);
@@ -160,14 +161,14 @@ try {
     dre_check($failures, $checks, 'a malformed brand colour cannot inject CSS and falls back to Uni-Grün',
         str_contains($html, '--primary-base: #009260;') && !str_contains($html, 'display:none'));
     dre_check($failures, $checks, 'PWA off: no manifest island and no install script',
-        !str_contains($html, 'dre-pwa-manifest') && !str_contains($html, 'pwa-install.js'));
+        !str_contains($html, 'dre-pwa-manifest') && !str_contains($html, 'pwa-install.min.js'));
     dre_check($failures, $checks, 'PWA off: favicons, the touch icon and theme-color still render',
         str_contains($html, 'img/pwa/favicon-192.png') && str_contains($html, 'img/pwa/favicon-16.png')
         && str_contains($html, 'rel="apple-touch-icon"') && substr_count($html, 'name="theme-color"') === 2);
     dre_check($failures, $checks, 'PWA off: no web-app install metas',
         !str_contains($html, 'apple-mobile-web-app-capable') && !str_contains($html, 'mobile-web-app-capable'));
     dre_check($failures, $checks, 'shortlist off: no script, dialog or header control',
-        !array_filter($view->inline->files, fn($file) => str_contains($file, 'shortlist.js'))
+        !array_filter($view->inline->files, fn($file) => str_contains($file, 'shortlist.min.js'))
         && !str_contains($html, 'data-shortlist-dialog') && !str_contains($html, 'data-shortlist-open'));
 
     [$html] = $render(['primary_color' => '#7A1F5C', 'masthead_brand' => 'quiet']);
@@ -208,6 +209,12 @@ try {
             . '">.*?Research items.*?3\D{0,3}975#su', $html));
     dre_check($failures, $checks, 'an unknown metric renders as an unlinked, escaped row',
         str_contains($html, '<div class="site-banner__entry">') && str_contains($html, '&lt;b&gt;Unknown&lt;/b&gt;'));
+    // DRE Search installed but failing: the page still renders, with core search
+    // in both header slots, and nothing is printed before the doctype.
+    $boom = fn() => throw new RuntimeException('search down');
+    [$html] = $render([], 'https://theme.test/s/a/page/about', [], ['dreSearchAssets' => $boom, 'dreSearchBar' => $boom]);
+    dre_check($failures, $checks, 'a throwing DRE Search falls back to core search in both header slots',
+        substr_count($html, 'data-core-search') === 2 && str_starts_with(ltrim($html), '<!DOCTYPE html>'));
 } catch (Throwable $e) {
     dre_check($failures, $checks, 'the layout renders without errors or warnings', false,
         get_class($e) . ': ' . $e->getMessage() . ' @ ' . basename($e->getFile()) . ':' . $e->getLine());

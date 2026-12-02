@@ -111,8 +111,10 @@ if ($this->getHelperPluginManager()->has('contactUs')) {
                         <span class="record-access__item"><?php echo $linkList($access['pis']); ?>
                             <span class="record-access__role"><?php echo $escHtml($translatePlural('principal investigator', 'principal investigators', count($access['pis']))); ?></span></span>
                     <?php endif; ?>
-                    <?php // The team itself is listed on the project page; a big project would turn the rail into a staff list. ?>
-                    <?php if ($isProject): ?>
+                    <?php // The team itself is listed on the project page; a big project would turn the rail into a staff list.
+                          // Named only when there is more to it than the PIs just listed. ?>
+                    <?php if ($access['pis'] && empty($access['researchers'])): ?>
+                    <?php elseif ($isProject): ?>
                         <span class="record-access__item"><?php echo $escHtml($access['pis'] ? $translate('or the project’s researchers, listed on this page') : $translate('The project’s researchers, listed on this page')); ?></span>
                     <?php else: ?>
                     <span class="record-access__item"><?php echo $access['pis']

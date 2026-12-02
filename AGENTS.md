@@ -81,8 +81,8 @@ extensions missing it still runs `php -l`, but no PHP test), and fails under
   nor listed in its `ROOT_ALLOWED`. A README link to an ignored file must be an
   absolute GitHub URL.
 - **Tokens are a cross-repository contract.** The modules carry copies of
-  `scripts/lib/token-rules.mjs` and `asset/css/dre-tokens-fallback.json`. After
-  changing either: `npm run build:tokens`, then `npm run vendor:lint` with the
+  `scripts/lib/token-rules.mjs` and `asset/css/dre-tokens-fallback.{json,css}`.
+  After changing either: `npm run build:tokens`, then `npm run vendor:lint` with the
   module repositories checked out beside this one. Never hand-edit the
   generated fallback files.
 - **`<details>` content box.** Chromium's `::details-content` defaults to

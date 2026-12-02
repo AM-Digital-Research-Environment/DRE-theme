@@ -11,7 +11,7 @@ echo '<div class="browse-controls">';
 echo $v->render('common/browse-layout-toggle', ['layout' => ['hasToggle' => true, 'isGrid' => true]]);
 echo '</div><div class="resources resource-grid"><div class="grid-sizer"></div><div class="gutter-sizer"></div>';
 foreach (range(1, 6) as $n) {
-    echo $v->render('common/resource-card', ['resource' => new ThemeTestResource('Record ' . $n, $n), 'body' => 'Collection description for browsing.', 'showTags' => false, 'isGrid' => true]);
+    echo $v->render('common/resource-card', ['resource' => new ThemeTestResource('Record ' . $n, $n), 'body' => 'Collection description for browsing.', 'showTags' => false]);
 }
 echo '</div>';
 // The pager under a list, with the variables Omeka's pagination helper passes.

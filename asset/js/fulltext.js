@@ -23,8 +23,13 @@
     function pick(values, index, opening) {
         if (!Array.isArray(values)) return null;
         const prefix = window.DREUtils.normaliseSpace(opening).slice(0, 200);
+        // The opening is cut from at most the first 2000 raw characters
+        // (FullTextPreview::PREVIEW_CHARS), so its first 200 normalised ones lie
+        // within the value's first 2000 too, however much whitespace OCR or a
+        // PDF layer put there. A shorter raw slice could collapse below the
+        // prefix and miss the very text it was cut from.
         const matches = (value) => typeof value?.['@value'] === 'string'
-            && window.DREUtils.normaliseSpace(value['@value'].slice(0, 400)).startsWith(prefix);
+            && window.DREUtils.normaliseSpace(value['@value'].slice(0, 2500)).startsWith(prefix);
         if (matches(values[index])) return values[index]['@value'];
         const found = values.find(matches);
         return found ? found['@value'] : null;

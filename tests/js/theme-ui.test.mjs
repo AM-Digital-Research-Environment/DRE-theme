@@ -269,6 +269,8 @@ test('the PWA install button is a disclosure only on the iOS hint path', () => {
     assert.equal(button.getAttribute('aria-expanded'), 'false');
     button.click();
     assert.equal(button.getAttribute('aria-expanded'), 'true');
+    assert.equal(doc.activeElement, doc.querySelector('.pwa-install__hint-close'), 'the hint takes focus on its Dismiss button');
+    assert.equal(button.nextElementSibling, doc.querySelector('.pwa-install__hint'), 'the hint follows its button in the tab order');
     doc.querySelector('.pwa-install__hint-close').focus();
     assert.ok(doc.querySelector('.pwa-install__hint'), 'focus inside the hint keeps it open');
     button.focus();

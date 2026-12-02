@@ -56,10 +56,6 @@
                 }
                 state.root.classList.toggle('resource-grid', grid);
                 state.root.classList.toggle('resource-list', !grid);
-                state.root.querySelectorAll('.resource').forEach(card => {
-                    const thumb = card.querySelector('.resource__thumbnail');
-                    if (thumb?.classList.contains('decoration')) thumb.classList.toggle('decoration--thumbnail', !grid);
-                });
                 // Both buttons stay operable: disabling the pressed one would drop
                 // keyboard focus to <body> the moment it is activated.
                 state.root.parentElement?.querySelectorAll('.layout-toggle button').forEach(button => {

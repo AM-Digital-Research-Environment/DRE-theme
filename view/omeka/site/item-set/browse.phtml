@@ -45,7 +45,6 @@ $bodyTruncate = $layout['truncate'];
     foreach ($itemSets as $itemSet):
         echo $this->partial('common/resource-card', array_merge($this->ResourceCardData($itemSet), [
             'bodyTruncate' => $bodyTruncate,
-            'isGrid' => $isGrid,
         ]));
     endforeach; ?>
 

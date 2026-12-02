@@ -30,10 +30,10 @@ final class ProjectCollections extends AbstractHelper
 {
     private const PROJECT_CLASS = 'foaf:Project';
     /**
-     * A project is an item, so only links to items can name one (on AMIRA no
-     * item set or media carries the class).
+     * A project is an item (on AMIRA no item set or media carries the class),
+     * so links typed to those never name one.
      */
-    private const LINK_TYPES = ['resource', 'resource:item'];
+    private const NON_ITEM_LINK_TYPES = ['resource:itemset', 'resource:media'];
     /**
      * What the Linked resources block renders on a project's page while DRE
      * Search may list the project's records instead: item/show.phtml either
@@ -65,16 +65,24 @@ final class ProjectCollections extends AbstractHelper
      * The (visible) projects a resource belongs to: its `dcterms:isPartOf`
      * links to foaf:Project items, once each, in value order.
      *
+     * Not an allowlist of data types: the sync writes `resource:item`, but the
+     * Research Items template declares the property as a custom vocabulary
+     * (`customvocab:N`), which is what a value saved in the admin form
+     * carries. Any value linking an item of the project class counts.
+     *
      * @param \Omeka\Api\Representation\AbstractResourceEntityRepresentation $resource
      * @return list<\Omeka\Api\Representation\AbstractResourceEntityRepresentation>
      */
     public static function projectsOf($resource): array
     {
         $projects = [];
-        foreach (ValueReader::values($resource, ValueReader::IS_PART_OF, ['type' => self::LINK_TYPES]) as $value) {
+        foreach (ValueReader::values($resource, ValueReader::IS_PART_OF) as $value) {
             try {
+                if (in_array(strtolower((string) $value->type()), self::NON_ITEM_LINK_TYPES, true)) {
+                    continue;
+                }
                 $linked = $value->valueResource();
-                if (self::isProject($linked)) {
+                if ($linked && $linked->resourceName() === 'items' && self::isProject($linked)) {
                     $projects[(int) $linked->id()] = $linked;
                 }
             } catch (\Throwable $e) {
@@ -158,7 +166,8 @@ final class ProjectCollections extends AbstractHelper
         try {
             return (int) $this->getView()->api()->search('items', [
                 'property' => [self::res(ValueReader::IS_PART_OF, (int) $project->id())],
-                'limit' => 1,
+                // Only the total is read: no record needs hydrating.
+                'limit' => 0,
             ])->getTotalResults();
         } catch (\Throwable $e) {
             return 0;

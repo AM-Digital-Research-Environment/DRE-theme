@@ -75,6 +75,17 @@ test('a field border below 3:1 non-text contrast fails', (t) => {
     assert.doesNotMatch(output, /dark: --field-border/);
 });
 
+test('a masthead field border below 3:1 fails where the fill does not mark the field', (t) => {
+    const root = fixture(t);
+    // The bold-dark value it shipped with: 1.6:1 on the band, 2.1:1 on the field.
+    edit(root, COLORS, (src) => src.replace(/(--masthead-field-border:\s*)oklch\(58% 0\.045 165\)/, '$1oklch(40% 0.045 165)'));
+    const {status, output} = lint(root);
+    assert.equal(status, 1, output);
+    assert.match(output, /brand=bold dark masthead: --masthead-field-border on --masthead-bg is 1\.\d\d:1/);
+    // Bold light's pale field on the dark plate is its own edge: its border is not held to 3:1.
+    assert.doesNotMatch(output, /brand=bold light masthead/);
+});
+
 test('a focus colour below 3:1 against the page fails', (t) => {
     const root = fixture(t);
     // Point the dark-mode focus outline at a near-ground tone.

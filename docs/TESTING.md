@@ -189,8 +189,10 @@ and `npm run lint:ini` keeps the two identical.
 manually. `tests/browser/surfaces.mjs` is the machine-readable route, owner,
 selector, state, and smoke-sample inventory. The Playwright suite is split into
 `core`, `search`, `visualizations`, and `integration` files so a failure points
-at the right repository boundary while `npm run test:live` still runs them as
-one bounded suite.
+at the right repository boundary, plus `canonical-integrations`, which opens
+the canonical DRE Search, item and research-gateway routes and checks that
+each module mounts there; `npm run test:live` still runs them as one bounded
+suite.
 
 Every page context imports `read-only-test.mjs`, which aborts and fails the test
 on any request that could mutate production. `GET`, `HEAD`, and `OPTIONS` are

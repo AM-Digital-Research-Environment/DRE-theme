@@ -29,7 +29,7 @@ echo $v->render('common/browse-layout-toggle', ['layout' => ['hasToggle' => true
 echo '</div><div class="resources resource-grid"><div class="grid-sizer"></div><div class="gutter-sizer"></div>';
 foreach (range(1, 6) as $n) {
     echo $v->render('common/resource-card', ['resource' => new ThemeTestResource('Research record ' . $n, $n),
-        'body' => str_repeat('Collection description for browsing. ', $n % 3 + 1), 'showTags' => false, 'isGrid' => true]);
+        'body' => str_repeat('Collection description for browsing. ', $n % 3 + 1), 'showTags' => false]);
 }
 echo '</div></section>';
 // The Linked resources block over a large linked set: the whole-set total, its

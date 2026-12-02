@@ -88,8 +88,11 @@ final class RecordLinkedData extends AbstractHelper
         $sameAs = [];
         foreach (is_array($data['sameAs'] ?? null) ? $data['sameAs'] : [] as $iri) {
             $href = self::httpUrl($iri);
-            if ($href !== '' && !isset($sameAs[$href])) {
-                $sameAs[$href] = self::register($href) + ['href' => $href];
+            // Keyed like ValueReader compares URLs, so http://dx.doi.org/X and
+            // https://doi.org/X/ are one entry.
+            $key = ValueReader::comparableUrl($href);
+            if ($href !== '' && !isset($sameAs[$key])) {
+                $sameAs[$key] = self::register($href) + ['href' => $href];
             }
         }
 
@@ -163,8 +166,9 @@ final class RecordLinkedData extends AbstractHelper
         } else {
             $segments = explode('/', $path);
             $id = rawurldecode((string) end($segments));
-            // GeoNames' RDF IRI ends in about.rdf: the id is before it.
-            if (preg_match('~\.(?:rdf|html)$~', $id) && count($segments) > 1) {
+            // GeoNames' RDF IRI ends in about.rdf and IdRef's entity IRI in
+            // /id (…/027193632/id): the id is the segment before.
+            if ((preg_match('~\.(?:rdf|html)$~', $id) || $id === 'id') && count($segments) > 1) {
                 $id = rawurldecode($segments[count($segments) - 2]);
             }
         }

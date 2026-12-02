@@ -48,7 +48,7 @@ export const CONTRACT = [
     checks: [
       { type: 'helper', repo: 'search', file: 'config/module.config.php', name: 'dreSearchAssets' },
       { type: 'includes', repo: 'search', file: 'src/View/Helper/SearchAssets.php', text: [re(String.raw`function __invoke\(\)\s*:\s*string`)] },
-      { type: 'includes', repo: 'theme', file: 'view/layout/layout.phtml', text: ["has('dreSearchAssets')", 'echo $this->dreSearchAssets();'] },
+      { type: 'includes', repo: 'theme', file: 'view/layout/layout.phtml', text: ["has('dreSearchAssets')", '$this->dreSearchAssets();'] },
     ],
   },
   {

@@ -73,11 +73,12 @@
     background: var(--surface);
     color: var(--ink);
     &::backdrop { background: rgb(0 0 0 / .5); }
-    &__head, &__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+    &__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
     &__head {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
         align-items: start;
+        gap: var(--space-3);
         h2 { font-size: var(--text-xl); margin: 0; }
     }
     li { margin-block: var(--space-4); overflow-wrap: anywhere; }

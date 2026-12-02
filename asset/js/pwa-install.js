@@ -88,8 +88,12 @@
             });
         }
 
-        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        const href = URL.createObjectURL(blob);
+        let href;
+        try {
+            href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
+        } catch {
+            return; // No manifest link; the install button below still wires up.
+        }
         let link = document.querySelector('link[rel="manifest"]');
         if (!link) {
             link = document.createElement('link');
@@ -193,8 +197,18 @@
 
         hint.appendChild(close);
         hint.appendChild(row);
-        anchor.appendChild(hint);
+        // Straight after its button, so Tab from the button reaches Dismiss
+        // before any other header control (whose focus would close the hint).
+        // Absolutely positioned against the utilities cluster either way.
+        if (button.parentNode === anchor) {
+            button.after(hint);
+        } else {
+            anchor.appendChild(hint);
+        }
         button.setAttribute('aria-expanded', 'true');
+        // A dialog takes focus: a keyboard or screen-reader user lands on its
+        // one control and hears its name; Escape or Dismiss returns to the button.
+        close.focus();
 
         document.addEventListener('keydown', onHintKeydown, true);
         document.addEventListener('click', onDocumentClick, true);
@@ -235,7 +249,7 @@
             return;
         }
         // Ignore clicks on the hint itself or the button (the button toggles it).
-        if (event.target.closest('.pwa-install__hint') || event.target.closest(BUTTON_SELECTOR)) {
+        if (event.target?.closest?.('.pwa-install__hint') || event.target?.closest?.(BUTTON_SELECTOR)) {
             return;
         }
         closeHint();

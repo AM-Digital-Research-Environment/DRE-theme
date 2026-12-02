@@ -17,7 +17,6 @@
  * takes the full width.
  */
 $translate = $this->plugin('translate');
-$escape = $this->plugin('escapeHtml');
 
 $this->headLink()->appendStylesheet($this->assetUrl('css/resource-page-blocks.css', 'Omeka'));
 $this->htmlElement('body')->appendAttribute('class', 'item resource show');
@@ -131,7 +130,7 @@ $hasRail = ($apparatus !== '') || ($recordAccess !== '') || $rightSidebarHasBloc
         </div>
 
         <?php if ($hasRail): ?>
-            <aside class="item-record__rail">
+            <aside class="item-record__rail" aria-label="<?php echo $this->escapeHtmlAttr($translate('About this record')); ?>">
                 <?php echo $recordAccess; ?>
                 <?php echo $apparatus; ?>
 

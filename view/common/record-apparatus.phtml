@@ -70,9 +70,10 @@ $this->inlineScript()->appendFile($this->assetUrl('js/dist/record.min.js'));
 
             <?php foreach ($citeStyles as $styleId => $style): ?>
                 <?php // The module escapes each citation and emits only <em>/<a>. ?>
-                <p class="record-apparatus__citation" <?php echo count($citeStyles) > 1 ? 'role="tabpanel" tabindex="0"' : ''; ?>
+                <?php // Named only as a tab panel: a plain <p> may not carry a name (ARIA in HTML). ?>
+                <p class="record-apparatus__citation"
+                    <?php if (count($citeStyles) > 1): ?>role="tabpanel" tabindex="0" aria-labelledby="<?php echo $escAttr($citeId . '-tab-' . $styleId); ?>"<?php endif; ?>
                     id="<?php echo $escAttr($citeId . '-panel-' . $styleId); ?>"
-                    aria-labelledby="<?php echo $escAttr(count($citeStyles) > 1 ? $citeId . '-tab-' . $styleId : $citeId . '-title'); ?>"
                     data-citation-panel="<?php echo $escAttr($styleId); ?>"
                     <?php echo $styleId === $citeDefault ? '' : 'hidden'; ?>><?php echo $style['html']; ?></p>
             <?php endforeach; ?>

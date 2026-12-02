@@ -109,9 +109,16 @@ $this->DeferScripts()->asModules($this->headScript(), $translationsFrom);
 
 // DRE Search module: inject the Typesense search bundle into <head> here (before
 // the head is rendered below), so the header search bar — which renders later as
-// layout chrome — has the bundle. Guarded so the theme works without the module.
+// layout chrome — has the bundle. Guarded so the theme works without the module,
+// and against a throw: this runs on every page. Not echoed: the helper queues
+// the bundle on headScript() and returns '', and anything printed here would
+// precede the doctype and drop the page into quirks mode.
 if ($this->getHelperPluginManager()->has('dreSearchAssets')) {
-	echo $this->dreSearchAssets();
+	try {
+		$this->dreSearchAssets();
+	} catch (\Throwable $e) {
+		$this->IntegrationWarning($site, 'search assets', $e);
+	}
 }
 
 $this->trigger('view.layout');

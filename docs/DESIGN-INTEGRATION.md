@@ -204,7 +204,7 @@ The outer Omeka page remains the document. An embedded application may own an
 internal landmark and heading hierarchy only when the integration boundary has
 a stable, descriptive accessible name.
 
-- Mirador is wrapped in a translated, named `role="application"` boundary. Its
+- Mirador is wrapped in a translated, named `role="region"` boundary. Its
   React-owned `main` and H1 remain untouched inside that scope.
 - A visualization heading contains title text only. Related actions live in a
   named sibling `role="toolbar"`; icon-only controls also have their own names.
@@ -418,4 +418,4 @@ Every cross-repository visual change should cover:
 
 The detailed route inventory, browser-injection protocol, Impeccable command
 sequence, and phased work programme are in
-[`history/IMPECCABLE-ROADMAP.md`](history/IMPECCABLE-ROADMAP.md).
+[`history/IMPECCABLE-ROADMAP.md`](https://github.com/AM-Digital-Research-Environment/DRE-theme/blob/master/docs/history/IMPECCABLE-ROADMAP.md).

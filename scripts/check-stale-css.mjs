@@ -31,7 +31,7 @@ const GROUPS = [
         noun: 'the rebuilt CSS',
         // Every Sass entry point (not a partial) compiles to asset/css/<name>.css.
         outputs: sassEntryPoints(ROOT).map(compiledCssPath),
-        inputs: ['asset/sass', 'config/theme.ini', ...TOOLING],
+        inputs: ['asset/sass', 'config/theme.ini', 'scripts/build-css.mjs', ...TOOLING],
     },
     {
         label: 'Minified scripts freshness',
