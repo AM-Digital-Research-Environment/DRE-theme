@@ -191,7 +191,7 @@ msgstr ""
 msgid "Browser storage is unavailable. This list will last for this page only. Export it to keep a copy."
 msgstr ""
 
-#: view/common/resource-values.phtml:193
+#: view/common/resource-values.phtml:195
 msgid "by %s"
 msgstr ""
 
@@ -531,7 +531,7 @@ msgstr ""
 msgid "Locations"
 msgstr ""
 
-#: view/common/resource-values.phtml:192
+#: view/common/resource-values.phtml:194
 msgid "Machine-generated"
 msgstr ""
 
@@ -620,7 +620,7 @@ msgstr ""
 msgid "No saved records yet."
 msgstr ""
 
-#: view/common/resource-values.phtml:179
+#: view/common/resource-values.phtml:181
 msgid "no. %s"
 msgstr ""
 
@@ -764,7 +764,7 @@ msgid_plural "principal investigators"
 msgstr[0] ""
 msgstr[1] ""
 
-#: view/common/resource-values.phtml:206
+#: view/common/resource-values.phtml:208
 #: view/common/value-annotation-resource-values.phtml:42
 msgid "Private"
 msgstr ""

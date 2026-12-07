@@ -11,6 +11,10 @@ to create.
 
 ## [Unreleased]
 
+### Fixed
+
+- **A series number sits beside the series title again.** On a podcast or chronicle record, "no. 35" after the series link took the baseline of the link's thumbnail and dropped to the foot of the image, well below and away from "Cluster Conversations". The value is now a centred row, so the number follows the title on its line.
+
 ## [2.58.0] - 2026-12-07
 
 ### Fixed

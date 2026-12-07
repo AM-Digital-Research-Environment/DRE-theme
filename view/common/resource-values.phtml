@@ -165,8 +165,10 @@ $fullTextWhole = '1' === $this->params()->fromQuery('full-text');
                                 data-error="<?php echo $escapeAttr($translate('The full text could not be loaded. Try again')); ?>"><?php echo $escape($translate('Read the full text')); ?></a>
                             <span class="record-fulltext__size"><?php echo $escape($format->translate('about %s words', $fullText['words'])); ?></span>
                         </span>
-                        <?php else: ?>
-                        <span class="value-content"><?php
+                        <?php else:
+                            $withSeriesNumber = $term === 'dcterms:isPartOf' && $seriesNumber !== ''
+                                && $isResource && $value->valueResource(); ?>
+                        <span class="value-content<?php echo $withSeriesNumber ? ' value-content--series' : ''; ?>"><?php
                             // Resource values: render the link ourselves with an aspect-
                             // preserving ('medium') thumbnail. The core resource data type
                             // hard-codes linkPretty('square'), which centre-crops wide
@@ -175,7 +177,7 @@ $fullTextWhole = '1' === $this->params()->fromQuery('full-text');
                             // Everything else still goes through asHtml() unchanged.
                             if ($isResource && $value->valueResource()):
                                 echo $value->valueResource()->linkPretty('medium', null, null, null, $filterLocale ? $lang : []);
-                                if ($term === 'dcterms:isPartOf' && $seriesNumber !== ''): ?> <span class="value-series-number"><?php
+                                if ($withSeriesNumber): ?> <span class="value-series-number"><?php
                                     echo $escape($format->translate('no. %s', $seriesNumber)); ?></span><?php
                                 endif;
                             else:

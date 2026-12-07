@@ -199,7 +199,17 @@
     text-transform: uppercase;
 }
 
-// "no. 4" after a series link: the number belongs to the link's line.
+// "no. 4" after a series link: the number belongs to the link's line. The
+// link is an inline-flex box (thumbnail + title) whose baseline is the
+// thumbnail's bottom edge, so as inline text the number dropped to the foot
+// of the image; a centred flex row sets it beside the title instead.
+.value-content--series {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.4em;
+}
+
 .value-series-number {
     white-space: nowrap;
 }
