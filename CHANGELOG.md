@@ -11,6 +11,8 @@ to create.
 
 ## [Unreleased]
 
+## [2.58.0] - 2026-12-07
+
 ### Fixed
 
 - **The header no longer jumps when the logo loads.** The global `img { height: auto }` rule outranked the lockup's own sizing, so the Africa Multiple lockup took no space until its file arrived, then pushed the desktop search bar 219px to the right and the menu row 4px down. The nightly Lighthouse run measured that as a layout shift of about 0.16 on nearly every desktop page. The lockup now has a fixed height, so the width and height in its markup reserve its 219×54 box (187×46 below the large breakpoint) from the first paint. A custom logo keeps the old sizing. Layout shift stays a Lighthouse warning until a week of nightly runs on this release is clean (#45).
@@ -908,7 +910,8 @@ were also checked in local compiled fixtures at mobile and desktop widths.
 Versions before 2.30.2 are documented in
 [GitHub Releases](https://github.com/AM-Digital-Research-Environment/DRE-theme/releases).
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.57.1...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.58.0...HEAD
+[2.58.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.57.1...v2.58.0
 [2.57.1]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.57.0...v2.57.1
 [2.57.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.56.0...v2.57.0
 [2.56.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.55.0...v2.56.0

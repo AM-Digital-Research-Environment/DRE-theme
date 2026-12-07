@@ -32,8 +32,8 @@ abstract: >-
   published contract, consumed by name by the Cluster's DRE Search and
   DRE Visualizations modules.
 
-version: 2.57.1
-date-released: 2026-12-02
+version: 2.58.0
+date-released: 2026-12-07
 license: GPL-3.0-or-later
 
 repository-code: "https://github.com/AM-Digital-Research-Environment/DRE-theme"
