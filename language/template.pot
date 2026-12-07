@@ -91,7 +91,7 @@ msgstr ""
 msgid "Access denied"
 msgstr ""
 
-#: helper/RecordApparatus.php:147
+#: helper/RecordApparatus.php:150
 msgid "Access rights"
 msgstr ""
 
@@ -272,7 +272,7 @@ msgstr ""
 msgid "Copy link"
 msgstr ""
 
-#: helper/RecordApparatus.php:133
+#: helper/RecordApparatus.php:136
 #: view/common/record-linked-data.phtml:26
 msgid "Copy permanent link"
 msgstr ""
@@ -322,7 +322,7 @@ msgstr ""
 msgid "Document & media types"
 msgstr ""
 
-#: helper/RecordApparatus.php:128
+#: helper/RecordApparatus.php:131
 msgid "DOI"
 msgstr ""
 
@@ -330,7 +330,7 @@ msgstr ""
 msgid "Download"
 msgstr ""
 
-#: helper/RecordApparatus.php:150
+#: helper/RecordApparatus.php:153
 msgid "DRE ID"
 msgstr ""
 
@@ -495,7 +495,7 @@ msgstr ""
 msgid "Languages represented"
 msgstr ""
 
-#: helper/RecordApparatus.php:144
+#: helper/RecordApparatus.php:147
 msgid "Licence of the material"
 msgstr ""
 
@@ -731,7 +731,7 @@ msgstr ""
 msgid "Peripheral memories of Capoeira Angola in Salvador"
 msgstr ""
 
-#: helper/RecordApparatus.php:133
+#: helper/RecordApparatus.php:136
 #: view/common/record-linked-data.phtml:26
 msgid "Permanent link"
 msgstr ""

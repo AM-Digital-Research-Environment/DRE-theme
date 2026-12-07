@@ -41,14 +41,19 @@
 
 // In the rail and the grouped record the mark leads the link's text. In the
 // rail it travels with that text: a long DOI wrapping under a right-aligned
-// row left the mark alone on the line above.
+// row left the mark alone on the line above. It sits on the first line, not
+// the middle of a wrapped value: centred on two lines it floated between them.
 .record-apparatus__marked {
     display: inline-flex;
-    align-items: center;
+    align-items: flex-start;
     max-width: 100%;
 
     > span {
         min-width: 0;
+    }
+
+    > .identifier-icon {
+        margin-top: calc((1lh - 1.125em) / 2);
     }
 }
 

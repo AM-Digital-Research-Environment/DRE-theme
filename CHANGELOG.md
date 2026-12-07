@@ -11,6 +11,10 @@ to create.
 
 ## [Unreleased]
 
+### Fixed
+
+- **The DOI in *Cite this record* reads like the permanent link under it.** A DOI sat right-aligned and bold beside its label, so most DOIs wrapped into a ragged block with the DOI mark stranded at the far left, centred between the two lines. The row now stacks like *Permanent link*: the label above, then the mark and the DOI on the left. A mark in front of a wrapped link now sits on the first line, wherever it appears.
+
 ## [2.59.0] - 2026-12-07
 
 ### Fixed

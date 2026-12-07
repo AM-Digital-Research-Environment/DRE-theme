@@ -125,11 +125,14 @@ final class RecordApparatus extends AbstractHelper
 
         $rows = [];
         if ($doiValues) {
-            $rows[] = ['label' => $translate('DOI'), 'values' => $doiValues];
+            // Stacked like the permanent link under it: a DOI is rarely short
+            // enough to sit beside its label in the rail, and right-aligned it
+            // wrapped into a ragged bold block with its mark stranded at the left.
+            $rows[] = ['label' => $translate('DOI'), 'layout' => 'block', 'values' => $doiValues];
         }
         if ($identifier !== '' && !$citationShowsIdentifier) {
             // Stacked: a URL beside its label, plus a copy button, does not fit
-            // the right-aligned token treatment of a DOI.
+            // the right-aligned token treatment.
             $rows[] = ['label' => $translate('Permanent link'), 'layout' => 'block', 'values' => [['label' => $identifier, 'href' => $identifier, 'copy' => $translate('Copy permanent link')]]];
         }
         // Linked data formats and external identities sit with the identifier
