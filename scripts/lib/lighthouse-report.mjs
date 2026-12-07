@@ -10,15 +10,12 @@
  * Warn first: a threshold starts as `warn` and becomes `error` only once the
  * production baseline has passed it for a while. The performance score on a
  * shared runner swings by several points between runs, so it stays a warning.
- * Layout shift is still a warning. DRE Search's footer jump on the search page
- * (1.32.1) is long fixed in production, but until 2.51.0 the theme's own
- * header moved `main` by about 0.15 on desktop browse and block pages. The
- * first nightly run on 2.51.0 (20 Nov 2026) had every surface under 0.1, the
- * media record closest at 0.098 (its linked-data section), but most nights
- * since warned again on desktop: `main` shifted by about 0.157, page varying,
- * not reproducible on a fast machine. lighthouse-live.mjs keeps the trace
- * evidence of every run over the line (layoutShiftEvidence below); make it an
- * `error` once that has found the cause and a week of nights is clean (#45).
+ * Layout shift is still a warning. The desktop shift of about 0.157 that most
+ * nights reported, `main` moving on a different page each time, was the
+ * header's brand lockup, sized 0×0 until its file loaded; the trace evidence
+ * lighthouse-live.mjs keeps (layoutShiftEvidence below) found it, and 2.58.0
+ * reserves the box. Make this an `error` once a week of nights on that
+ * release is clean (#45).
  *
  * A surface marked `indexable: false` is noindex by design, so its SEO score is
  * not asserted. On every other surface an accidental noindex costs `is-crawlable`

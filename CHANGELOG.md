@@ -11,6 +11,10 @@ to create.
 
 ## [Unreleased]
 
+### Fixed
+
+- **The header no longer jumps when the logo loads.** The global `img { height: auto }` rule outranked the lockup's own sizing, so the Africa Multiple lockup took no space until its file arrived, then pushed the desktop search bar 219px to the right and the menu row 4px down. The nightly Lighthouse run measured that as a layout shift of about 0.16 on nearly every desktop page. The lockup now has a fixed height, so the width and height in its markup reserve its 219×54 box (187×46 below the large breakpoint) from the first paint. A custom logo keeps the old sizing. Layout shift stays a Lighthouse warning until a week of nightly runs on this release is clean (#45).
+
 ## [2.57.1] - 2026-12-02
 
 ### Fixed

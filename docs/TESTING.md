@@ -252,17 +252,18 @@ job. The performance score (≥ 80), best practices (≥ 90), LCP and total
 blocking time only annotate, because they swing between runs on a shared runner
 and partly depend on nginx cache headers, which no repository here controls.
 Layout shift (CLS ≤ 0.1) annotates too. DRE Search's footer jump on
-`/s/amira/dre-search` is fixed in production (1.32.1), but before 2.51.0 the
-theme's header shifted `main` by about 0.15 on desktop item browse and the
-dashboard pages. The first nightly run on 2.51.0 had every surface under 0.1
-(the media record closest, at 0.098), but 7 of the next 10 nights warned again
-on desktop, nearly always with `main#site-main` shifted by about 0.157, on a
-different page each night, theme-only pages included. It does not reproduce on
-a fast machine, throttled or not. Every run over the threshold therefore leaves
-`<surface>-run<n>-shifts.json` (each shift's moved nodes with their rect
+`/s/amira/dre-search` is fixed in production (1.32.1). The desktop shift of
+about 0.157 that most nights reported on a different page each time, with
+`main#site-main` moving, was the header's brand lockup: the global
+`img { height: auto }` rule left its box 0×0 until the file arrived, so it
+pushed the search bar 219px right and the menu row 4px down (found from the
+`<surface>-run<n>-shifts.json` evidence, fixed in 2.58.0, guarded by "the
+lockup reserves its box" in `tests/local/header.spec.mjs`). Every run over the
+threshold still leaves those files (each shift's moved nodes with their rect
 before and after) and the screenshots either side of its largest shift in the
-artifact, and the log prints the largest shifts. Make CLS an `error` once that
-evidence has found the cause and a week of nights is clean (#45).
+artifact, and the log prints the largest shifts. Make CLS an `error` once a
+week of nights on the fixed release is clean (#45); watch the media record,
+which has also reached 0.2.
 
 A surface marked `indexable: false` in `surfaces.mjs` (the media record and
 the federated search, both `noindex` by design) is not held to the SEO score. On

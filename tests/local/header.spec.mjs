@@ -222,6 +222,44 @@ test('the core search submit is labelled in the primary contrast ink, in both mo
 // (--size-control-lg, DESIGN-INTEGRATION.md). Measured as rendered, so a rule
 // later in the cascade that shrinks a box fails here; the regex lint over the
 // Sass source this replaces (scripts/check-touch-targets.mjs) could not see one.
+// #45: the lockup's box must exist before its file does. The nightly
+// Lighthouse run saw a 0×0 lockup grow to full size on load and push the
+// search bar and the menu row (layout shift 0.16 on every desktop page).
+for (const width of [390, 1280]) {
+    test(`the lockup reserves its box before the image loads at ${width}`, async ({page}) => {
+        await page.setViewportSize({width, height:850});
+        const held = [];
+        await routeFixture(page, html, (url, route) => {
+            if (!/\/img\/africamultiple(-dark)?\.webp$/.test(url.pathname)) return false;
+            held.push(route);
+            return true;
+        });
+        await page.goto('https://theme.test/', {waitUntil:'domcontentloaded'});
+        const logo = page.locator('.site-logo--light');
+        const layout = () => page.evaluate(() => {
+            const r = el => document.querySelector(el)?.getBoundingClientRect().toJSON();
+            return {logo: r('.site-logo--light'), search: r('.main-header__search'), nav: r('.main-header__nav-row')};
+        });
+        await expect.poll(() => held.length).toBeGreaterThan(0);
+        expect(await logo.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(false);
+        const before = await layout();
+        // The markup's 569×140 ratio at the CSS height.
+        expect(before.logo.height).toBeGreaterThan(40);
+        expect(Math.abs(before.logo.width / before.logo.height - 569 / 140)).toBeLessThan(0.05);
+        const assetRoot = new URL('../../asset/img/', import.meta.url);
+        for (const route of held) {
+            const name = new URL(route.request().url()).pathname.split('/').pop();
+            await route.fulfill({contentType:'image/webp', body: readFileSync(new URL(name, assetRoot))});
+        }
+        await expect.poll(() => logo.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+        const after = await layout();
+        for (const key of ['logo', 'search', 'nav']) {
+            if (!before[key] || before[key].width === 0) continue; // hidden at this width
+            expect(after[key], key).toEqual(before[key]);
+        }
+    });
+}
+
 const TOUCH = 44;
 async function box(locator) {
     await expect(locator).toBeVisible();

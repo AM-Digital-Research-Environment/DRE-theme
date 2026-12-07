@@ -215,15 +215,38 @@ html:not(.js) .main-header:not(.nav-ready),
 }
 
 // --- Brand lockup ---------------------------------------------------------
+// One height per breakpoint: a custom logo's cap and the bundled lockup's size.
+$site-logo-height: 46px;
+$site-logo-height-lg: 54px;
+
 .site-logo {
     display: block;
     width: auto;
     max-width: 100%;
     height: auto;
-    max-height: 46px;
+    max-height: $site-logo-height;
 
     @include bp-up($lg) {
-        max-height: 54px;
+        max-height: $site-logo-height-lg;
+    }
+}
+
+// The bundled lockup gets a definite height, so the ratio of the width and
+// height its <img> carries gives it a box before the file arrives. With
+// height `auto` (the cap above, and `img:not(…) { height: auto }` in
+// base/elements/_media.scss) the box is 0×0 until then, and the late lockup
+// pushed the desktop search bar 219px right and the menu row 4px down: a
+// layout shift of 0.16 on every page (#45). Two classes, to beat that
+// (0,1,1) `img` rule. A custom logo carries no ratio in the markup and keeps
+// the cap. `contain` keeps the ratio should `max-width` narrow the box.
+.site-title .site-logo--light,
+.site-title .site-logo--dark {
+    height: $site-logo-height;
+    max-height: none;
+    object-fit: contain;
+
+    @include bp-up($lg) {
+        height: $site-logo-height-lg;
     }
 }
 
