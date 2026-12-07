@@ -11,6 +11,8 @@ to create.
 
 ## [Unreleased]
 
+## [2.60.0] - 2026-12-07
+
 ### Fixed
 
 - **The DOI in *Cite this record* reads like the permanent link under it.** A DOI sat right-aligned and bold beside its label, so most DOIs wrapped into a ragged block with the DOI mark stranded at the far left, centred between the two lines. The row now stacks like *Permanent link*: the label above, then the mark and the DOI on the left. A mark in front of a wrapped link now sits on the first line, wherever it appears.
@@ -920,7 +922,8 @@ were also checked in local compiled fixtures at mobile and desktop widths.
 Versions before 2.30.2 are documented in
 [GitHub Releases](https://github.com/AM-Digital-Research-Environment/DRE-theme/releases).
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.59.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.60.0...HEAD
+[2.60.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.59.0...v2.60.0
 [2.59.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.58.0...v2.59.0
 [2.58.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.57.1...v2.58.0
 [2.57.1]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.57.0...v2.57.1
