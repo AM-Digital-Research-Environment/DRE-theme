@@ -11,6 +11,10 @@ to create.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Resource cards are revealed by one script, not two.** DRE Visualizations 2.64 skips a `[data-rv-reveal]` element that already has a reveal state; the theme's reveal-on-scroll now does the same, so on a page that loads both, each card is observed once. The integration contract checks the new selector on both sides.
+
 ## [2.60.0] - 2026-12-07
 
 ### Fixed

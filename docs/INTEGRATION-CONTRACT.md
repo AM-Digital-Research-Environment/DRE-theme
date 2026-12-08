@@ -365,11 +365,11 @@ site-wide head output.
 - **Emitters:** the theme's `view/common/resource-card.phtml`; DRE
   Visualizations' `view/common/block-layout/featured-collections.phtml`.
 - **Observers:** the theme's `asset/js/reveal.js` and DRE Visualizations'
-  `asset/js/core/reveal.js`. Each observes *every* `[data-rv-reveal]` on the
-  page. They differ: the theme leaves elements already on screen alone (no
-  flash, no delayed paint), the module hides every one. On a page that loads
-  both, theme cards above the fold are hidden by the module and shown again
-  when its observer fires.
+  `asset/js/core/reveal.js`. They behave alike: each takes only
+  `[data-rv-reveal]:not([data-reveal])`, so an element the other script has
+  already given a state is left to it, and each leaves elements already on
+  screen alone (no flash, no delayed paint), observes with the viewport's own
+  edge and reads reduced motion when it runs.
 - **Absent (no script, no observer, reduced motion):** content simply shows;
   nothing sets `data-reveal`.
 

@@ -268,9 +268,9 @@ export const CONTRACT = [
     owner: 'visualizations',
     checks: [
       { type: 'includes', repo: 'theme', file: 'view/common/resource-card.phtml', text: ['data-rv-reveal="'] },
-      { type: 'includes', repo: 'theme', file: 'asset/js/reveal.js', text: ["querySelectorAll('[data-rv-reveal]')", "'data-reveal', 'hidden'", "'data-reveal', 'shown'"] },
+      { type: 'includes', repo: 'theme', file: 'asset/js/reveal.js', text: ["querySelectorAll('[data-rv-reveal]:not([data-reveal])')", "'data-reveal', 'hidden'", "'data-reveal', 'shown'"] },
       { type: 'includes', repo: 'theme', file: 'asset/sass/utilities/_reveal.scss', text: ['[data-reveal="hidden"]', '[data-reveal="shown"]'] },
-      { type: 'includes', repo: 'visualizations', file: 'asset/js/core/reveal.js', text: ["querySelectorAll('[data-rv-reveal]')", "'data-reveal', 'hidden'", "'data-reveal', 'shown'"] },
+      { type: 'includes', repo: 'visualizations', file: 'asset/js/core/reveal.js', text: ["querySelectorAll('[data-rv-reveal]:not([data-reveal])')", "'data-reveal', 'hidden'", "'data-reveal', 'shown'"] },
       { type: 'includes', repo: 'visualizations', file: 'view/common/block-layout/featured-collections.phtml', text: ['data-rv-reveal="'] },
     ],
   },

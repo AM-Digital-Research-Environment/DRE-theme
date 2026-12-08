@@ -20,7 +20,9 @@
         // motion is read now, not when the script loaded.
         if (window.DREUtils.prefersReducedMotion() || !('IntersectionObserver' in window)) return;
 
-        const els = document.querySelectorAll('[data-rv-reveal]');
+        // An element that already has a data-reveal state was taken by DRE
+        // Visualizations' observer, which can run on the same page: leave it.
+        const els = document.querySelectorAll('[data-rv-reveal]:not([data-reveal])');
         if (!els.length) return;
 
         const obs = new IntersectionObserver((entries, o) => {
