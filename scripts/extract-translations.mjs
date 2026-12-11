@@ -17,6 +17,9 @@
  *   $this->translate('X')      $translate('X')      $view->translate('X')
  *   $this->translatePlural('one', 'many', $n)
  *   'X', // @translate         "X" // @translate
+ *   config/theme.ini: a `key = "X"` line directly under a `; @translate` line
+ *   (Omeka translates a setting's label and help text when it renders the
+ *   theme settings form; an INI line cannot carry a trailing marker)
  *
  * Pass --check to fail (exit 1) when template.pot is out of date instead of
  * rewriting it — useful in CI — or when a translation in language/*.po uses
@@ -98,6 +101,18 @@ for (const dir of SCAN) {
             if (s) record(s, `${rel}:${lineOf(src, m.index)}`);
         }
     }
+}
+
+// theme.ini: the value of the line under each `; @translate` comment line.
+{
+    const rel = 'config/theme.ini';
+    const lines = readFileSync(join(ROOT, rel), 'utf8').split(/\r?\n/);
+    lines.forEach((line, i) => {
+        if (line.trim() !== '; @translate') return;
+        const m = (lines[i + 1] ?? '').match(/^[^=;]+=\s*"((?:[^"\\]|\\.)*)"\s*$/);
+        if (!m) throw new Error(`${rel}:${i + 1}: \`; @translate\` must precede a quoted \`key = "value"\` line`);
+        if (m[1]) record(m[1], `${rel}:${i + 2}`);
+    });
 }
 
 // Deterministic order so the POT does not churn between runs.

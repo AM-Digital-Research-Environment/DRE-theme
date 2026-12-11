@@ -253,6 +253,23 @@ dre_check($failures, $checks, 'on a locale-filtered site the rail glosses in the
 unset($view->settings['filter_locale_values']);
 unset($resource->values['dcterms:accessRights']);
 
+// --- Site access notice (the ICDL bibliography) --------------------------------
+// A per-site theme setting, empty by default: unset, the rail gains nothing.
+[$html, $xp] = $apparatusDom();
+dre_check($failures, $checks, 'without an access notice the rail has no Access row', !$rdfRow($xp, 'Access'));
+$view->themeSettings['record_access_notice'] = "  This media content is not freely available. Please contact us to request access. <b>\n";
+[$html, $xp] = $apparatusDom();
+$noticeRow = $rdfRow($xp, 'Access');
+dre_check($failures, $checks, 'a site\'s access notice is a stacked Access row in the citation panel, trimmed and escaped',
+    $noticeRow && trim($noticeRow->textContent) === 'This media content is not freely available. Please contact us to request access. <b>'
+    && str_contains($noticeRow->parentNode->getAttribute('class'), 'record-apparatus__row--block')
+    && $xp->query('//section[contains(@class,"record-apparatus")]//dl[contains(@class,"record-apparatus__rows")]/div/dt[.="Access"]')->length === 1
+    && !str_contains($html, 'request access. <b>'));
+$view->themeSettings['record_access_notice'] = '   ';
+[$html, $xp] = $apparatusDom();
+dre_check($failures, $checks, 'a blank access notice shows nothing', !$rdfRow($xp, 'Access'));
+unset($view->themeSettings['record_access_notice']);
+
 // The metadata glosses the same value, and an untagged value inherits the page language.
 class ValuesTestResource extends ThemeTestResource
 {

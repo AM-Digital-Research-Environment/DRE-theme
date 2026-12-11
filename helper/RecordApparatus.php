@@ -149,6 +149,17 @@ final class RecordApparatus extends AbstractHelper
         if ($accessRights) {
             $rows[] = ['label' => $translate('Access rights'), 'values' => $accessRights];
         }
+        // A site-wide statement of access, set per site in the theme's Access
+        // notices settings: the ICDL bibliography's records describe articles
+        // and books it cannot offer ("This media content is not freely
+        // available. Please contact us to request access."). It sits with the
+        // licence and access rights it qualifies, as a sentence (stacked, like
+        // a licence in prose). Empty, the default, adds nothing: AMIRA's
+        // research records say who to ask in "Access to this material".
+        $accessNotice = trim((string) ($view->themeSetting('record_access_notice') ?? ''));
+        if ($accessNotice !== '') {
+            $rows[] = ['label' => $translate('Access'), 'layout' => 'block', 'values' => [['label' => $accessNotice]]];
+        }
         if ($dreId) {
             $rows[] = ['label' => $translate('DRE ID'), 'values' => $dreId];
         }

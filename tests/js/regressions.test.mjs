@@ -182,3 +182,17 @@ test('token bridge listeners hear a mode change, not a rewrite of the same mode'
     assert.deepEqual(values, [false], 'one call for the one change');
     d.window.close();
 });
+
+test('a theme.ini value under `; @translate` reaches the translation template', () => {
+    // Omeka translates a setting's label when it renders the theme settings
+    // form, so the label must be in language/template.pot to be translatable.
+    const pot = readFileSync(join(root, 'language/template.pot'), 'utf8').replace(/\r\n/g, '\n');
+    assert.match(pot, /#: config\/theme\.ini:\d+\nmsgid "Access notice on record pages"\n/);
+    const ini = readFileSync(join(root, 'config/theme.ini'), 'utf8').split(/\r?\n/);
+    const marked = ini.flatMap((line, i) => line.trim() === '; @translate' ? [ini[i + 1]] : []);
+    assert.ok(marked.length >= 1);
+    for (const line of marked) {
+        const value = line.match(/=\s*"(.*)"\s*$/)?.[1];
+        assert.ok(value && pot.includes(`msgid "${value.replace(/"/g, '\\"')}"`), line);
+    }
+});

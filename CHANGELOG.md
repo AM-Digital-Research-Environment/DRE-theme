@@ -11,6 +11,11 @@ to create.
 
 ## [Unreleased]
 
+### Added
+
+- **A site can state access to its records in *Cite this record*.** The new *Access notice on record pages* setting (Access notices) adds an *Access* row with its text to the citation panel of every record page on that site, stacked like a licence written as prose. The ICDL bibliography, whose records describe articles and books it does not offer, sets it to “This media content is not freely available. Please contact us to request access.”, the text of its old site's lock image. It is empty by default, so AMIRA shows nothing new.
+- **Theme setting labels can be translated.** `npm run i18n:extract` now takes a `config/theme.ini` value from the line under a `; @translate` comment into `language/template.pot`; the new setting's label and help text are the first.
+
 ### Changed
 
 - **AMIRA's menu copy and count links stay on AMIRA.** The theme attached the section intros and page descriptions in `config/amira-pages.php` to any menu page whose slug matched, and linked the masthead counts to AMIRA's pages, on every site that used it. They now apply only to the site with the slug `amira` (`SiteChrome::PAGES_SITE_SLUG`). Another site on the installation, such as the ICDL bibliography (#50 in MongoDB2OmekaS), shows its own Omeka navigation without AMIRA's copy, and its masthead lists only the corpora it holds, as plain rows, instead of AMIRA's eleven at zero. AMIRA's header, masthead and footer render unchanged.

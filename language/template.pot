@@ -82,6 +82,10 @@ msgstr ""
 msgid "Abstract"
 msgstr ""
 
+#: helper/RecordApparatus.php:161
+msgid "Access"
+msgstr ""
+
 #: view/common/record-access.phtml:60
 msgid "Access and contact"
 msgstr ""
@@ -89,6 +93,10 @@ msgstr ""
 #: view/error/403.phtml:4
 #: view/error/403.phtml:9
 msgid "Access denied"
+msgstr ""
+
+#: config/theme.ini:150
+msgid "Access notice on record pages"
 msgstr ""
 
 #: helper/RecordApparatus.php:150
@@ -330,7 +338,7 @@ msgstr ""
 msgid "Download"
 msgstr ""
 
-#: helper/RecordApparatus.php:153
+#: helper/RecordApparatus.php:164
 msgid "DRE ID"
 msgstr ""
 
@@ -970,6 +978,10 @@ msgstr ""
 
 #: view/common/linked-resources.phtml:58
 msgid "Showing %1$s–%2$s of %3$s matching records"
+msgstr ""
+
+#: config/theme.ini:152
+msgid "Shown as an Access row in “Cite this record” on every record page of this site, e.g. “This media content is not freely available. Please contact us to request access.” Leave empty to show nothing."
 msgstr ""
 
 #: view/omeka/site/index/search.phtml:17
