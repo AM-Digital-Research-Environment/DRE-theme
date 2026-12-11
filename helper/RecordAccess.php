@@ -22,8 +22,16 @@ require_once __DIR__ . '/ProjectCollections.php';
  *  - a PROJECT — an item of class `foaf:Project`: the facts its standard statement
  *    is built from (its records and contacts).
  *
+ *  - a HELD COPY — on a site that turns it on (`held_copy_card`), a record with
+ *    no project that carries `dcterms:accessRights`: a catalogue whose records
+ *    describe works it holds a copy of but does not publish (the ICDL
+ *    bibliography: the publisher PDFs of its old site). Its online copies, that
+ *    statement, and the contact the site names (`held_copy_contact_id`).
+ *
  * Anything else — publications, podcasts, videos, people, subjects — gets []: they
- * are not research data, and a notice there would say something untrue.
+ * are not research data, and a notice there would say something untrue. The
+ * held-copy card is off by default, so AMIRA's publications, whose
+ * `dcterms:accessRights` says "Open access" or "Closed access", never get it.
  *
  * Both are detected by resource CLASS, never by template id: the theme pins no
  * Omeka ids, and every research item already links to its project.
@@ -47,6 +55,7 @@ require_once __DIR__ . '/ProjectCollections.php';
  * @phpstan-type Contact array{source: 'mediator'|'team'|'dre', contacts: list<Person>, pis: list<Person>, researchers: list<Person>}
  * @phpstan-type ProjectRecords array{href: string, count: int, collections: list<string>}|array{}
  * @phpstan-type ProjectAccess array{email: string, accessPageUrl: string, kind: 'project', id: int, title: string, permalink: string, records: ProjectRecords, contactSource: 'mediator'|'team'|'dre', contacts: list<Person>, pis: list<Person>, researchers: list<Person>, reportMailto: string, requestMailto: string}
+ * @phpstan-type HeldCopyAccess array{email: string, accessPageUrl: string, kind: 'held', id: int, title: string, permalink: string, statement: string, projects: list<Link>, contactSource: 'mediator'|'dre', contacts: list<Person>, pis: list<Person>, researchers: list<Person>, holders: list<string>, links: list<Link>, hasMedia: bool, reportMailto: string, requestMailto: string}
  * @phpstan-type RecordAccessData array{email: string, accessPageUrl: string, kind: 'record', id: int, title: string, permalink: string, projects: list<Link>, contactSource: 'mediator'|'team'|'dre', contacts: list<Person>, pis: list<Person>, researchers: list<Person>, holders: list<string>, links: list<Link>, hasMedia: bool, reportMailto: string, requestMailto: string}
  */
 final class RecordAccess extends AbstractHelper
@@ -66,7 +75,9 @@ final class RecordAccess extends AbstractHelper
      * name of the system as a visitor would recognise it. A host match wins over the
      * property, so a DSpace permalink filed under `fabio:hasURL` is still named.
      */
-    private const LINK_TERMS = ['dre:collectionUrl', 'dre:rdspaceHandle', 'bibo:doi', ValueReader::HAS_URL];
+    private const LINK_TERMS = ['dre:collectionUrl', 'dre:rdspaceHandle', 'bibo:doi', ValueReader::HAS_URL, 'bibo:uri'];
+    /** The statement a held-copy record carries (see the class comment). */
+    private const HELD_COPY_TERM = 'dcterms:accessRights';
     private const HOST_LABELS = [
         // The site's own name ("Collections@UBT"), not "UB Digital Collections".
         'collections.uni-bayreuth.de' => 'Collections@UBT, University of Bayreuth', // @translate
@@ -76,7 +87,7 @@ final class RecordAccess extends AbstractHelper
 
     /**
      * @param \Omeka\Api\Representation\AbstractResourceEntityRepresentation $resource
-     * @return ProjectAccess|RecordAccessData|array{}
+     * @return ProjectAccess|RecordAccessData|HeldCopyAccess|array{}
      */
     public function __invoke($resource): array
     {
@@ -87,8 +98,12 @@ final class RecordAccess extends AbstractHelper
 
         $isProject = ProjectCollections::isProject($resource);
         $projects = $isProject ? [] : ProjectCollections::projectsOf($resource);
+        $statement = '';
         if (!$isProject && !$projects) {
-            return [];
+            $statement = $this->heldCopyStatement($resource);
+            if ($statement === '') {
+                return [];
+            }
         }
 
         $email = trim((string) ($view->themeSetting('access_contact_email') ?? ''));
@@ -100,6 +115,10 @@ final class RecordAccess extends AbstractHelper
             'email' => $email,
             'accessPageUrl' => $this->accessPageUrl(),
         ];
+
+        if ($statement !== '') {
+            return $this->heldCopy($resource, $statement, $common);
+        }
 
         if ($isProject) {
             $contact = $this->contactFor([$resource]);
@@ -167,6 +186,113 @@ final class RecordAccess extends AbstractHelper
         );
 
         return $record;
+    }
+
+    /**
+     * The held-copy statement of a record without a project, '' when the site
+     * does not show held-copy cards or the record carries none.
+     *
+     * @param \Omeka\Api\Representation\AbstractResourceEntityRepresentation $resource
+     */
+    private function heldCopyStatement($resource): string
+    {
+        $on = $this->getView()->themeSetting('held_copy_card');
+        if (!$on) {
+            return '';
+        }
+        return trim(ValueReader::firstLiteral($resource, self::HELD_COPY_TERM));
+    }
+
+    /**
+     * The held-copy card: online copies, the record's statement, and the
+     * contact the site names, else the DRE mailbox. The mail subjects carry the
+     * site's name, not AMIRA's: the record is not AMIRA's.
+     *
+     * @param \Omeka\Api\Representation\AbstractResourceEntityRepresentation $resource
+     * @param array{email: string, accessPageUrl: string} $common
+     * @return HeldCopyAccess
+     */
+    private function heldCopy($resource, string $statement, array $common): array
+    {
+        $contact = $this->siteContact();
+        $record = $common + [
+            'kind' => 'held',
+            'id' => (int) $resource->id(),
+            'title' => (string) $resource->displayTitle(),
+            'permalink' => $this->permalink($resource),
+            'statement' => $statement,
+            'projects' => [],
+            'contactSource' => $contact ? 'mediator' : 'dre',
+            'contacts' => $contact ? [$contact] : [],
+            'pis' => [],
+            'researchers' => [],
+            'holders' => [],
+            'links' => $this->links($resource),
+            'hasMedia' => $this->hasMedia($resource),
+        ];
+        $format = $this->getView()->plugin('TranslateFormat');
+        $translate = $this->getView()->plugin('translate');
+        $site = $this->siteTitle();
+        $record['reportMailto'] = $this->mailto(
+            $record,
+            $format->translate('[%1$s] Correction to record %2$s: %3$s', $site, $record['id'], $record['title']),
+            $translate('What should be corrected or improved?')
+        );
+        $record['requestMailto'] = $this->mailto(
+            $record,
+            $format->translate('[%1$s] Access request: record %2$s: %3$s', $site, $record['id'], $record['title']),
+            $translate('What would you like to access, and for what purpose?')
+        );
+        return $record;
+    }
+
+    /**
+     * The person the site names for held-copy requests (`held_copy_contact_id`,
+     * an item id), linked to their record on a public site that holds it, with
+     * their staff page. null when unset or unreadable: the DRE answers then.
+     *
+     * @return Person|null
+     */
+    private function siteContact(): ?array
+    {
+        $view = $this->getView();
+        $id = (int) trim((string) ($view->themeSetting('held_copy_contact_id') ?? ''));
+        if ($id <= 0) {
+            return null;
+        }
+        try {
+            $person = $view->api()->read('items', $id)->getContent();
+        } catch (\Throwable $e) {
+            return null;
+        }
+        $href = '';
+        try {
+            foreach ($person->sites() as $site) {
+                if ($site->isPublic()) {
+                    $href = (string) $person->siteUrl($site->slug());
+                    break;
+                }
+            }
+        } catch (\Throwable $e) {
+            $href = '';
+        }
+        $contact = ['label' => (string) $person->displayTitle(), 'href' => $href];
+        $staffPage = $this->staffPage($person);
+        if ($staffPage !== '') {
+            $contact['staffPage'] = $staffPage;
+        }
+        return $contact;
+    }
+
+    private function siteTitle(): string
+    {
+        try {
+            $site = $this->getView()->currentSite();
+            $title = $site ? trim((string) $site->title()) : '';
+            return $title !== '' ? $title : 'DRE';
+        } catch (\Throwable $e) {
+            return 'DRE';
+        }
     }
 
     /**

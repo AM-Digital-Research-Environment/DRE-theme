@@ -342,4 +342,66 @@ dre_check($failures, $checks, 'the project panel says whose descriptions these a
     && str_contains(rawurldecode($projectAccess['requestMailto']), 'Access request: project 1790: Of Art Worlds'));
 dre_check($failures, $checks, 'nothing renders for a non-research record', $view->render('common/record-notice', ['access' => []]) === '' && $view->render('common/record-access', ['resource' => $publication, 'access' => []]) === '');
 
+// --- Held copy (the ICDL bibliography) ----------------------------------------
+class HeldContactResource extends AccessTestResource
+{
+    public function sites(): array
+    {
+        return [
+            new class { public function isPublic() { return false; } public function slug() { return 'staging'; } },
+            new class { public function isPublic() { return true; } public function slug() { return 'amira'; } },
+        ];
+    }
+    public function siteUrl(string $slug): string { return '/s/' . $slug . '/item/' . $this->id(); }
+}
+$heldStatement = 'A copy of this work is held by the ICDL but is not published here.';
+$held = new AccessTestResource('Situated Knowledges', 51695);
+$held->values = [
+    'dcterms:accessRights' => [new ThemeTestValue($heldStatement)],
+    'bibo:uri' => [new ThemeTestValue('https://www.jstor.org/stable/3178066', 'uri')],
+];
+dre_check($failures, $checks, 'a held copy gets nothing on a site that does not turn the card on', $helper($held) === []);
+
+$contact = new HeldContactResource('Vogt-William, Christine', 415);
+$contact->values = ['fabio:hasURL' => [new ThemeTestValue('https://www.example.org/staff/cvw', 'uri')]];
+$view->themeSettings['held_copy_card'] = '1';
+$view->themeSettings['held_copy_contact_id'] = '415';
+$savedApi = $view->callbacks['api'] ?? null;
+$savedSite = $view->callbacks['currentSite'] ?? null;
+$view->callbacks['currentSite'] = fn() => new class { public function id() { return 3; } public function title() { return 'ICDL'; } };
+$view->callbacks['api'] = fn() => new class($contact) {
+    public function __construct(private $person) {}
+    public function read(string $resource, int $id) {
+        if ($id !== 415) throw new RuntimeException('not found');
+        return new class($this->person) { public function __construct(private $p) {} public function getContent() { return $this->p; } };
+    }
+    public function searchOne(string $resource, array $query) { return new class { public function getContent() { return null; } }; }
+};
+$heldAccess = $helper($held);
+dre_check($failures, $checks, 'a held copy is its own kind, with its statement and links',
+    ($heldAccess['kind'] ?? '') === 'held' && $heldAccess['statement'] === $heldStatement
+    && array_column($heldAccess['links'], 'href') === ['https://www.jstor.org/stable/3178066']);
+dre_check($failures, $checks, 'the site names its contact, linked on a public site, with their staff page',
+    $heldAccess['contactSource'] === 'mediator'
+    && $heldAccess['contacts'] === [['label' => 'Vogt-William, Christine', 'href' => '/s/amira/item/415', 'staffPage' => 'https://www.example.org/staff/cvw']]);
+dre_check($failures, $checks, 'the mail subjects carry the site name, not AMIRA',
+    str_contains(rawurldecode($heldAccess['requestMailto']), '[ICDL] Access request: record 51695: Situated Knowledges')
+    && !str_contains(rawurldecode($heldAccess['requestMailto'] . $heldAccess['reportMailto']), 'AMIRA'));
+$heldPanel = $view->render('common/record-access', ['resource' => $held, 'access' => $heldAccess]);
+dre_check($failures, $checks, 'the held-copy card shows the copy, the statement, the contact and the DRE fallback',
+    str_contains($heldPanel, 'Access to this material') && str_contains($heldPanel, $heldStatement)
+    && str_contains($heldPanel, 'www.jstor.org') && str_contains($heldPanel, '>Vogt-William, Christine</a>')
+    && str_contains($heldPanel, 'Write to the DRE'));
+dre_check($failures, $checks, 'a held copy gets no catalogue-record notice', $view->render('common/record-notice', ['access' => $heldAccess]) === '');
+
+$view->themeSettings['held_copy_contact_id'] = '999';
+$fallback = $helper($held);
+dre_check($failures, $checks, 'an unreadable contact falls back to the DRE mailbox', $fallback['contactSource'] === 'dre' && $fallback['contacts'] === []);
+$bare = new AccessTestResource('No statement', 51696);
+dre_check($failures, $checks, 'a record without a statement gets nothing even with the card on', $helper($bare) === []);
+dre_check($failures, $checks, 'a research record stays a research record with the card on', ($helper($record)['kind'] ?? '') === 'record');
+unset($view->themeSettings['held_copy_card'], $view->themeSettings['held_copy_contact_id']);
+if ($savedApi !== null) $view->callbacks['api'] = $savedApi; else unset($view->callbacks['api']);
+if ($savedSite !== null) $view->callbacks['currentSite'] = $savedSite; else unset($view->callbacks['currentSite']);
+
 dre_report('RecordAccess', $failures, $checks);

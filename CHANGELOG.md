@@ -11,6 +11,10 @@ to create.
 
 ## [Unreleased]
 
+### Added
+
+- **An access card for records a site holds a copy of but does not publish.** The new *Access card on records with an access statement* setting (Access notices) gives "Access to this material" to any record that links to no project but carries `dcterms:accessRights`. The card lists the record's online copies, then the statement, then *Who to ask*, the person named by the new *Access contact (person item id)* setting, linked to their record on a public site with their staff page. The DRE mailbox follows as the fallback. Its request and correction emails carry the site's name rather than "[AMIRA]". The card is meant for the ICDL bibliography, where 1,267 records had a publisher PDF on the old site that is not copied. It is off by default, because AMIRA's own publications carry `dcterms:accessRights` too. Online copies now include `bibo:uri`.
+
 ## [2.62.0] - 2026-12-11
 
 ### Added
