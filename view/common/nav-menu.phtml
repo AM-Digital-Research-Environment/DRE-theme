@@ -11,8 +11,10 @@ $escapeAttr = $this->plugin('escapeHtmlAttr');
 // language/template.pot; it is passed through $translate() at the point of use,
 // so a translated site gets translated panel copy. SiteChrome reads the file
 // once, names a page's slug by one rule at every level, and writes each link.
+// The copy is AMIRA's: on another site (ICDL) the lists are empty and the menu
+// is that site's own navigation, panels titled but without intros.
 $chrome = $this->plugin('SiteChrome');
-$amiraPages = $chrome->pages();
+$amiraPages = $chrome->pages($site);
 $introMap = $amiraPages['intros'];
 $descMap = $amiraPages['descriptions'];
 

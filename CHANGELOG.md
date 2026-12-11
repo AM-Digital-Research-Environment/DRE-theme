@@ -11,6 +11,10 @@ to create.
 
 ## [Unreleased]
 
+### Changed
+
+- **AMIRA's menu copy and count links stay on AMIRA.** The theme attached the section intros and page descriptions in `config/amira-pages.php` to any menu page whose slug matched, and linked the masthead counts to AMIRA's pages, on every site that used it. They now apply only to the site with the slug `amira` (`SiteChrome::PAGES_SITE_SLUG`). Another site on the installation, such as the ICDL bibliography (#50 in MongoDB2OmekaS), shows its own Omeka navigation without AMIRA's copy, and its masthead lists only the corpora it holds, as plain rows, instead of AMIRA's eleven at zero. AMIRA's header, masthead and footer render unchanged.
+
 ## [2.61.0] - 2026-12-11
 
 ### Added

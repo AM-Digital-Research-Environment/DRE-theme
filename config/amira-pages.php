@@ -16,6 +16,12 @@
  * where they print it. A page missing here still renders, just without an
  * intro or description.
  *
+ * Only the AMIRA site reads it (SiteChrome::PAGES_SITE_SLUG, `amira`). Any
+ * other site on the theme, such as the ICDL bibliography, gets empty lists:
+ * its menu is its own Omeka navigation without panel copy, and its masthead
+ * counts are not linked, so a page of its own that shares a slug here (an
+ * `about`, a `people`) never picks up AMIRA's copy or links.
+ *
  * The access notices' page (`access-contact`) is RecordAccess::DEFAULT_PAGE_SLUG,
  * a theme setting's default, so it is not repeated here as a separate key.
  */

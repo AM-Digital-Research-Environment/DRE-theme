@@ -184,6 +184,15 @@ dre_check($failures, $checks, 'fallback count predicates retain public site scop
     count(array_filter($api->queries, fn($call) => $call[0] === 'items'
         && $call[1]['site_id'] === 102 && $call[1]['is_public'] === true
         && $call[1]['limit'] === 0 && isset($call[1]['resource_template_label']))) === 5);
+// Another site on the installation (the ICDL bibliography) keeps its items
+// off this one in item_site, which `site_id` joins: every count, by template
+// and by set, carries it, so no record of another site is ever counted here.
+// (Six counts run: the five templates and the one set this stub API knows.)
+$itemCounts = array_filter($api->queries, fn($call) => $call[0] === 'items');
+dre_check($failures, $checks, 'every fallback count is scoped to the requested site',
+    count($itemCounts) === 6
+    && !array_filter($itemCounts, fn($call) => ($call[1]['site_id'] ?? null) !== 102 || $call[1]['is_public'] !== true),
+    count($itemCounts) . ' item counts');
 // Publications span a growing, non-contiguous template range, and records
 // detached from the set keep their publication template. Like DRESearch, the
 // fallback counts set membership, never a sum of template labels.

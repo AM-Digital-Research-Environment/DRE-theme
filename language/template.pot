@@ -115,7 +115,7 @@ msgstr ""
 msgid "Africa Multiple Cluster of Excellence"
 msgstr ""
 
-#: config/amira-pages.php:60
+#: config/amira-pages.php:66
 msgid "Africa's foremost music archive"
 msgstr ""
 
@@ -143,11 +143,11 @@ msgstr ""
 msgid "Apply"
 msgstr ""
 
-#: config/amira-pages.php:47
+#: config/amira-pages.php:53
 msgid "Audio series"
 msgstr ""
 
-#: config/amira-pages.php:40
+#: config/amira-pages.php:46
 msgid "Authors & named persons"
 msgstr ""
 
@@ -175,7 +175,7 @@ msgstr ""
 msgid "Browse all pages"
 msgstr ""
 
-#: config/amira-pages.php:51
+#: config/amira-pages.php:57
 msgid "Browse projects interactively"
 msgstr ""
 
@@ -305,7 +305,7 @@ msgstr ""
 msgid "Digital collections and research data of the Africa Multiple Cluster of Excellence, University of Bayreuth."
 msgstr ""
 
-#: helper/SiteChrome.php:106
+#: helper/SiteChrome.php:149
 #: view/common/footer/footer-masthead.phtml:11
 msgid "Digital Research Environment"
 msgstr ""
@@ -318,7 +318,7 @@ msgstr ""
 msgid "Dismiss"
 msgstr ""
 
-#: config/amira-pages.php:42
+#: config/amira-pages.php:48
 msgid "Document & media types"
 msgstr ""
 
@@ -338,7 +338,7 @@ msgstr ""
 msgid "DRE Search"
 msgstr ""
 
-#: config/amira-pages.php:55
+#: config/amira-pages.php:61
 msgid "Episode trends & transcripts"
 msgstr ""
 
@@ -350,11 +350,11 @@ msgstr ""
 msgid "Error %s"
 msgstr ""
 
-#: config/amira-pages.php:29
+#: config/amira-pages.php:35
 msgid "Explore the Cluster's featured collections through timelines, image galleries and maps."
 msgstr ""
 
-#: helper/SiteChrome.php:125
+#: helper/SiteChrome.php:168
 msgid "Explore the collection"
 msgstr ""
 
@@ -414,7 +414,7 @@ msgstr ""
 msgid "Hours"
 msgstr ""
 
-#: config/amira-pages.php:30
+#: config/amira-pages.php:36
 msgid "How to reach the material, and how to reuse what AMIRA publishes."
 msgstr ""
 
@@ -426,7 +426,7 @@ msgstr ""
 msgid "Image viewer"
 msgstr ""
 
-#: helper/SiteChrome.php:146
+#: helper/SiteChrome.php:197
 msgid "In the collection"
 msgstr ""
 
@@ -434,7 +434,7 @@ msgstr ""
 msgid "Install app"
 msgstr ""
 
-#: config/amira-pages.php:41
+#: config/amira-pages.php:47
 msgid "Institutions & bodies"
 msgstr ""
 
@@ -483,7 +483,7 @@ msgstr ""
 msgid "Kind of record"
 msgstr ""
 
-#: config/amira-pages.php:57
+#: config/amira-pages.php:63
 msgid "Knowledge-graph links"
 msgstr ""
 
@@ -491,7 +491,7 @@ msgstr ""
 msgid "Languages"
 msgstr ""
 
-#: config/amira-pages.php:43
+#: config/amira-pages.php:49
 msgid "Languages represented"
 msgstr ""
 
@@ -681,7 +681,7 @@ msgstr ""
 msgid "Origins & context"
 msgstr ""
 
-#: config/amira-pages.php:62
+#: config/amira-pages.php:68
 msgid "Orishas — Gregório de Mattos Foundation"
 msgstr ""
 
@@ -727,7 +727,7 @@ msgstr ""
 msgid "People & roles"
 msgstr ""
 
-#: config/amira-pages.php:61
+#: config/amira-pages.php:67
 msgid "Peripheral memories of Capoeira Angola in Salvador"
 msgstr ""
 
@@ -736,11 +736,11 @@ msgstr ""
 msgid "Permanent link"
 msgstr ""
 
-#: config/amira-pages.php:44
+#: config/amira-pages.php:50
 msgid "Places & georeferences"
 msgstr ""
 
-#: config/amira-pages.php:53
+#: config/amira-pages.php:59
 msgid "Places mapped & georeferenced"
 msgstr ""
 
@@ -773,23 +773,23 @@ msgstr ""
 msgid "Projects"
 msgstr ""
 
-#: config/amira-pages.php:37
+#: config/amira-pages.php:43
 msgid "Projects across the AMRCs"
 msgstr ""
 
-#: config/amira-pages.php:52
+#: config/amira-pages.php:58
 msgid "Projects side by side"
 msgstr ""
 
-#: config/amira-pages.php:25
+#: config/amira-pages.php:31
 msgid "Projects, sections and the primary materials they produce."
 msgstr ""
 
-#: config/amira-pages.php:27
+#: config/amira-pages.php:33
 msgid "Public-facing media from the Cluster."
 msgstr ""
 
-#: config/amira-pages.php:54
+#: config/amira-pages.php:60
 msgid "Publication trends & networks"
 msgstr ""
 
@@ -805,7 +805,7 @@ msgstr ""
 msgid "Query"
 msgstr ""
 
-#: config/amira-pages.php:66
+#: config/amira-pages.php:72
 msgid "RDF, dump & CC0 metadata"
 msgstr ""
 
@@ -817,7 +817,7 @@ msgstr ""
 msgid "Read the full text"
 msgstr ""
 
-#: config/amira-pages.php:28
+#: config/amira-pages.php:34
 msgid "Read the metadata at a glance."
 msgstr ""
 
@@ -833,7 +833,7 @@ msgstr ""
 msgid "Records"
 msgstr ""
 
-#: config/amira-pages.php:58
+#: config/amira-pages.php:64
 msgid "Records grouped by meaning"
 msgstr ""
 
@@ -858,7 +858,7 @@ msgstr ""
 msgid "Report an error in this record"
 msgstr ""
 
-#: config/amira-pages.php:65
+#: config/amira-pages.php:71
 msgid "Requesting material & who to ask"
 msgstr ""
 
@@ -993,7 +993,7 @@ msgstr ""
 msgid "Sort by"
 msgstr ""
 
-#: config/amira-pages.php:38
+#: config/amira-pages.php:44
 msgid "Sources, media & datasets"
 msgstr ""
 
@@ -1025,11 +1025,11 @@ msgstr ""
 msgid "Switch to light mode"
 msgstr ""
 
-#: config/amira-pages.php:48
+#: config/amira-pages.php:54
 msgid "Talks & recordings"
 msgstr ""
 
-#: config/amira-pages.php:36
+#: config/amira-pages.php:42
 msgid "The Cluster's thematic areas"
 msgstr ""
 
@@ -1047,7 +1047,7 @@ msgstr ""
 msgid "The full text could not be loaded. Try again"
 msgstr ""
 
-#: config/amira-pages.php:26
+#: config/amira-pages.php:32
 msgid "The named entities that link every record together."
 msgstr ""
 
@@ -1120,7 +1120,7 @@ msgstr ""
 msgid "Toggle dark mode"
 msgstr ""
 
-#: config/amira-pages.php:45
+#: config/amira-pages.php:51
 msgid "Topics & keywords"
 msgstr ""
 
@@ -1161,11 +1161,11 @@ msgstr ""
 msgid "Value must be an integer"
 msgstr ""
 
-#: config/amira-pages.php:56
+#: config/amira-pages.php:62
 msgid "Video trends & playlists"
 msgstr ""
 
-#: view/common/nav-menu.phtml:71
+#: view/common/nav-menu.phtml:73
 msgid "View all"
 msgstr ""
 
@@ -1191,7 +1191,7 @@ msgstr ""
 msgid "Who to ask"
 msgstr ""
 
-#: config/amira-pages.php:63
+#: config/amira-pages.php:69
 msgid "Workers in/from Bahia"
 msgstr ""
 
@@ -1199,7 +1199,7 @@ msgstr ""
 msgid "Write to the DRE: %s"
 msgstr ""
 
-#: config/amira-pages.php:49
+#: config/amira-pages.php:55
 msgid "Writers in residence"
 msgstr ""
 

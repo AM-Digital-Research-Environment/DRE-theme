@@ -236,8 +236,11 @@ helper first.
     the string `'DRESearch\Search\CorpusCounts'`, validates `k` (string) and `n`
     (numeric), relabels `l` and the banner (`view/common/banner.phtml`) prints
     `l`, `n` and `s`. The metric keys are also the keys of `statPages` in
-    `config/amira-pages.php`, the page each count links to, and the order of
-    the theme's own fallback list.
+    `config/amira-pages.php`, the page each count links to on the AMIRA site
+    (on another site the rows are not linked, and a zero row is dropped), and
+    the order of the theme's own fallback list. Counts are per site: the theme
+    passes the current site's id, which `forSite()` matches through
+    `item_site`.
   - DRE Visualizations, `src/Job/PrecomputeDashboards.php`, by the same string,
     for the snapshot's corpus statistics.
 - **Absent or throwing:** the theme counts through the Omeka API by template

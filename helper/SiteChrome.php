@@ -15,14 +15,30 @@ use Laminas\View\Helper\AbstractHelper;
  * how a home page gets two <h1>s, or none. heading() and homeHeading() are
  * that rule, once.
  *
+ * The page table describes one site, AMIRA (slug `amira`). Other sites on the
+ * same installation and theme, such as the ICDL bibliography, build their
+ * menu in Omeka's navigation and set their masthead and footer in their own
+ * theme settings; they get an empty table, so none of AMIRA's menu copy or
+ * count links attaches to a page of theirs that happens to share a slug.
+ *
  *   $chrome = $this->plugin('SiteChrome');
- *   $chrome->pages()        config/amira-pages.php, read once per request
+ *   $chrome->pages($site)   config/amira-pages.php on the AMIRA site, empty lists elsewhere
  *   $chrome->homeHeading()  the <h1> the home masthead renders, '' elsewhere
  *   $chrome->banner($site, $isHome)
  *   $chrome->slugOf($page) / navLink($page, …)   for the main menu
  */
 final class SiteChrome extends AbstractHelper
 {
+    /**
+     * The slug of the site config/amira-pages.php describes. A slug, not an id:
+     * it is what the page table's own links are built under (/s/amira/page/…),
+     * and the theme pins no Omeka ids.
+     */
+    public const PAGES_SITE_SLUG = 'amira';
+
+    /** What a site without a page table reads: no intros, descriptions or count links. */
+    private const NO_PAGES = ['intros' => [], 'descriptions' => [], 'statPages' => []];
+
     /** @var array<string, array<string, string>>|null */
     private static ?array $pages = null;
 
@@ -33,13 +49,40 @@ final class SiteChrome extends AbstractHelper
 
     /**
      * The AMIRA page slugs and their copy: `intros` and `descriptions` for the
-     * menu, `statPages` for the masthead's counts.
+     * menu, `statPages` for the masthead's counts. On any site but AMIRA's the
+     * three lists are empty: the menu shows the site's own navigation without
+     * panel copy, and the counts are not linked.
      *
+     * @param \Omeka\Api\Representation\SiteRepresentation|null $site the current site when omitted
      * @return array<string, array<string, string>>
      */
-    public function pages(): array
+    public function pages($site = null): array
     {
+        if ($site === null) {
+            try {
+                $site = $this->getView()->currentSite();
+            } catch (\Throwable $e) {
+                $site = null;
+            }
+        }
+        if (!$site || !self::describes($site)) {
+            return self::NO_PAGES;
+        }
         return self::$pages ??= require dirname(__DIR__) . '/config/amira-pages.php';
+    }
+
+    /**
+     * Whether config/amira-pages.php describes this site.
+     *
+     * @param \Omeka\Api\Representation\SiteRepresentation $site
+     */
+    public static function describes($site): bool
+    {
+        try {
+            return (string) $site->slug() === self::PAGES_SITE_SLUG;
+        } catch (\Throwable $e) {
+            return false;
+        }
     }
 
     /**
@@ -141,6 +184,14 @@ final class SiteChrome extends AbstractHelper
         if ($isHome && !$isOff($view->themeSetting('banner_show_stats', '1'))) {
             $stats = $view->CollectionStats($site ? $site->id() : null);
         }
+        // The metrics are AMIRA's corpora, counted on this site. Another site
+        // (the ICDL bibliography) holds none of them, and a column of zeros
+        // under AMIRA's labels would describe a collection it is not: there,
+        // only the corpora it actually has are listed. AMIRA keeps every row.
+        $statLinks = $this->pages($site)['statPages'];
+        if (!$statLinks) {
+            $stats = array_values(array_filter($stats, fn ($stat): bool => (int) ($stat['n'] ?? 0) > 0));
+        }
         $statsTitle = trim((string) $view->themeSetting('banner_stats_title', ''));
         if ($statsTitle === '') {
             $statsTitle = $translate('In the collection');
@@ -160,7 +211,7 @@ final class SiteChrome extends AbstractHelper
             'asideText' => $asideText,
             'stats' => $stats,
             'statsTitle' => (string) $statsTitle,
-            'statLinks' => $this->pages()['statPages'] ?? [],
+            'statLinks' => $statLinks,
             'siteBase' => $site ? rtrim((string) $site->url(), '/') : '',
             'hasColumn' => $isHome && ($stats || $asideTitle || $asideText),
         ];

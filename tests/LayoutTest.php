@@ -192,23 +192,76 @@ try {
         substr_count($html, '<h1') === 1 && str_contains($html, '<h1 class="site-banner__title">'));
 
     // The banner with statistics: linked rows for known metrics, plain rows for
-    // unknown keys, and escaped, formatted values.
-    $banner = new LayoutTestView();
-    $banner->callbacks['CollectionStats'] = fn() => [
-        ['k' => 'researchItems', 'l' => 'Research items', 'n' => 3975, 's' => ''],
-        ['k' => 'mystery', 'l' => '<b>Unknown</b>', 'n' => 7, 's' => 'sub'],
-    ];
-    $banner->callbacks['currentSite'] = fn() => $site;
-    $banner->callbacks['url'] = fn() => '/s/a/dre-search';
-    $banner->callbacks['assetUrl'] = fn($file) => '/' . $file;
-    $html = $banner->render('common/banner', ['site' => $site, 'isHome' => true]);
+    // unknown keys, and escaped, formatted values. config/amira-pages.php
+    // describes the AMIRA site, so the rows link only there.
+    $siteWithSlug = fn(string $slug, int $id) => new class($services, $slug, $id) extends ThemeNavSite {
+        public function __construct(private object $services, private string $siteSlug, private int $siteId) {}
+        public function id() { return $this->siteId; }
+        public function slug() { return $this->siteSlug; }
+        public function url() { return '/s/' . $this->siteSlug . '/'; }
+        public function homepage() { return null; }
+        public function getServiceLocator() { return $this->services; }
+        public function getPages() {
+            $base = '/s/' . $this->siteSlug . '/page/';
+            return [new ThemeNavPage('Research', $base . 'research', [new ThemeNavPage('Research items', $base . 'research-items')]),
+                new ThemeNavPage('About', $base . 'about')];
+        }
+    };
+    $amira = $siteWithSlug('amira', 1);
+    $icdl = $siteWithSlug('icdl', 3);
+    $renderBanner = function (object $bannerSite) use (&$statsSite): string {
+        $banner = new LayoutTestView();
+        $banner->callbacks['CollectionStats'] = function ($siteId) use (&$statsSite) {
+            $statsSite = $siteId;
+            return [
+                ['k' => 'researchItems', 'l' => 'Research items', 'n' => 3975, 's' => ''],
+                ['k' => 'projects', 'l' => 'Projects', 'n' => 0, 's' => ''],
+                ['k' => 'mystery', 'l' => '<b>Unknown</b>', 'n' => 7, 's' => 'sub'],
+            ];
+        };
+        $banner->callbacks['currentSite'] = fn() => $bannerSite;
+        $banner->callbacks['url'] = fn() => '/s/' . $bannerSite->slug() . '/dre-search';
+        $banner->callbacks['assetUrl'] = fn($file) => '/' . $file;
+        return $banner->render('common/banner', ['site' => $bannerSite, 'isHome' => true]);
+    };
+    $statsSite = null;
+    $html = $renderBanner($amira);
+    dre_check($failures, $checks, 'the masthead counts the current site\'s records, never the installation\'s',
+        $statsSite === 1, var_export($statsSite, true));
     dre_check($failures, $checks, 'known metrics link to their authority page with a formatted count',
         // Formatted in the process locale: "3,975", "3 975" or, under POSIX, "3975".
-        (bool) preg_match('#<a class="site-banner__entry" href="/s/a/page/'
+        (bool) preg_match('#<a class="site-banner__entry" href="/s/amira/page/'
             . preg_quote((require dirname(__DIR__) . '/config/amira-pages.php')['statPages']['researchItems'], '#')
             . '">.*?Research items.*?3\D{0,3}975#su', $html));
     dre_check($failures, $checks, 'an unknown metric renders as an unlinked, escaped row',
         str_contains($html, '<div class="site-banner__entry">') && str_contains($html, '&lt;b&gt;Unknown&lt;/b&gt;'));
+    dre_check($failures, $checks, 'the AMIRA masthead keeps a metric that counts zero',
+        str_contains($html, 'href="/s/amira/page/research-projects"'));
+
+    $statsSite = null;
+    $html = $renderBanner($icdl);
+    dre_check($failures, $checks, 'another site\'s masthead counts that site', $statsSite === 3, var_export($statsSite, true));
+    dre_check($failures, $checks, 'another site\'s masthead links no count to an AMIRA page',
+        !str_contains($html, '<a class="site-banner__entry"') && str_contains($html, '<div class="site-banner__entry">'));
+    dre_check($failures, $checks, 'another site\'s masthead lists only the corpora it holds',
+        str_contains($html, 'Research items') && !str_contains($html, '>Projects<'));
+
+    // The menu is each site's own Omeka navigation; AMIRA's panel copy attaches
+    // only on AMIRA, even to a page of another site that shares its slug.
+    $renderMenu = function (object $menuSite): string {
+        $menu = new LayoutTestView();
+        $menu->callbacks['currentSite'] = fn() => $menuSite;
+        return $menu->render('common/nav-menu', ['site' => $menuSite, 'navDepth' => 0]);
+    };
+    $amiraPages = require dirname(__DIR__) . '/config/amira-pages.php';
+    $html = $renderMenu($amira);
+    dre_check($failures, $checks, 'the AMIRA menu carries its section intro and page description',
+        str_contains($html, htmlspecialchars($amiraPages['intros']['research'], ENT_QUOTES))
+        && str_contains($html, htmlspecialchars($amiraPages['descriptions']['research-items'], ENT_QUOTES)));
+    $html = $renderMenu($icdl);
+    dre_check($failures, $checks, 'another site\'s menu shows its own pages without AMIRA\'s copy',
+        str_contains($html, 'href="/s/icdl/page/about"') && str_contains($html, '>Research items<')
+        && !str_contains($html, 'nav-panel__intro') && !str_contains($html, 'nav-panel__cell-desc'));
     // DRE Search installed but failing: the page still renders, with core search
     // in both header slots, and nothing is printed before the doctype.
     $boom = fn() => throw new RuntimeException('search down');
