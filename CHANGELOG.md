@@ -11,6 +11,8 @@ to create.
 
 ## [Unreleased]
 
+## [2.62.0] - 2026-12-11
+
 ### Added
 
 - **A site can state access to its records in *Cite this record*.** The new *Access notice on record pages* setting (Access notices) adds an *Access* row with its text to the citation panel of every record page on that site, stacked like a licence written as prose. The ICDL bibliography, whose records describe articles and books it does not offer, sets it to “This media content is not freely available. Please contact us to request access.”, the text of its old site's lock image. It is empty by default, so AMIRA shows nothing new.
@@ -941,7 +943,8 @@ were also checked in local compiled fixtures at mobile and desktop widths.
 Versions before 2.30.2 are documented in
 [GitHub Releases](https://github.com/AM-Digital-Research-Environment/DRE-theme/releases).
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.61.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.62.0...HEAD
+[2.62.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.61.0...v2.62.0
 [2.61.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.60.0...v2.61.0
 [2.60.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.59.0...v2.60.0
 [2.59.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.58.0...v2.59.0
