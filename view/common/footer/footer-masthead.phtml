@@ -15,13 +15,16 @@ $footerSiteInfo = $this->themeSetting('footer_site_info');
 // The Cluster's official accounts are wired as defaults so the icons show out
 // of the box. Any can still be overridden — or twitter / linkedin / mastodon
 // added — from the theme's "Social Media" settings, which win over a default.
+// A site that is not the Cluster's own voice (ICDL) turns the defaults off with
+// "Show the Cluster's accounts"; only the URLs it sets itself remain. A site
+// that never saved the setting reads null, which keeps them on.
 $socialNetworks = ['facebook', 'instagram', 'youtube', 'twitter', 'linkedin', 'mastodon'];
 
-$socialDefaults = [
+$socialDefaults = ($this->themeSetting('social_cluster_accounts') ?? true) ? [
     'facebook'  => 'https://www.facebook.com/AfricaMultiple',
     'instagram' => 'https://www.instagram.com/africaclusterbt',
     'youtube'   => 'https://www.youtube.com/channel/UCRhlZIgfSkdja3h_J1lrr1Q',
-];
+] : [];
 
 // Inline SVGs (fill="currentColor") so the icons recolour on the forest band
 // and on hover. 'twitter' renders with the X glyph.

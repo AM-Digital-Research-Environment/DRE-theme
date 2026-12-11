@@ -11,6 +11,10 @@ to create.
 
 ## [Unreleased]
 
+### Added
+
+- **A site can hide the Cluster's social media links.** The footer showed the Africa Multiple Facebook, Instagram and YouTube links on every site that uses the theme. The new *Show the Cluster's accounts* setting (Social Media) turns them off for one site, such as the ICDL bibliography, which then shows only the URLs it sets itself, or none. Sites that never saved the setting keep the links.
+
 ### Fixed
 
 - **Resource cards are revealed by one script, not two.** DRE Visualizations 2.64 skips a `[data-rv-reveal]` element that already has a reveal state; the theme's reveal-on-scroll now does the same, so on a page that loads both, each card is observed once. The integration contract checks the new selector on both sides.

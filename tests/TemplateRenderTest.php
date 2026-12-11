@@ -72,6 +72,15 @@ dre_check($failures, $checks, 'the institution marks carry their names as alt te
     $x->query('//img[@alt="University of Bayreuth"][@width][@height]')->length === 1);
 dre_check($failures, $checks, 'without contact settings there is no contact band, without legal links no legal list',
     $x->query('//*[contains(@class,"footer-contact-info")]')->length === 0 && $x->query('//ul[@class="main-footer__links"]')->length === 0);
+$view->themeSettings = ['social_cluster_accounts' => '0'];
+$x = dre_doc($view->render('common/footer', ['site' => $site]));
+dre_check($failures, $checks, 'with the Cluster accounts turned off and no URL set, there is no social list',
+    $x->query('//ul[@class="main-footer__social"]')->length === 0);
+$view->themeSettings['facebook_url'] = 'https://facebook.example/icdl';
+$x = dre_doc($view->render('common/footer', ['site' => $site]));
+dre_check($failures, $checks, 'with the Cluster accounts off, a URL the site sets still shows, alone',
+    $x->query('//ul[@class="main-footer__social"]/li/a')->length === 1
+    && $x->query('//a[@href="https://facebook.example/icdl"]')->length === 1);
 $view->themeSettings = [
     'contact_info_position' => ['footer'], 'contact_info_email' => 'dre@example.test', 'contact_info_phone' => '+49 <1>',
     'footer_bottom_privacy_link' => 'https://example.test/privacy', 'twitter_url' => 'https://x.example/dre',

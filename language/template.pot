@@ -301,7 +301,7 @@ msgstr ""
 msgid "Details"
 msgstr ""
 
-#: view/common/footer/footer-masthead.phtml:63
+#: view/common/footer/footer-masthead.phtml:66
 msgid "Digital collections and research data of the Africa Multiple Cluster of Excellence, University of Bayreuth."
 msgstr ""
 
@@ -980,7 +980,7 @@ msgstr ""
 msgid "Skip to main content"
 msgstr ""
 
-#: view/common/footer/footer-masthead.phtml:68
+#: view/common/footer/footer-masthead.phtml:71
 msgid "Social media"
 msgstr ""
 
