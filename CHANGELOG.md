@@ -11,6 +11,8 @@ to create.
 
 ## [Unreleased]
 
+## [2.64.0] - 2026-12-11
+
 ### Added
 
 - **Per-site customisation settings for sub-sites:**
@@ -963,7 +965,8 @@ were also checked in local compiled fixtures at mobile and desktop widths.
 Versions before 2.30.2 are documented in
 [GitHub Releases](https://github.com/AM-Digital-Research-Environment/DRE-theme/releases).
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.63.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.64.0...HEAD
+[2.64.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.63.0...v2.64.0
 [2.63.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.62.0...v2.63.0
 [2.62.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.61.0...v2.62.0
 [2.61.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.60.0...v2.61.0
