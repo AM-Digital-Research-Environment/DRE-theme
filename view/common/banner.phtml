@@ -41,8 +41,9 @@ $heading      = $banner['heading'];
 $eyebrow      = $banner['eyebrow'];
 $tagline      = $banner['tagline'];
 $showWash     = $banner['showWash'];
-$searchAction = $banner['searchAction'];
-$searchParam  = $banner['searchParam'];
+$searchAction      = $banner['searchAction'];
+$searchParam       = $banner['searchParam'];
+$searchPlaceholder = $banner['searchPlaceholder'];
 $heroLinks    = $banner['heroLinks'];
 $asideTitle   = $banner['asideTitle'];
 $asideText    = $banner['asideText'];
@@ -106,7 +107,7 @@ $formatNumber = $this->plugin('FormatNumber');
                     <label class="sr-only" for="site-banner-search"><?php echo $escHtml($translate('Search the collection')); ?></label>
                     <input class="site-banner__search-input" type="search" id="site-banner-search"
                         name="<?php echo $escAttr($searchParam); ?>"
-                        placeholder="<?php echo $escAttr($translate('Search records, people, places, subjects…')); ?>">
+                        placeholder="<?php echo $escAttr($searchPlaceholder); ?>">
                     <button class="site-banner__search-submit" type="submit"><?php echo $escHtml($translate('Search')); ?></button>
                 </form>
             <?php endif; ?>

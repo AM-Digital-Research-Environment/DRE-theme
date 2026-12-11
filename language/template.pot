@@ -19,27 +19,37 @@ msgid_plural "(%s items)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: helper/RecordAccess.php:243
+#: helper/RecordAccess.php:157
+msgid "[%1$s] Access request: project %2$s: %3$s"
+msgstr ""
+
+#: helper/RecordAccess.php:201
+#: helper/RecordAccess.php:275
 msgid "[%1$s] Access request: record %2$s: %3$s"
 msgstr ""
 
-#: helper/RecordAccess.php:238
+#: helper/RecordAccess.php:150
+msgid "[%1$s] Correction to project %2$s: %3$s"
+msgstr ""
+
+#: helper/RecordAccess.php:194
+#: helper/RecordAccess.php:270
 msgid "[%1$s] Correction to record %2$s: %3$s"
 msgstr ""
 
-#: helper/RecordAccess.php:145
+#: helper/RecordAccess.php:156
 msgid "[AMIRA] Access request: project %1$s: %2$s"
 msgstr ""
 
-#: helper/RecordAccess.php:184
+#: helper/RecordAccess.php:200
 msgid "[AMIRA] Access request: record %1$s: %2$s"
 msgstr ""
 
-#: helper/RecordAccess.php:140
+#: helper/RecordAccess.php:149
 msgid "[AMIRA] Correction to project %1$s: %2$s"
 msgstr ""
 
-#: helper/RecordAccess.php:179
+#: helper/RecordAccess.php:193
 msgid "[AMIRA] Correction to record %1$s: %2$s"
 msgstr ""
 
@@ -54,6 +64,10 @@ msgstr ""
 
 #: helper/HierarchyTree.php:89
 msgid "%s (unavailable)"
+msgstr ""
+
+#: view/common/record-access.phtml:78
+msgid "%s holds the descriptions of this collection only, not the material."
 msgstr ""
 
 #: view/common/linked-resources.phtml:60
@@ -78,7 +92,7 @@ msgstr ""
 msgid "about %s words"
 msgstr ""
 
-#: view/common/banner.phtml:119
+#: view/common/banner.phtml:120
 msgid "About the collection"
 msgstr ""
 
@@ -94,16 +108,20 @@ msgstr ""
 msgid "Access"
 msgstr ""
 
-#: view/common/record-access.phtml:64
+#: view/common/record-access.phtml:69
 msgid "Access and contact"
 msgstr ""
 
-#: config/theme.ini:163
+#: config/theme.ini:172
 msgid "Access card on records with an access statement"
 msgstr ""
 
-#: config/theme.ini:173
+#: config/theme.ini:182
 msgid "Access contact (person item id)"
+msgstr ""
+
+#: config/theme.ini:138
+msgid "Access contact name"
 msgstr ""
 
 #: view/error/403.phtml:4
@@ -111,7 +129,7 @@ msgstr ""
 msgid "Access denied"
 msgstr ""
 
-#: config/theme.ini:150
+#: config/theme.ini:159
 msgid "Access notice on record pages"
 msgstr ""
 
@@ -119,11 +137,11 @@ msgstr ""
 msgid "Access rights"
 msgstr ""
 
-#: view/common/record-access.phtml:102
+#: view/common/record-access.phtml:111
 msgid "Access there may be restricted."
 msgstr ""
 
-#: view/common/record-access.phtml:64
+#: view/common/record-access.phtml:69
 msgid "Access to this material"
 msgstr ""
 
@@ -159,7 +177,7 @@ msgstr ""
 msgid "All sections"
 msgstr ""
 
-#: view/common/record-access.phtml:69
+#: view/common/record-access.phtml:77
 msgid "AMIRA holds the descriptions of this collection only, not the material."
 msgstr ""
 
@@ -177,6 +195,10 @@ msgstr ""
 
 #: view/layout/layout.phtml:241
 msgid "Back to top"
+msgstr ""
+
+#: config/theme.ini:339
+msgid "Banner search placeholder"
 msgstr ""
 
 #: view/common/breadcrumb.phtml:49
@@ -249,11 +271,11 @@ msgstr ""
 msgid "Close menu"
 msgstr ""
 
-#: helper/CollectionStats.php:123
+#: helper/CollectionStats.php:125
 msgid "Cluster Chronicles"
 msgstr ""
 
-#: helper/RecordAccess.php:83
+#: helper/RecordAccess.php:88
 msgid "Collections@UBT, University of Bayreuth"
 msgstr ""
 
@@ -398,7 +420,11 @@ msgstr ""
 msgid "Formats"
 msgstr ""
 
-#: view/common/record-access.phtml:155
+#: view/common/record-access.phtml:169
+msgid "Found a mistake in this record? Tell %s."
+msgstr ""
+
+#: view/common/record-access.phtml:170
 msgid "Found a mistake in this record? Tell the DRE."
 msgstr ""
 
@@ -442,7 +468,7 @@ msgstr ""
 msgid "How to reach the material, and how to reuse what AMIRA publishes."
 msgstr ""
 
-#: config/theme.ini:175
+#: config/theme.ini:184
 msgid "Id of the Person item named under “Who to ask” on those cards, linked to their record and staff page. Empty: the address above answers."
 msgstr ""
 
@@ -472,11 +498,15 @@ msgstr ""
 msgid "Invalid value: %s"
 msgstr ""
 
-#: view/common/record-notice.phtml:45
+#: view/common/record-notice.phtml:51
+msgid "It comes from %1$s and describes material kept elsewhere: %2$s holds only this description and cannot supply the material itself."
+msgstr ""
+
+#: view/common/record-notice.phtml:50
 msgid "It comes from %s and describes material kept elsewhere: AMIRA holds only this description and cannot supply the material itself."
 msgstr ""
 
-#: view/common/record-notice.phtml:43
+#: view/common/record-notice.phtml:47
 msgid "It comes from %s. The original material is kept elsewhere: the images or files shown here are copies for reference and may show only part of it."
 msgstr ""
 
@@ -515,7 +545,7 @@ msgstr ""
 msgid "Knowledge-graph links"
 msgstr ""
 
-#: helper/CollectionStats.php:101
+#: helper/CollectionStats.php:103
 msgid "Languages"
 msgstr ""
 
@@ -555,7 +585,7 @@ msgstr ""
 msgid "Loading the full text…"
 msgstr ""
 
-#: helper/CollectionStats.php:97
+#: helper/CollectionStats.php:99
 msgid "Locations"
 msgstr ""
 
@@ -602,8 +632,12 @@ msgstr ""
 msgid "Months"
 msgstr ""
 
-#: view/common/record-access.phtml:161
+#: view/common/record-access.phtml:176
 msgid "More about access"
+msgstr ""
+
+#: config/theme.ini:140
+msgid "Name of the team or office answering the fallback email above (e.g. “the ICDL team”). Leave blank to name the Digital Research Environment (DRE)."
 msgstr ""
 
 #: view/common/search-empty.phtml:34
@@ -640,7 +674,7 @@ msgstr ""
 msgid "No pages match this search."
 msgstr ""
 
-#: view/common/record-access.phtml:147
+#: view/common/record-access.phtml:158
 msgid "No reply?"
 msgstr ""
 
@@ -652,11 +686,11 @@ msgstr ""
 msgid "no. %s"
 msgstr ""
 
-#: view/common/record-access.phtml:104
+#: view/common/record-access.phtml:113
 msgid "None linked to this record."
 msgstr ""
 
-#: view/common/record-access.phtml:132
+#: view/common/record-access.phtml:141
 msgid "Not %s: it keeps the material but does not handle access requests."
 msgstr ""
 
@@ -672,15 +706,15 @@ msgstr ""
 msgid "Offset"
 msgstr ""
 
-#: config/theme.ini:165
+#: config/theme.ini:174
 msgid "On records that link to no project but carry an access statement (dcterms:accessRights), show “Access to this material” with the online copies, the statement and the contact below. For a catalogue of works the site does not publish, such as the ICDL bibliography. Leave off on AMIRA."
 msgstr ""
 
-#: view/common/record-access.phtml:96
+#: view/common/record-access.phtml:105
 msgid "On this page, possibly in part"
 msgstr ""
 
-#: view/common/record-access.phtml:93
+#: view/common/record-access.phtml:102
 msgid "Online copy"
 msgstr ""
 
@@ -697,15 +731,15 @@ msgstr ""
 msgid "Open results as a page"
 msgstr ""
 
-#: view/common/record-access.phtml:125
+#: view/common/record-access.phtml:134
 msgid "or the project’s researchers, listed on this page"
 msgstr ""
 
-#: view/common/record-access.phtml:128
+#: view/common/record-access.phtml:137
 msgid "or the research team of %s"
 msgstr ""
 
-#: helper/CollectionStats.php:93
+#: helper/CollectionStats.php:95
 msgid "Organisations"
 msgstr ""
 
@@ -751,7 +785,7 @@ msgstr ""
 msgid "Part of %s"
 msgstr ""
 
-#: helper/CollectionStats.php:89
+#: helper/CollectionStats.php:91
 msgid "People"
 msgstr ""
 
@@ -768,6 +802,10 @@ msgstr ""
 msgid "Permanent link"
 msgstr ""
 
+#: config/theme.ini:341
+msgid "Placeholder text inside the home masthead's search field on narrow screens. Leave blank for the default “Search records, people, places, subjects…”."
+msgstr ""
+
 #: config/amira-pages.php:50
 msgid "Places & georeferences"
 msgstr ""
@@ -776,7 +814,7 @@ msgstr ""
 msgid "Places mapped & georeferenced"
 msgstr ""
 
-#: helper/CollectionStats.php:113
+#: helper/CollectionStats.php:115
 msgid "Podcasts"
 msgstr ""
 
@@ -790,7 +828,7 @@ msgstr ""
 msgid "Primary navigation"
 msgstr ""
 
-#: view/common/record-access.phtml:119
+#: view/common/record-access.phtml:128
 msgid "principal investigator"
 msgid_plural "principal investigators"
 msgstr[0] ""
@@ -801,7 +839,7 @@ msgstr[1] ""
 msgid "Private"
 msgstr ""
 
-#: helper/CollectionStats.php:85
+#: helper/CollectionStats.php:87
 msgid "Projects"
 msgstr ""
 
@@ -825,11 +863,11 @@ msgstr ""
 msgid "Publication trends & networks"
 msgstr ""
 
-#: helper/CollectionStats.php:109
+#: helper/CollectionStats.php:111
 msgid "Publications"
 msgstr ""
 
-#: helper/RecordAccess.php:85
+#: helper/RecordAccess.php:90
 msgid "Publisher’s page (DOI)"
 msgstr ""
 
@@ -841,7 +879,7 @@ msgstr ""
 msgid "RDF, dump & CC0 metadata"
 msgstr ""
 
-#: helper/RecordAccess.php:84
+#: helper/RecordAccess.php:89
 msgid "RDSpace, University of Bayreuth"
 msgstr ""
 
@@ -857,11 +895,11 @@ msgstr ""
 msgid "Reason: %s"
 msgstr ""
 
-#: helper/RecordAccess.php:308
+#: helper/RecordAccess.php:382
 msgid "Record: %s"
 msgstr ""
 
-#: view/common/record-access.phtml:76
+#: view/common/record-access.phtml:85
 msgid "Records"
 msgstr ""
 
@@ -885,8 +923,8 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
-#: view/common/record-access.phtml:158
-#: view/common/record-access.phtml:52
+#: view/common/record-access.phtml:173
+#: view/common/record-access.phtml:57
 msgid "Report an error in this record"
 msgstr ""
 
@@ -894,7 +932,7 @@ msgstr ""
 msgid "Requesting material & who to ask"
 msgstr ""
 
-#: helper/CollectionStats.php:81
+#: helper/CollectionStats.php:83
 msgid "Research items"
 msgstr ""
 
@@ -925,7 +963,7 @@ msgstr ""
 
 #: helper/PwaManifest.php:63
 #: helper/PwaManifest.php:64
-#: view/common/banner.phtml:110
+#: view/common/banner.phtml:111
 #: view/common/dre-search-redirect.phtml:34
 #: view/common/error-page.phtml:52
 #: view/common/main-header-search.phtml:13
@@ -937,7 +975,7 @@ msgstr ""
 msgid "Search is temporarily unavailable."
 msgstr ""
 
-#: view/common/record-access.phtml:78
+#: view/common/record-access.phtml:87
 msgid "Search its %s record"
 msgid_plural "Search its %s records"
 msgstr[0] ""
@@ -947,7 +985,7 @@ msgstr[1] ""
 msgid "Search linked records by title"
 msgstr ""
 
-#: view/common/banner.phtml:109
+#: helper/SiteChrome.php:202
 msgid "Search records, people, places, subjects…"
 msgstr ""
 
@@ -955,8 +993,8 @@ msgstr ""
 msgid "Search results for “%s”"
 msgstr ""
 
-#: view/common/banner.phtml:105
 #: view/common/banner.phtml:106
+#: view/common/banner.phtml:107
 #: view/common/dre-search-redirect.phtml:54
 #: view/common/dre-search-redirect.phtml:56
 #: view/common/error-page.phtml:48
@@ -992,8 +1030,16 @@ msgstr ""
 msgid "Selected relationship"
 msgstr ""
 
+#: config/theme.ini:365
+msgid "Show institutional marks"
+msgstr ""
+
 #: view/common/header.phtml:141
 msgid "Show submenu for “%s”"
+msgstr ""
+
+#: config/theme.ini:367
+msgid "Show the University of Bayreuth and Africa Multiple marks in the footer. Untick for partner sites that should not carry those marks."
 msgstr ""
 
 #: view/common/linked-resources.phtml:59
@@ -1004,7 +1050,7 @@ msgstr ""
 msgid "Showing %1$s–%2$s of %3$s matching records"
 msgstr ""
 
-#: config/theme.ini:152
+#: config/theme.ini:161
 msgid "Shown as an Access row in “Cite this record” on every record page of this site, e.g. “This media content is not freely available. Please contact us to request access.” Leave empty to show nothing."
 msgstr ""
 
@@ -1033,11 +1079,11 @@ msgstr ""
 msgid "Sources, media & datasets"
 msgstr ""
 
-#: helper/RecordAccess.php:414
+#: helper/RecordAccess.php:488
 msgid "staff page"
 msgstr ""
 
-#: helper/RecordAccess.php:413
+#: helper/RecordAccess.php:487
 msgid "Staff page of %s"
 msgstr ""
 
@@ -1045,7 +1091,7 @@ msgstr ""
 msgid "Subjects"
 msgstr ""
 
-#: helper/CollectionStats.php:105
+#: helper/CollectionStats.php:107
 msgid "Subjects & tags"
 msgstr ""
 
@@ -1069,13 +1115,13 @@ msgstr ""
 msgid "The Cluster's thematic areas"
 msgstr ""
 
-#: view/common/record-access.phtml:83
+#: view/common/record-access.phtml:92
 msgid "The collection %s"
 msgid_plural "The collections %s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: view/common/record-access.phtml:140
+#: view/common/record-access.phtml:151
 msgid "The Digital Research Environment (DRE): %s"
 msgstr ""
 
@@ -1087,15 +1133,19 @@ msgstr ""
 msgid "The named entities that link every record together."
 msgstr ""
 
-#: view/common/record-access.phtml:67
+#: view/common/record-access.phtml:74
+msgid "The project team described its material following the curation guidelines of the Digital Research Environment (DRE) and answers for the descriptions. %s holds the descriptions only, not the material."
+msgstr ""
+
+#: view/common/record-access.phtml:73
 msgid "The project team described its material following the curation guidelines of the Digital Research Environment (DRE) and answers for the descriptions. AMIRA holds the descriptions only, not the material."
 msgstr ""
 
-#: view/common/record-access.phtml:125
+#: view/common/record-access.phtml:134
 msgid "The project’s researchers, listed on this page"
 msgstr ""
 
-#: view/common/record-access.phtml:129
+#: view/common/record-access.phtml:138
 msgid "The research team of %s"
 msgstr ""
 
@@ -1123,7 +1173,7 @@ msgstr ""
 msgid "This page does not exist, or it has moved. The record you were looking for may still be in the collection: try searching for it."
 msgstr ""
 
-#: view/common/record-notice.phtml:38
+#: view/common/record-notice.phtml:42
 msgid "This page is a catalogue record."
 msgstr ""
 
@@ -1213,19 +1263,19 @@ msgstr ""
 msgid "View as"
 msgstr ""
 
-#: helper/RecordAccess.php:141
-#: helper/RecordAccess.php:180
-#: helper/RecordAccess.php:239
+#: helper/RecordAccess.php:151
+#: helper/RecordAccess.php:195
+#: helper/RecordAccess.php:271
 msgid "What should be corrected or improved?"
 msgstr ""
 
-#: helper/RecordAccess.php:146
-#: helper/RecordAccess.php:185
-#: helper/RecordAccess.php:244
+#: helper/RecordAccess.php:158
+#: helper/RecordAccess.php:202
+#: helper/RecordAccess.php:276
 msgid "What would you like to access, and for what purpose?"
 msgstr ""
 
-#: view/common/record-access.phtml:114
+#: view/common/record-access.phtml:123
 msgid "Who to ask"
 msgstr ""
 
@@ -1233,7 +1283,11 @@ msgstr ""
 msgid "Workers in/from Bahia"
 msgstr ""
 
-#: view/common/record-access.phtml:148
+#: view/common/record-access.phtml:160
+msgid "Write to %1$s: %2$s"
+msgstr ""
+
+#: view/common/record-access.phtml:161
 msgid "Write to the DRE: %s"
 msgstr ""
 
@@ -1249,6 +1303,6 @@ msgstr ""
 msgid "Years"
 msgstr ""
 
-#: helper/CollectionStats.php:117
+#: helper/CollectionStats.php:119
 msgid "YouTube videos"
 msgstr ""

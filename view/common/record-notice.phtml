@@ -29,6 +29,10 @@ $linkList = [$this->plugin('RecordAccess'), 'linkList'];
 // Translated sentences around those links: escaped, and safe from a translation
 // that asks for more arguments than the sentence has.
 $formatHtml = $this->plugin('TranslateFormat')->html();
+$siteTitle = trim((string) ($access['siteTitle'] ?? ''));
+if ($siteTitle === '') {
+    $siteTitle = 'AMIRA';
+}
 $leadId = 'record-notice-' . (int) $access['id'];
 ?>
 <?php // A note on the record, not complementary content: as an aside it was a second
@@ -42,7 +46,9 @@ $leadId = 'record-notice-' . (int) $access['id'];
                   // label or a frame grab (ILAM, ELTV): never claim the page has nothing, nor everything. ?>
             <?php echo $formatHtml->translate('It comes from %s. The original material is kept elsewhere: the images or files shown here are copies for reference and may show only part of it.', $linkList($access['projects'])); ?>
         <?php else: ?>
-            <?php echo $formatHtml->translate('It comes from %s and describes material kept elsewhere: AMIRA holds only this description and cannot supply the material itself.', $linkList($access['projects'])); ?>
+            <?php echo $siteTitle === 'AMIRA'
+                ? $formatHtml->translate('It comes from %s and describes material kept elsewhere: AMIRA holds only this description and cannot supply the material itself.', $linkList($access['projects']))
+                : $formatHtml->translate('It comes from %1$s and describes material kept elsewhere: %2$s holds only this description and cannot supply the material itself.', $linkList($access['projects']), $escHtml($siteTitle)); ?>
         <?php endif; ?>
     </p>
 </div>

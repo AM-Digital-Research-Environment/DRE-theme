@@ -11,6 +11,20 @@ to create.
 
 ## [Unreleased]
 
+### Added
+
+- **Per-site customisation settings for sub-sites:**
+  - *Access contact name* (`access_contact_label`, Access notices): names the team or office answering the fallback email and error-report prompts (e.g. “the ICDL team”) instead of always naming the Digital Research Environment (DRE).
+  - *Banner search placeholder* (`banner_search_placeholder`, Banner): overrides the placeholder inside the home masthead's narrow-screen search field.
+  - *Show institutional marks* (`footer_show_institutions`, Footer): lets partner sub-sites hide the University of Bayreuth and Africa Multiple marks in the footer (on by default when unsaved).
+
+### Fixed
+
+- **Record and project access notices name the current site instead of hard-coding AMIRA.** On non-AMIRA sites, access prose and mail subjects carry the site's title, while AMIRA keeps its existing phrasing unchanged.
+- **Held-copy contact links prefer the current site** when the person belongs to it before falling back to the first public site, and `heldCopyStatement()` prefers a descriptive `dcterms:accessRights` literal over generic labels (“Open access”, “Public”, …) when multiple values are present.
+- **`CollectionStats` no longer logs hourly `api-counts empty` warnings on non-AMIRA sites** that do not carry AMIRA's hard-coded templates and item sets.
+- **`ProjectCollections` scopes its API queries to the current site (`site_id`)** and falls back to core item browse on non-AMIRA sites instead of linking to AMIRA's `research_items` search profile.
+
 ## [2.63.0] - 2026-12-11
 
 ### Added

@@ -72,10 +72,13 @@ dre_check($failures, $checks, 'the institution marks carry their names as alt te
     $x->query('//img[@alt="University of Bayreuth"][@width][@height]')->length === 1);
 dre_check($failures, $checks, 'without contact settings there is no contact band, without legal links no legal list',
     $x->query('//*[contains(@class,"footer-contact-info")]')->length === 0 && $x->query('//ul[@class="main-footer__links"]')->length === 0);
-$view->themeSettings = ['social_cluster_accounts' => '0'];
+$view->themeSettings = ['social_cluster_accounts' => '0', 'footer_show_institutions' => '0'];
 $x = dre_doc($view->render('common/footer', ['site' => $site]));
 dre_check($failures, $checks, 'with the Cluster accounts turned off and no URL set, there is no social list',
     $x->query('//ul[@class="main-footer__social"]')->length === 0);
+dre_check($failures, $checks, 'with institutional marks turned off, the footer omits them',
+    $x->query('//div[@class="main-footer__institutions"]')->length === 0);
+unset($view->themeSettings['footer_show_institutions']);
 $view->themeSettings['facebook_url'] = 'https://facebook.example/icdl';
 $x = dre_doc($view->render('common/footer', ['site' => $site]));
 dre_check($failures, $checks, 'with the Cluster accounts off, a URL the site sets still shows, alone',

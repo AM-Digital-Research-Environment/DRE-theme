@@ -126,7 +126,7 @@ final class SiteChrome extends AbstractHelper
      * switched off, or no heading at all).
      *
      * @param \Omeka\Api\Representation\SiteRepresentation|null $site
-     * @return array{variant: string, heading: string, eyebrow: string, tagline: string, showWash: bool, searchAction: string, searchParam: string, heroLinks: list<array{href: string, label: string}>, asideTitle: string, asideText: string, stats: array<array<string, mixed>>, statsTitle: string, statLinks: array<string, string>, siteBase: string, hasColumn: bool}|null
+     * @return array{variant: string, heading: string, eyebrow: string, tagline: string, showWash: bool, searchAction: string, searchParam: string, searchPlaceholder: string, heroLinks: list<array{href: string, label: string}>, asideTitle: string, asideText: string, stats: array<array<string, mixed>>, statsTitle: string, statLinks: array<string, string>, siteBase: string, hasColumn: bool}|null
      */
     public function banner($site, bool $isHome): ?array
     {
@@ -197,6 +197,11 @@ final class SiteChrome extends AbstractHelper
             $statsTitle = $translate('In the collection');
         }
 
+        $searchPlaceholder = trim((string) ($view->themeSetting('banner_search_placeholder') ?? ''));
+        if ($searchPlaceholder === '') {
+            $searchPlaceholder = (string) $translate('Search records, people, places, subjects…');
+        }
+
         return [
             'variant' => $isHome ? 'home' : 'page',
             'heading' => $heading,
@@ -206,6 +211,7 @@ final class SiteChrome extends AbstractHelper
             'showWash' => (string) $view->themeSetting('banner_wash', '0') === '1',
             'searchAction' => $isHome ? (string) $searchUrl() : '',
             'searchParam' => (string) $searchUrl->queryParam(),
+            'searchPlaceholder' => $searchPlaceholder,
             'heroLinks' => $heroLinks,
             'asideTitle' => $asideTitle,
             'asideText' => $asideText,

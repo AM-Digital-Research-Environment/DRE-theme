@@ -394,6 +394,19 @@ dre_check($failures, $checks, 'the held-copy card shows the copy, the statement,
     && str_contains($heldPanel, 'Write to the DRE'));
 dre_check($failures, $checks, 'a held copy gets no catalogue-record notice', $view->render('common/record-notice', ['access' => $heldAccess]) === '');
 
+$view->themeSettings['access_contact_label'] = 'the ICDL team';
+$labelledPanel = $view->render('common/record-access', ['resource' => $held, 'access' => $helper($held)]);
+dre_check($failures, $checks, 'access_contact_label replaces DRE phrasing on the card',
+    str_contains($labelledPanel, 'Write to the ICDL team:') && !str_contains($labelledPanel, 'Write to the DRE'));
+unset($view->themeSettings['access_contact_label']);
+
+$multiRights = new AccessTestResource('Multi-rights work', 51697);
+$multiRights->values = [
+    'dcterms:accessRights' => [new ThemeTestValue('Open access'), new ThemeTestValue($heldStatement)],
+];
+dre_check($failures, $checks, 'heldCopyStatement prefers a descriptive statement over generic labels',
+    ($helper($multiRights)['statement'] ?? '') === $heldStatement);
+
 $view->themeSettings['held_copy_contact_id'] = '999';
 $fallback = $helper($held);
 dre_check($failures, $checks, 'an unreadable contact falls back to the DRE mailbox', $fallback['contactSource'] === 'dre' && $fallback['contacts'] === []);

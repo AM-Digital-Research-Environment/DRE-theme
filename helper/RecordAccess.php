@@ -4,6 +4,7 @@ use Laminas\View\Helper\AbstractHelper;
 
 require_once __DIR__ . '/ValueReader.php';
 require_once __DIR__ . '/ProjectCollections.php';
+require_once __DIR__ . '/SiteChrome.php';
 
 /**
  * Who to ask, and where the material is: access data for a record, no markup.
@@ -54,9 +55,9 @@ require_once __DIR__ . '/ProjectCollections.php';
  * @phpstan-type Person array{label: string, href: string, staffPage?: string}
  * @phpstan-type Contact array{source: 'mediator'|'team'|'dre', contacts: list<Person>, pis: list<Person>, researchers: list<Person>}
  * @phpstan-type ProjectRecords array{href: string, count: int, collections: list<string>}|array{}
- * @phpstan-type ProjectAccess array{email: string, accessPageUrl: string, kind: 'project', id: int, title: string, permalink: string, records: ProjectRecords, contactSource: 'mediator'|'team'|'dre', contacts: list<Person>, pis: list<Person>, researchers: list<Person>, reportMailto: string, requestMailto: string}
- * @phpstan-type HeldCopyAccess array{email: string, accessPageUrl: string, kind: 'held', id: int, title: string, permalink: string, statement: string, projects: list<Link>, contactSource: 'mediator'|'dre', contacts: list<Person>, pis: list<Person>, researchers: list<Person>, holders: list<string>, links: list<Link>, hasMedia: bool, reportMailto: string, requestMailto: string}
- * @phpstan-type RecordAccessData array{email: string, accessPageUrl: string, kind: 'record', id: int, title: string, permalink: string, projects: list<Link>, contactSource: 'mediator'|'team'|'dre', contacts: list<Person>, pis: list<Person>, researchers: list<Person>, holders: list<string>, links: list<Link>, hasMedia: bool, reportMailto: string, requestMailto: string}
+ * @phpstan-type ProjectAccess array{email: string, accessPageUrl: string, siteTitle: string, contactLabel: string, kind: 'project', id: int, title: string, permalink: string, records: ProjectRecords, contactSource: 'mediator'|'team'|'dre', contacts: list<Person>, pis: list<Person>, researchers: list<Person>, reportMailto: string, requestMailto: string}
+ * @phpstan-type HeldCopyAccess array{email: string, accessPageUrl: string, siteTitle: string, contactLabel: string, kind: 'held', id: int, title: string, permalink: string, statement: string, projects: list<Link>, contactSource: 'mediator'|'dre', contacts: list<Person>, pis: list<Person>, researchers: list<Person>, holders: list<string>, links: list<Link>, hasMedia: bool, reportMailto: string, requestMailto: string}
+ * @phpstan-type RecordAccessData array{email: string, accessPageUrl: string, siteTitle: string, contactLabel: string, kind: 'record', id: int, title: string, permalink: string, projects: list<Link>, contactSource: 'mediator'|'team'|'dre', contacts: list<Person>, pis: list<Person>, researchers: list<Person>, holders: list<string>, links: list<Link>, hasMedia: bool, reportMailto: string, requestMailto: string}
  */
 final class RecordAccess extends AbstractHelper
 {
@@ -78,6 +79,10 @@ final class RecordAccess extends AbstractHelper
     private const LINK_TERMS = ['dre:collectionUrl', 'dre:rdspaceHandle', 'bibo:doi', ValueReader::HAS_URL, 'bibo:uri'];
     /** The statement a held-copy record carries (see the class comment). */
     private const HELD_COPY_TERM = 'dcterms:accessRights';
+    /** Generic access labels skipped when a more specific held-copy statement is also present. */
+    private const GENERIC_ACCESS_LABELS = [
+        'open access', 'public', 'closed access', 'restricted', 'group', 'individual', 'no raw data',
+    ];
     private const HOST_LABELS = [
         // The site's own name ("Collections@UBT"), not "UB Digital Collections".
         'collections.uni-bayreuth.de' => 'Collections@UBT, University of Bayreuth', // @translate
@@ -114,6 +119,8 @@ final class RecordAccess extends AbstractHelper
         $common = [
             'email' => $email,
             'accessPageUrl' => $this->accessPageUrl(),
+            'siteTitle' => $this->catalogueName(),
+            'contactLabel' => trim((string) ($view->themeSetting('access_contact_label') ?? '')),
         ];
 
         if ($statement !== '') {
@@ -135,14 +142,19 @@ final class RecordAccess extends AbstractHelper
             ];
             $translate = $this->getView()->plugin('translate');
             $format = $this->getView()->plugin('TranslateFormat');
+            $siteName = $common['siteTitle'];
             $project['reportMailto'] = $this->mailto(
                 $project,
-                $format->translate('[AMIRA] Correction to project %1$s: %2$s', $project['id'], $project['title']),
+                $siteName === 'AMIRA'
+                    ? $format->translate('[AMIRA] Correction to project %1$s: %2$s', $project['id'], $project['title'])
+                    : $format->translate('[%1$s] Correction to project %2$s: %3$s', $siteName, $project['id'], $project['title']),
                 $translate('What should be corrected or improved?')
             );
             $project['requestMailto'] = $this->mailto(
                 $project,
-                $format->translate('[AMIRA] Access request: project %1$s: %2$s', $project['id'], $project['title']),
+                $siteName === 'AMIRA'
+                    ? $format->translate('[AMIRA] Access request: project %1$s: %2$s', $project['id'], $project['title'])
+                    : $format->translate('[%1$s] Access request: project %2$s: %3$s', $siteName, $project['id'], $project['title']),
                 $translate('What would you like to access, and for what purpose?')
             );
             return $project;
@@ -174,14 +186,19 @@ final class RecordAccess extends AbstractHelper
         ];
         $translate = $this->getView()->plugin('translate');
         $format = $this->getView()->plugin('TranslateFormat');
+        $siteName = $common['siteTitle'];
         $record['reportMailto'] = $this->mailto(
             $record,
-            $format->translate('[AMIRA] Correction to record %1$s: %2$s', $record['id'], $record['title']),
+            $siteName === 'AMIRA'
+                ? $format->translate('[AMIRA] Correction to record %1$s: %2$s', $record['id'], $record['title'])
+                : $format->translate('[%1$s] Correction to record %2$s: %3$s', $siteName, $record['id'], $record['title']),
             $translate('What should be corrected or improved?')
         );
         $record['requestMailto'] = $this->mailto(
             $record,
-            $format->translate('[AMIRA] Access request: record %1$s: %2$s', $record['id'], $record['title']),
+            $siteName === 'AMIRA'
+                ? $format->translate('[AMIRA] Access request: record %1$s: %2$s', $record['id'], $record['title'])
+                : $format->translate('[%1$s] Access request: record %2$s: %3$s', $siteName, $record['id'], $record['title']),
             $translate('What would you like to access, and for what purpose?')
         );
 
@@ -190,7 +207,9 @@ final class RecordAccess extends AbstractHelper
 
     /**
      * The held-copy statement of a record without a project, '' when the site
-     * does not show held-copy cards or the record carries none.
+     * does not show held-copy cards or the record carries none. When multiple
+     * `dcterms:accessRights` literals are present, prefers a descriptive
+     * statement over generic access labels ("Open access", "Public", …).
      *
      * @param \Omeka\Api\Representation\AbstractResourceEntityRepresentation $resource
      */
@@ -200,7 +219,20 @@ final class RecordAccess extends AbstractHelper
         if (!$on) {
             return '';
         }
-        return trim(ValueReader::firstLiteral($resource, self::HELD_COPY_TERM));
+        $first = '';
+        foreach (ValueReader::values($resource, self::HELD_COPY_TERM) as $value) {
+            $text = trim((string) $value);
+            if ($text === '') {
+                continue;
+            }
+            if ($first === '') {
+                $first = $text;
+            }
+            if (!in_array(mb_strtolower($text), self::GENERIC_ACCESS_LABELS, true)) {
+                return $text;
+            }
+        }
+        return $first;
     }
 
     /**
@@ -209,7 +241,7 @@ final class RecordAccess extends AbstractHelper
      * site's name, not AMIRA's: the record is not AMIRA's.
      *
      * @param \Omeka\Api\Representation\AbstractResourceEntityRepresentation $resource
-     * @param array{email: string, accessPageUrl: string} $common
+     * @param array{email: string, accessPageUrl: string, siteTitle: string, contactLabel: string} $common
      * @return HeldCopyAccess
      */
     private function heldCopy($resource, string $statement, array $common): array
@@ -266,12 +298,32 @@ final class RecordAccess extends AbstractHelper
             return null;
         }
         $href = '';
+        $currentSlug = '';
         try {
+            $current = $view->currentSite();
+            if ($current && method_exists($current, 'slug')) {
+                $currentSlug = (string) $current->slug();
+            }
+        } catch (\Throwable $e) {
+            $currentSlug = '';
+        }
+        try {
+            $firstPublic = '';
             foreach ($person->sites() as $site) {
-                if ($site->isPublic()) {
-                    $href = (string) $person->siteUrl($site->slug());
+                if (!$site->isPublic()) {
+                    continue;
+                }
+                $slug = (string) $site->slug();
+                if ($currentSlug !== '' && $slug === $currentSlug) {
+                    $href = (string) $person->siteUrl($slug);
                     break;
                 }
+                if ($firstPublic === '') {
+                    $firstPublic = (string) $person->siteUrl($slug);
+                }
+            }
+            if ($href === '') {
+                $href = $firstPublic;
             }
         } catch (\Throwable $e) {
             $href = '';
@@ -292,6 +344,28 @@ final class RecordAccess extends AbstractHelper
             return $title !== '' ? $title : 'DRE';
         } catch (\Throwable $e) {
             return 'DRE';
+        }
+    }
+
+    /**
+     * Catalogue name used in access prose and mail subjects: keeps the concise
+     * "AMIRA" on AMIRA (or when no site is present) and uses the site's own
+     * title on every other site.
+     */
+    private function catalogueName(): string
+    {
+        try {
+            $site = $this->getView()->currentSite();
+            if (!$site) {
+                return 'AMIRA';
+            }
+            if (method_exists($site, 'slug') && (string) $site->slug() === SiteChrome::PAGES_SITE_SLUG) {
+                return 'AMIRA';
+            }
+            $title = trim((string) $site->title());
+            return $title !== '' ? $title : 'AMIRA';
+        } catch (\Throwable $e) {
+            return 'AMIRA';
         }
     }
 

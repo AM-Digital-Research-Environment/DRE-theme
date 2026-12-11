@@ -4,6 +4,7 @@ namespace OmekaTheme\Helper;
 use Laminas\View\Helper\AbstractHelper;
 
 require_once __DIR__ . '/ValueReader.php';
+require_once __DIR__ . '/SiteChrome.php';
 
 /**
  * A research project and the item sets that hold its records.
@@ -110,7 +111,7 @@ final class ProjectCollections extends AbstractHelper
                 return null;
             }
             $api = $this->getView()->api();
-            $query = ['property' => [self::eq(ValueReader::DRE_ID, $code)], 'limit' => 5];
+            $query = ['property' => [self::eq(ValueReader::DRE_ID, $code)], 'limit' => 5] + $this->siteFilter();
             // Projects only: other records can carry the same identifier, and
             // under the limit they could push the project out of the results.
             $class = $api->search('resource_classes', ['term' => self::PROJECT_CLASS, 'limit' => 1])->getContent()[0] ?? null;
@@ -141,12 +142,13 @@ final class ProjectCollections extends AbstractHelper
         $sets = [];
         try {
             $api = $this->getView()->api();
-            foreach ($api->search('item_sets', ['property' => [self::res(ValueReader::IS_PART_OF, (int) $project->id())]])->getContent() ?: [] as $set) {
+            $siteFilter = $this->siteFilter();
+            foreach ($api->search('item_sets', ['property' => [self::res(ValueReader::IS_PART_OF, (int) $project->id())]] + $siteFilter)->getContent() ?: [] as $set) {
                 $sets[(int) $set->id()] = $set;
             }
             $code = ValueReader::firstLiteral($project, ValueReader::DRE_ID);
             if ($code !== '') {
-                foreach ($api->search('item_sets', ['property' => [self::eq(ValueReader::DRE_ID, $code)]])->getContent() ?: [] as $set) {
+                foreach ($api->search('item_sets', ['property' => [self::eq(ValueReader::DRE_ID, $code)]] + $siteFilter)->getContent() ?: [] as $set) {
                     $sets[(int) $set->id()] ??= $set;
                 }
             }
@@ -168,7 +170,7 @@ final class ProjectCollections extends AbstractHelper
                 'property' => [self::res(ValueReader::IS_PART_OF, (int) $project->id())],
                 // Only the total is read: no record needs hydrating.
                 'limit' => 0,
-            ])->getTotalResults();
+            ] + $this->siteFilter())->getTotalResults();
         } catch (\Throwable $e) {
             return 0;
         }
@@ -187,16 +189,53 @@ final class ProjectCollections extends AbstractHelper
     {
         $view = $this->getView();
         try {
-            $search = $view->plugin('DreSearchUrl');
-            $url = $search->filtered('research_items', ['project_id_s' => (string) $project->id()]);
-            if ($url !== '') {
-                return $url;
+            if ($this->usesResearchItemsProfile()) {
+                $search = $view->plugin('DreSearchUrl');
+                $url = $search->filtered('research_items', ['project_id_s' => (string) $project->id()]);
+                if ($url !== '') {
+                    return $url;
+                }
             }
             return (string) $view->url('site/resource', ['controller' => 'item', 'action' => 'browse'], [
                 'query' => ['property' => [self::res(ValueReader::IS_PART_OF, (int) $project->id())]],
             ], true);
         } catch (\Throwable $e) {
             return '';
+        }
+    }
+
+    /** @return array{site_id?: int} */
+    private function siteFilter(): array
+    {
+        try {
+            $site = $this->getView()->currentSite();
+            if ($site && method_exists($site, 'id')) {
+                $id = (int) $site->id();
+                if ($id > 0) {
+                    return ['site_id' => $id];
+                }
+            }
+        } catch (\Throwable $e) {
+            // Unscoped when no current site is available.
+        }
+        return [];
+    }
+
+    /**
+     * Whether the current site carries AMIRA's `research_items` DRE Search
+     * profile. Non-AMIRA sub-sites fall back to core item browse filtered by
+     * `dcterms:isPartOf` instead of linking to a profile they may not have.
+     */
+    private function usesResearchItemsProfile(): bool
+    {
+        try {
+            $site = $this->getView()->currentSite();
+            if (!$site || !method_exists($site, 'slug')) {
+                return true;
+            }
+            return (string) $site->slug() === SiteChrome::PAGES_SITE_SLUG;
+        } catch (\Throwable $e) {
+            return true;
         }
     }
 

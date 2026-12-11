@@ -3,6 +3,8 @@ namespace OmekaTheme\Helper;
 
 use Laminas\View\Helper\AbstractHelper;
 
+require_once __DIR__ . '/SiteChrome.php';
+
 /**
  * Collection-overview statistics for the home hero's stat band.
  *
@@ -397,7 +399,7 @@ final class CollectionStats extends AbstractHelper
                 $n = isset($metric['set']) ? $bySet($metric['set']) : $byTemplate($metric['template']);
                 $stats[] = ['k' => $key, 'l' => $metric['label'], 'n' => $n, 's' => ''];
             }
-            if ($nothing) {
+            if ($nothing && $this->isAmiraSite()) {
                 $this->reportFailure('api-counts empty', new \UnderflowException('No records'),
                     'the fallback found no public records for ' . implode(', ', $nothing) . '; was a template or item set renamed?');
             }
@@ -405,6 +407,24 @@ final class CollectionStats extends AbstractHelper
         } catch (\Throwable $e) {
             $this->reportFailure('api-counts', $e);
             return null;
+        }
+    }
+
+    /**
+     * Whether the current site is AMIRA (or has no slug, as in minimal unit
+     * test doubles). Sub-sites such as ICDL do not carry AMIRA's templates and
+     * item sets, so zero counts there are expected rather than an error.
+     */
+    private function isAmiraSite(): bool
+    {
+        try {
+            $site = $this->getView()->currentSite();
+            if (!$site || !method_exists($site, 'slug')) {
+                return true;
+            }
+            return (string) $site->slug() === SiteChrome::PAGES_SITE_SLUG;
+        } catch (\Throwable $e) {
+            return true;
         }
     }
 }

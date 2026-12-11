@@ -82,8 +82,10 @@ foreach ($socialNetworks as $network) {
         <?php endif; ?>
     </div>
 
+    <?php if ($this->themeSetting('footer_show_institutions') ?? true) : ?>
     <div class="main-footer__institutions">
         <?php echo $this->partial('common/footer/footer-institutions'); ?>
     </div>
+    <?php endif; ?>
 
 </div>

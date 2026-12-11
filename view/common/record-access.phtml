@@ -38,6 +38,11 @@ $linkList = [$this->plugin('RecordAccess'), 'linkList'];
 // that asks for more arguments than the sentence has.
 $format = $this->plugin('TranslateFormat');
 $formatHtml = $format->html();
+$siteTitle = trim((string) ($access['siteTitle'] ?? ''));
+if ($siteTitle === '') {
+    $siteTitle = 'AMIRA';
+}
+$contactLabel = trim((string) ($access['contactLabel'] ?? ''));
 // An access request to the DRE arrives with the record's id, title and link.
 $mailLink = '<a href="' . $escAttr($access['requestMailto']) . '">' . $escHtml($access['email']) . '</a>';
 $id = 'record-access-' . (int) $access['id'];
@@ -64,9 +69,13 @@ if ($this->getHelperPluginManager()->has('contactUs')) {
     <h2 class="record-apparatus__title" id="<?php echo $escAttr($id . '-title'); ?>"><?php echo $escHtml($isProject ? $translate('Access and contact') : $translate('Access to this material')); ?></h2>
 
     <?php if ($isProject && $access['contactSource'] !== 'dre'): ?>
-        <p class="record-access__note"><?php echo $escHtml($translate('The project team described its material following the curation guidelines of the Digital Research Environment (DRE) and answers for the descriptions. AMIRA holds the descriptions only, not the material.')); ?></p>
+        <p class="record-access__note"><?php echo $escHtml($siteTitle === 'AMIRA'
+            ? $translate('The project team described its material following the curation guidelines of the Digital Research Environment (DRE) and answers for the descriptions. AMIRA holds the descriptions only, not the material.')
+            : $format->translate('The project team described its material following the curation guidelines of the Digital Research Environment (DRE) and answers for the descriptions. %s holds the descriptions only, not the material.', $siteTitle)); ?></p>
     <?php elseif ($isProject): ?>
-        <p class="record-access__note"><?php echo $escHtml($translate('AMIRA holds the descriptions of this collection only, not the material.')); ?></p>
+        <p class="record-access__note"><?php echo $escHtml($siteTitle === 'AMIRA'
+            ? $translate('AMIRA holds the descriptions of this collection only, not the material.')
+            : $format->translate('%s holds the descriptions of this collection only, not the material.', $siteTitle)); ?></p>
     <?php endif; ?>
 
     <dl class="record-access__rows">
@@ -137,7 +146,9 @@ if ($this->getHelperPluginManager()->has('contactUs')) {
                 <?php elseif ($access['contactSource'] === 'mediator'): ?>
                     <span class="record-access__item"><?php echo $linkList($access['contacts']); ?></span>
                 <?php else: ?>
-                    <span class="record-access__item"><?php echo $formatHtml->translate('The Digital Research Environment (DRE): %s', $mailLink); ?></span>
+                    <span class="record-access__item"><?php echo $contactLabel !== ''
+                        ? $escHtml($contactLabel) . ': ' . $mailLink
+                        : $formatHtml->translate('The Digital Research Environment (DRE): %s', $mailLink); ?></span>
                 <?php endif; ?>
             </dd>
         </div>
@@ -145,14 +156,18 @@ if ($this->getHelperPluginManager()->has('contactUs')) {
         <?php if ($access['contactSource'] !== 'dre'): ?>
             <div class="record-access__row">
                 <dt><?php echo $escHtml($translate('No reply?')); ?></dt>
-                <dd><?php echo $formatHtml->translate('Write to the DRE: %s', $mailLink); ?></dd>
+                <dd><?php echo $contactLabel !== ''
+                    ? $formatHtml->translate('Write to %1$s: %2$s', $escHtml($contactLabel), $mailLink)
+                    : $formatHtml->translate('Write to the DRE: %s', $mailLink); ?></dd>
             </div>
         <?php endif; ?>
     </dl>
 
     <div class="record-access__footer">
         <?php if ($reportForm !== ''): ?>
-            <span class="record-access__note"><?php echo $escHtml($translate('Found a mistake in this record? Tell the DRE.')); ?></span>
+            <span class="record-access__note"><?php echo $escHtml($contactLabel !== ''
+                ? $format->translate('Found a mistake in this record? Tell %s.', $contactLabel)
+                : $translate('Found a mistake in this record? Tell the DRE.')); ?></span>
             <div class="record-access__report"><?php echo $reportForm; ?></div>
         <?php else: ?>
             <a class="record-access__report-link" href="<?php echo $escAttr($access['reportMailto']); ?>"><?php echo $escHtml($translate('Report an error in this record')); ?></a>
