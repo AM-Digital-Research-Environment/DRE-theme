@@ -11,6 +11,8 @@ to create.
 
 ## [Unreleased]
 
+## [2.61.0] - 2026-12-11
+
 ### Added
 
 - **A site can hide the Cluster's social media links.** The footer showed the Africa Multiple Facebook, Instagram and YouTube links on every site that uses the theme. The new *Show the Cluster's accounts* setting (Social Media) turns them off for one site, such as the ICDL bibliography, which then shows only the URLs it sets itself, or none. Sites that never saved the setting keep the links.
@@ -930,7 +932,8 @@ were also checked in local compiled fixtures at mobile and desktop widths.
 Versions before 2.30.2 are documented in
 [GitHub Releases](https://github.com/AM-Digital-Research-Environment/DRE-theme/releases).
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.60.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.61.0...HEAD
+[2.61.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.60.0...v2.61.0
 [2.60.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.59.0...v2.60.0
 [2.59.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.58.0...v2.59.0
 [2.58.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.57.1...v2.58.0
