@@ -11,6 +11,8 @@ to create.
 
 ## [Unreleased]
 
+## [2.63.0] - 2026-12-11
+
 ### Added
 
 - **An access card for records a site holds a copy of but does not publish.** The new *Access card on records with an access statement* setting (Access notices) gives "Access to this material" to any record that links to no project but carries `dcterms:accessRights`. The card lists the record's online copies, then the statement, then *Who to ask*, the person named by the new *Access contact (person item id)* setting, linked to their record on a public site with their staff page. The DRE mailbox follows as the fallback. Its request and correction emails carry the site's name rather than "[AMIRA]". The card is meant for the ICDL bibliography, where 1,267 records had a publisher PDF on the old site that is not copied. It is off by default, because AMIRA's own publications carry `dcterms:accessRights` too. Online copies now include `bibo:uri`.
@@ -947,7 +949,8 @@ were also checked in local compiled fixtures at mobile and desktop widths.
 Versions before 2.30.2 are documented in
 [GitHub Releases](https://github.com/AM-Digital-Research-Environment/DRE-theme/releases).
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.62.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.63.0...HEAD
+[2.63.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.62.0...v2.63.0
 [2.62.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.61.0...v2.62.0
 [2.61.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.60.0...v2.61.0
 [2.60.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.59.0...v2.60.0
