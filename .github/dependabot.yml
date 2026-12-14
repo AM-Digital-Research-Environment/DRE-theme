@@ -13,6 +13,9 @@ updates:
       build-toolchain:
         patterns:
           - '*'
+        # Majors arrive one PR each, so a breaking one cannot hold
+        # back the routine bumps grouped here.
+        update-types: [minor, patch]
 
   # No composer entry: composer.json only restates theme.ini's Omeka S range
   # (omeka/omeka-s, no lockfile). A widening PR would desync it from the INI
