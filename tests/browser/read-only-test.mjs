@@ -58,6 +58,7 @@ export const test = base.extend({
     productionRequestSafety: [async ({ page, baseURL }, use, testInfo) => {
         const blocked = [];
         const allowedReadOnlyPosts = [];
+        const stubbedAnalytics = [];
         const failedRequests = [];
         page.on('response', (response) => {
             if (response.status() >= 400) {
@@ -80,19 +81,24 @@ export const test = base.extend({
                 await route.abort('blockedbyclient');
                 return;
             }
+            if (decision.reason === 'analytics-stub') {
+                stubbedAnalytics.push(`${request.method()} ${request.url()}`);
+                await route.fulfill({ status: 204, body: '' });
+                return;
+            }
             if (decision.reason === 'read-only-search-post') {
                 allowedReadOnlyPosts.push(`${request.method()} ${request.url()}`);
             }
             await route.continue();
         });
 
-        await use({ blocked, allowedReadOnlyPosts });
+        await use({ blocked, allowedReadOnlyPosts, stubbedAnalytics });
         await testInfo.attach('failed-requests.json', {
             body: JSON.stringify(failedRequests, null, 2),
             contentType: 'application/json',
         });
         await testInfo.attach('production-request-safety.json', {
-            body: JSON.stringify({ blocked, allowedReadOnlyPosts }, null, 2),
+            body: JSON.stringify({ blocked, allowedReadOnlyPosts, stubbedAnalytics }, null, 2),
             contentType: 'application/json',
         });
         const critical = failedRequests.filter(r => new URL(r.url).origin === new URL(baseURL).origin

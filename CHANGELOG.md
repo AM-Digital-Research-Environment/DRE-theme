@@ -11,6 +11,10 @@ to create.
 
 ## [Unreleased]
 
+### Fixed
+
+- **The live-site smoke test no longer fails on the site's Matomo tracker.** Since Matomo was enabled on 14 December, every page sends a page-view hit to `/analytics/matomo.php`; the read-only guard blocked it as a potential write, and the blocked beacon failed each page's no-console-errors check. The guard now answers same-origin `matomo.php`/`piwik.php` requests with an empty 204, so nothing reaches production and smoke runs no longer count as visits.
+
 ## [2.64.0] - 2026-12-11
 
 ### Added

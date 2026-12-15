@@ -32,6 +32,19 @@ test('production guard narrowly permits anonymous DRESearch query posts', () => 
     }
 });
 
+test('production guard stubs first-party analytics beacons whatever the method', () => {
+    for (const method of ['GET', 'POST']) {
+        assert.deepEqual(
+            productionRequestDecision(method, `${baseURL}/analytics/matomo.php?idsite=1&rec=1`, {}, baseURL),
+            { allowed: true, reason: 'analytics-stub' },
+        );
+    }
+    assert.deepEqual(
+        productionRequestDecision('GET', `${baseURL}/analytics/matomo.js`, {}, baseURL),
+        { allowed: true, reason: 'safe-method' },
+    );
+});
+
 test('production guard rejects every unverified write-shaped request', () => {
     for (const candidate of [
         ['POST', `${baseURL}/api/items`, json],
@@ -43,6 +56,8 @@ test('production guard rejects every unverified write-shaped request', () => {
         ['PUT', `${baseURL}/dre-search/api/search-all`, json],
         ['PATCH', `${baseURL}/s/amira/page/home`, json],
         ['DELETE', `${baseURL}/api/items/1`, {}],
+        ['POST', 'https://example.org/analytics/matomo.php', {}],
+        ['POST', `${baseURL}/analytics/matomo.php.bak`, {}],
     ]) {
         assert.deepEqual(
             productionRequestDecision(...candidate, baseURL),
