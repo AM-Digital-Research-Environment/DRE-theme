@@ -11,6 +11,8 @@ to create.
 
 ## [Unreleased]
 
+## [2.64.1] - 2026-12-15
+
 ### Fixed
 
 - **The live-site smoke test no longer fails on the site's Matomo tracker.** Since Matomo was enabled on 14 December, every page sends a page-view hit to `/analytics/matomo.php`; the read-only guard blocked it as a potential write, and the blocked beacon failed each page's no-console-errors check. The guard now answers same-origin `matomo.php`/`piwik.php` requests with an empty 204, so nothing reaches production and smoke runs no longer count as visits.
@@ -969,7 +971,8 @@ were also checked in local compiled fixtures at mobile and desktop widths.
 Versions before 2.30.2 are documented in
 [GitHub Releases](https://github.com/AM-Digital-Research-Environment/DRE-theme/releases).
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.64.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.64.1...HEAD
+[2.64.1]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.64.0...v2.64.1
 [2.64.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.63.0...v2.64.0
 [2.63.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.62.0...v2.63.0
 [2.62.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.61.0...v2.62.0
