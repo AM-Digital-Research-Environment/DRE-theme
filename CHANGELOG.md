@@ -11,6 +11,8 @@ to create.
 
 ## [Unreleased]
 
+## [2.65.0] - 2026-12-18
+
 ### Added
 
 - **A value linked to a Wikidata entity shows the Wikidata mark.** Any URI value whose link is a Wikidata item (`http://www.wikidata.org/entity/Q…` or `https://www.wikidata.org/wiki/Q…`) — an author, editor, journal, publisher, place of publication or language reconciled to Wikidata, labelled with the record's own text, as in the ICDL bibliography — now carries the Wikidata barcode before its link, on every site. Since its label no longer says where the link leads, the mark is an image named "Wikidata entity" (translatable), with the same words as a tooltip. Wikidata identifiers keep their single decorative mark.
@@ -979,7 +981,8 @@ were also checked in local compiled fixtures at mobile and desktop widths.
 Versions before 2.30.2 are documented in
 [GitHub Releases](https://github.com/AM-Digital-Research-Environment/DRE-theme/releases).
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.64.1...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.65.0...HEAD
+[2.65.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.64.1...v2.65.0
 [2.64.1]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.64.0...v2.64.1
 [2.64.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.63.0...v2.64.0
 [2.63.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.62.0...v2.63.0
