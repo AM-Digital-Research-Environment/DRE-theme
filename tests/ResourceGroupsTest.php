@@ -212,6 +212,21 @@ check(
     $people ? 'order was: ' . implode(', ', array_keys($people['values'])) : 'no people group'
 );
 
+// A publication's citation details read as one run — title, type, container,
+// publisher, place, date, pages — with its language and audience after them.
+$origins = [];
+foreach ($helper(array_fill_keys(['dcterms:audience', 'dcterms:language', 'bibo:pages', 'dcterms:issued',
+    'marcrel:pup', 'dcterms:publisher', 'dcterms:isPartOf', 'dcterms:type', 'dcterms:relation'],
+    ['property' => null, 'alternate_label' => null, 'values' => ['x']])) as $group) {
+    if ($group['key'] === 'origins') { $origins = array_keys($group['values']); }
+}
+check(
+    'language and audience follow the citation details, before related records',
+    $origins === ['dcterms:type', 'dcterms:isPartOf', 'dcterms:publisher', 'marcrel:pup', 'dcterms:issued',
+        'bibo:pages', 'dcterms:language', 'dcterms:audience', 'dcterms:relation'],
+    'order was: ' . implode(', ', $origins)
+);
+
 // No property may be silently lost between input and output.
 $emitted = [];
 foreach ($result as $group) {

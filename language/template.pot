@@ -428,7 +428,7 @@ msgstr ""
 msgid "Found a mistake in this record? Tell the DRE."
 msgstr ""
 
-#: helper/ResourceGroups.php:162
+#: helper/ResourceGroups.php:166
 msgid "Full text"
 msgstr ""
 
@@ -436,7 +436,7 @@ msgstr ""
 msgid "Full text loaded"
 msgstr ""
 
-#: helper/ResourceGroups.php:172
+#: helper/ResourceGroups.php:176
 msgid "Further details"
 msgstr ""
 
@@ -472,7 +472,7 @@ msgstr ""
 msgid "Id of the Person item named under “Who to ask” on those cards, linked to their record and staff page. Empty: the address above answers."
 msgstr ""
 
-#: helper/ResourceGroups.php:146
+#: helper/ResourceGroups.php:150
 msgid "Identifiers & sources"
 msgstr ""
 
@@ -941,7 +941,7 @@ msgstr ""
 msgid "Research shortlist"
 msgstr ""
 
-#: helper/ResourceGroups.php:134
+#: helper/ResourceGroups.php:138
 msgid "Rights & access"
 msgstr ""
 

@@ -106,7 +106,7 @@ final class ResourceGroups extends AbstractHelper
             'terms' => [
                 'dcterms:title', 'dcterms:alternative',
                 'fabio:hasSubtitle', 'fabio:hasTranslatedTitle',
-                'dcterms:type', 'dcterms:language', 'dcterms:audience',
+                'dcterms:type',
                 // The number follows the series it numbers: the record renders
                 // the pair as one "Series: Cluster Chronicles no. 4" row.
                 // marcrel:pup is the publications' "Place of publication": named
@@ -120,6 +120,10 @@ final class ResourceGroups extends AbstractHelper
                 'dcterms:available', 'dcterms:valid', 'dcterms:modified',
                 'bibo:volume', 'bibo:issue', 'bibo:pages', 'bibo:pageStart',
                 'bibo:pageEnd', 'bibo:numPages', 'bibo:status',
+                // Language and audience follow the description of the work and
+                // where it appeared (container, publisher, place, dates, pages):
+                // above "Is Part Of" they split the citation details.
+                'dcterms:language', 'dcterms:audience',
                 // Record-to-record relations ("Host item", "Constituent",
                 // "Preceding item", "Original") describe where a record sits,
                 // not how to cite it.
