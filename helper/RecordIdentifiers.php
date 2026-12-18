@@ -9,7 +9,8 @@ require_once __DIR__ . '/RecordLinkedData.php';
  * the Library of Congress, a DOI — drawn as each register's own mark, for whoever renders
  * an identifier: the rail's DOI and *Same as* rows
  * (common/record-apparatus-rows.phtml) and the identifiers in *Identifiers &
- * sources* (common/resource-values.phtml). Templates reach it as
+ * sources* (common/resource-values.phtml), and any other value that links to
+ * a Wikidata entity (entityMarkFor()). Templates reach it as
  * `$this->plugin('RecordIdentifiers')`.
  */
 final class RecordIdentifiers extends AbstractHelper
@@ -58,5 +59,28 @@ final class RecordIdentifiers extends AbstractHelper
     {
         $register = RecordLinkedData::register($href);
         return $register['id'] !== '' ? $this->icon($register['label']) : '';
+    }
+
+    /**
+     * The Wikidata mark for a value that names something in Wikidata — a
+     * person, a publisher, a place reconciled to its entity, labelled with
+     * the record's own text — or '' when the URI is not a Wikidata entity.
+     * Unlike an identifier's mark, it is the only place the page says where the link
+     * leads, so it is an image with a name ($name, translated by the caller)
+     * and a tooltip, not decoration.
+     */
+    public function entityMarkFor(string $href, string $name): string
+    {
+        $register = RecordLinkedData::register($href);
+        if ($register['label'] !== 'Wikidata' || !preg_match('~^Q[1-9]\d*$~', $register['id'])) {
+            return '';
+        }
+        $escape = $this->getView()->plugin('escapeHtml');
+        $escapeAttr = $this->getView()->plugin('escapeHtmlAttr');
+        return str_replace(
+            ' aria-hidden="true" focusable="false">',
+            ' role="img" aria-label="' . $escapeAttr($name) . '" focusable="false"><title>' . $escape($name) . '</title>',
+            self::ICONS['Wikidata']
+        );
     }
 }

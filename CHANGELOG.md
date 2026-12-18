@@ -11,6 +11,10 @@ to create.
 
 ## [Unreleased]
 
+### Added
+
+- **A value linked to a Wikidata entity shows the Wikidata mark.** Any URI value whose link is a Wikidata item (`http://www.wikidata.org/entity/Q…` or `https://www.wikidata.org/wiki/Q…`) — an author, editor, journal, publisher, place of publication or language reconciled to Wikidata, labelled with the record's own text, as in the ICDL bibliography — now carries the Wikidata barcode before its link, on every site. Since its label no longer says where the link leads, the mark is an image named "Wikidata entity" (translatable), with the same words as a tooltip. Wikidata identifiers keep their single decorative mark.
+
 ## [2.64.1] - 2026-12-15
 
 ### Fixed

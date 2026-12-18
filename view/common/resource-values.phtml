@@ -183,8 +183,14 @@ $fullTextWhole = '1' === $this->params()->fromQuery('full-text');
                             else:
                                 // A reconciled identifier (ORCID, Wikidata, GND…) carries
                                 // its register's mark, as under the title and in the rail.
+                                // Any other URI value that names a Wikidata entity (a
+                                // creator, publisher or place reconciled to it, labelled
+                                // with the record's text) carries the Wikidata mark too,
+                                // named, since nothing else says where the link leads.
                                 if ('uri' == $valueType && in_array($term, ['dcterms:identifier', 'bibo:doi'], true)) {
                                     echo $this->plugin('RecordIdentifiers')->markFor((string) $value->uri());
+                                } elseif ('uri' == $valueType) {
+                                    echo $this->plugin('RecordIdentifiers')->entityMarkFor((string) $value->uri(), $translate('Wikidata entity'));
                                 }
                                 echo $filterLocale ? $value->asHtml($lang) : $value->asHtml();
                             endif;

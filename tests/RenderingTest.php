@@ -296,6 +296,33 @@ dre_check($failures, $checks, 'a tagged value keeps its lang attribute', str_con
 dre_check($failures, $checks, 'the metadata glosses an access-rights term',
     str_contains($html, '<span class="value-gloss">The description is public; the material may still be restricted.</span>'), $html);
 
+// A URI value naming a Wikidata entity carries the Wikidata mark, named; the
+// Wikidata identifier keeps its one decorative mark; other URIs carry none.
+class UriTestValue extends ValuesTestValue
+{
+    public function __construct(private string $href, string $label) { parent::__construct($label, 'uri'); }
+    public function uri(): string { return $this->href; }
+    public function asHtml(...$args) { return '<a class="uri-value-link" href="' . htmlspecialchars($this->href) . '">' . htmlspecialchars($this->text) . '</a>'; }
+}
+$values = [
+    'dcterms:publisher' => ['property' => $property, 'alternate_label' => '', 'values' => [new UriTestValue('http://www.wikidata.org/entity/Q912887', 'Cambridge University Press')]],
+    'marcrel:pup' => ['property' => $property, 'alternate_label' => '', 'values' => [new UriTestValue('https://www.wikidata.org/wiki/Q350', 'Cambridge')]],
+    'dcterms:language' => ['property' => $property, 'alternate_label' => '', 'values' => [new UriTestValue('https://www.wikidata.org/wiki/Property:P31', 'instance of'), new UriTestValue('https://d-nb.info/gnd/118540238', 'Goethe')]],
+    'dcterms:identifier' => ['property' => $property, 'alternate_label' => '', 'values' => [new UriTestValue('http://www.wikidata.org/entity/Q52819', 'Q52819')]],
+];
+$html = $view->render('common/resource-values', ['resource' => new ThemeTestResource('Chapter', 52819), 'values' => $values]);
+$named = '<svg class="identifier-icon identifier-icon--wikidata" viewBox="120 45 810 500" role="img" aria-label="Wikidata entity" focusable="false"><title>Wikidata entity</title>';
+dre_check($failures, $checks, 'a URI value naming a Wikidata entity carries the named Wikidata mark before its link',
+    str_contains($html, $named . '<path') && substr_count($html, $named) === 2
+    && str_contains($html, '</svg><a class="uri-value-link" href="http://www.wikidata.org/entity/Q912887">Cambridge University Press</a>')
+    && str_contains($html, '</svg><a class="uri-value-link" href="https://www.wikidata.org/wiki/Q350">Cambridge</a>'), $html);
+dre_check($failures, $checks, 'a Wikidata identifier keeps its single decorative mark',
+    substr_count($html, 'identifier-icon--wikidata') === 3
+    && str_contains($html, 'aria-hidden="true" focusable="false"><path fill="#990000"') && preg_match_all('~<svg~', $html) === 3, $html);
+dre_check($failures, $checks, 'a property page or another register\'s URI carries no Wikidata mark',
+    (bool) preg_match('~<span class="value-content"><a class="uri-value-link" href="https://www.wikidata.org/wiki/Property:P31">~', $html)
+    && (bool) preg_match('~<span class="value-content"><a class="uri-value-link" href="https://d-nb.info/gnd/118540238">~', $html), $html);
+
 // A long full text renders its opening and a link to the rest (issue #14).
 $preview = $view->FullTextPreview(str_repeat('word ', 300));
 dre_check($failures, $checks, 'a short full text renders whole', !$preview['truncated'] && $preview['preview'] === str_repeat('word ', 300));
