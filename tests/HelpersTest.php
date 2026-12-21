@@ -54,6 +54,26 @@ $homeView->url = 'https://example.test/s/archive/item/1';
 $notHome->setView($homeView);
 dre_check($failures, $checks, 'an item route is not the home page', $notHome() === false);
 
+// A site that DRE Site URLs serves at the root of its own host: its URL's path
+// is '/', which the detection must not mistake for "unknown".
+$rootSite = new class {
+    public function url(): string { return 'https://wm2w.example/'; }
+    public function homepage(): object { return new class { public function slug(): string { return 'home'; } }; }
+};
+$rootView = new class($rootSite) {
+    public string $url = '';
+    public function __construct(private object $site) {}
+    public function currentSite(): object { return $this->site; }
+    public function serverUrl(bool $current = false): string { return $this->url; }
+};
+foreach (['https://wm2w.example/' => true, 'https://wm2w.example' => true, 'https://wm2w.example/?lang=fr' => true,
+    'https://wm2w.example/page/home' => true, 'https://wm2w.example/item/1' => false, 'https://wm2w.example/page/about' => false] as $url => $expected) {
+    $rootView->url = $url;
+    $rootHome = new IsHomePage();
+    $rootHome->setView($rootView);
+    dre_check($failures, $checks, 'a site at the root of its host: ' . $url . ($expected ? ' is' : ' is not') . ' home', $rootHome() === $expected);
+}
+
 $search = new DreSearchUrl();
 $searchView = new class($site) {
     public bool $module = true;

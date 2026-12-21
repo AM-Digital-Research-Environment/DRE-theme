@@ -11,6 +11,10 @@ to create.
 
 ## [Unreleased]
 
+### Fixed
+
+- **A site at the root of its own host has a home page.** DRE Site URLs can serve a site at the root of a host, where the site's path is `/`. `IsHomePage` read the empty path that leaves as "unknown" and answered "not home", so such a site never showed its home masthead, and the page-title block never stood down there. The root path now counts as the site's path, and its home page is `/page/<slug>`. The masthead's catalogue rows lost their links on such a site for the same reason (`SiteChrome` gave an empty `siteBase`, which the banner read as "no site"); they now link to `/page/…`. Sites under `/s/<slug>` are unaffected.
+
 ## [2.65.0] - 2026-12-18
 
 ### Added

@@ -126,7 +126,7 @@ final class SiteChrome extends AbstractHelper
      * switched off, or no heading at all).
      *
      * @param \Omeka\Api\Representation\SiteRepresentation|null $site
-     * @return array{variant: string, heading: string, eyebrow: string, tagline: string, showWash: bool, searchAction: string, searchParam: string, searchPlaceholder: string, heroLinks: list<array{href: string, label: string}>, asideTitle: string, asideText: string, stats: array<array<string, mixed>>, statsTitle: string, statLinks: array<string, string>, siteBase: string, hasColumn: bool}|null
+     * @return array{variant: string, heading: string, eyebrow: string, tagline: string, showWash: bool, searchAction: string, searchParam: string, searchPlaceholder: string, heroLinks: list<array{href: string, label: string}>, asideTitle: string, asideText: string, stats: array<array<string, mixed>>, statsTitle: string, statLinks: array<string, string>, siteBase: ?string, hasColumn: bool}|null
      */
     public function banner($site, bool $isHome): ?array
     {
@@ -218,7 +218,8 @@ final class SiteChrome extends AbstractHelper
             'stats' => $stats,
             'statsTitle' => (string) $statsTitle,
             'statLinks' => $statLinks,
-            'siteBase' => $site ? rtrim((string) $site->url(), '/') : '',
+            // Null without a site; '' is a site at the root of its host (DRE Site URLs).
+            'siteBase' => $site ? rtrim((string) $site->url(), '/') : null,
             'hasColumn' => $isHome && ($stats || $asideTitle || $asideText),
         ];
     }

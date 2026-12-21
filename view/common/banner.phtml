@@ -124,7 +124,7 @@ $formatNumber = $this->plugin('FormatNumber');
                     <div class="site-banner__catalogue-list">
                         <?php foreach ($stats as $s):
                             $slug = (!empty($s['k']) && !empty($statLinks[$s['k']])) ? $statLinks[$s['k']] : null;
-                            $href = ($slug && $siteBase !== '') ? $siteBase . '/page/' . $slug : null;
+                            $href = ($slug && $siteBase !== null) ? $siteBase . '/page/' . $slug : null;
                             $tag  = $href ? 'a' : 'div';
                         ?>
                             <<?php echo $tag; ?> class="site-banner__entry"<?php echo $href ? ' href="' . $escAttr($href) . '"' : ''; ?>>

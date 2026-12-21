@@ -194,11 +194,11 @@ try {
     // The banner with statistics: linked rows for known metrics, plain rows for
     // unknown keys, and escaped, formatted values. config/amira-pages.php
     // describes the AMIRA site, so the rows link only there.
-    $siteWithSlug = fn(string $slug, int $id) => new class($services, $slug, $id) extends ThemeNavSite {
-        public function __construct(private object $services, private string $siteSlug, private int $siteId) {}
+    $siteWithSlug = fn(string $slug, int $id, ?string $url = null) => new class($services, $slug, $id, $url) extends ThemeNavSite {
+        public function __construct(private object $services, private string $siteSlug, private int $siteId, private ?string $siteUrl) {}
         public function id() { return $this->siteId; }
         public function slug() { return $this->siteSlug; }
-        public function url() { return '/s/' . $this->siteSlug . '/'; }
+        public function url() { return $this->siteUrl ?? '/s/' . $this->siteSlug . '/'; }
         public function homepage() { return null; }
         public function getServiceLocator() { return $this->services; }
         public function getPages() {
@@ -237,6 +237,12 @@ try {
         str_contains($html, '<div class="site-banner__entry">') && str_contains($html, '&lt;b&gt;Unknown&lt;/b&gt;'));
     dre_check($failures, $checks, 'the AMIRA masthead keeps a metric that counts zero',
         str_contains($html, 'href="/s/amira/page/research-projects"'));
+
+    // DRE Site URLs can serve a site at the root of its host, where its URL is
+    // '/': the rows still link, under '/page/…', not '//page/…'.
+    $html = $renderBanner($siteWithSlug('amira', 1, '/'));
+    dre_check($failures, $checks, 'a site at the root of its host keeps its linked rows',
+        str_contains($html, 'href="/page/research-projects"') && !str_contains($html, 'href="//'));
 
     $statsSite = null;
     $html = $renderBanner($icdl);

@@ -16,7 +16,8 @@ use Laminas\View\Helper\AbstractHelper;
  *     renders the content before the layout), so it asks this helper instead.
  *
  * Detected from the request path — the home page is served at the site root
- * (e.g. /s/amira) or at its own slug (/s/amira/page/<homepage-slug>). This
+ * (e.g. /s/amira, or / for a site that DRE Site URLs serves at the root of a
+ * host) or at its own slug (/s/amira/page/<homepage-slug>). This
  * avoids the MVC route match (the `status` view helper does not expose
  * getRouteMatch()) and is wrapped so a detection hiccup can never take a page
  * down: it just answers "not home", i.e. the pre-masthead layout.
@@ -43,9 +44,11 @@ final class IsHomePage extends AbstractHelper
                 return $this->isHome;
             }
 
-            $currentPath = rtrim((string) parse_url((string) $view->serverUrl(true), PHP_URL_PATH), '/');
-            $sitePath    = rtrim((string) parse_url((string) $site->url(), PHP_URL_PATH), '/');
-            if ($currentPath === '' || $sitePath === '') {
+            // Without the trailing slash, so the root of a host is '' and its
+            // home page '/page/<slug>'; null only for a URL that cannot be parsed.
+            $currentPath = self::path((string) $view->serverUrl(true));
+            $sitePath    = self::path((string) $site->url());
+            if ($currentPath === null || $sitePath === null) {
                 return $this->isHome;
             }
 
@@ -59,5 +62,11 @@ final class IsHomePage extends AbstractHelper
         }
 
         return $this->isHome;
+    }
+
+    private static function path(string $url): ?string
+    {
+        $path = parse_url($url, PHP_URL_PATH);
+        return $path === false ? null : rtrim((string) $path, '/');
     }
 }
