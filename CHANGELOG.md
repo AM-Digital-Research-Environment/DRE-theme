@@ -11,6 +11,8 @@ to create.
 
 ## [Unreleased]
 
+## [2.66.0] - 2026-12-21
+
 ### Fixed
 
 - **A site at the root of its own host has a home page.** DRE Site URLs can serve a site at the root of a host, where the site's path is `/`. `IsHomePage` read the empty path that leaves as "unknown" and answered "not home", so such a site never showed its home masthead, and the page-title block never stood down there. The root path now counts as the site's path, and its home page is `/page/<slug>`. The masthead's catalogue rows lost their links on such a site for the same reason (`SiteChrome` gave an empty `siteBase`, which the banner read as "no site"); they now link to `/page/…`. Sites under `/s/<slug>` are unaffected.
@@ -985,7 +987,8 @@ were also checked in local compiled fixtures at mobile and desktop widths.
 Versions before 2.30.2 are documented in
 [GitHub Releases](https://github.com/AM-Digital-Research-Environment/DRE-theme/releases).
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.65.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.66.0...HEAD
+[2.66.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.65.0...v2.66.0
 [2.65.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.64.1...v2.65.0
 [2.64.1]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.64.0...v2.64.1
 [2.64.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.63.0...v2.64.0
