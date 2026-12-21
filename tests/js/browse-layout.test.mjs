@@ -13,8 +13,9 @@ function utils(w) {
 }
 
 test('browse toggles own one Masonry instance and restore state through history', (t) => {
-    // jsdom runs animation frames on a Node interval: step it instead of waiting.
-    t.mock.timers.enable({apis: ['setInterval']});
+    // jsdom runs animation frames on a Node timer (an interval before 31.3, a
+    // timeout since): step it instead of waiting.
+    t.mock.timers.enable({apis: ['setInterval', 'setTimeout']});
     const dom = new JSDOM(`<div><div class="layout-toggle"><button class="grid">Grid</button><button class="list">List</button></div>
         <div class="resources resource-grid"><div class="resource"><div class="resource__meta"></div></div></div></div>`,
         {url: 'https://theme.test/?filter=retained', runScripts: 'outside-only', pretendToBeVisual: true});
