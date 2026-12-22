@@ -6,8 +6,8 @@ and [docs/TESTING.md](docs/TESTING.md) say the same things at more length.
 
 ## What this is
 
-The Omeka S 4.2.1 theme of AMIRA, the Africa Multiple research-data platform
-(production: <https://data.africamultiple.uni-bayreuth.de/s/amira>, PHP 8.5).
+The Omeka S theme (4.2.1 or later) of AMIRA, the Africa Multiple research-data platform
+(production: <https://data.africamultiple.uni-bayreuth.de/s/amira>, Omeka S 4.3.0, PHP 8.5).
 PHP templates in `view/`, view helpers in `helper/`, Sass in `asset/sass/`
 compiled to the committed `asset/css/style.css`, vanilla JavaScript in
 `asset/js/`. It renders as one interface with two modules, DRE Search and DRE
@@ -32,12 +32,13 @@ npm version minor -m "Release v%s"   # the only way to bump; see "Releasing"
 ```
 
 `npm run verify` does **not** run PHPStan. CI does, on `helper/` against the
-real Omeka S 4.2.1 classes, and a failure there blocks the release workflow.
+real Omeka S classes (4.3.0 and 4.2.1), and a failure there blocks the release
+workflow.
 Before committing a change to `helper/*.php`:
 
 ```bash
 # once, outside the repository (a scratch directory)
-curl -fsSL https://github.com/omeka/omeka-s/releases/download/v4.2.1/omeka-s-4.2.1.zip -o omeka.zip && unzip -q omeka.zip
+curl -fsSL https://github.com/omeka/omeka-s/releases/download/v4.3.0/omeka-s-4.3.0.zip -o omeka.zip && unzip -q omeka.zip
 curl -fsSL https://github.com/phpstan/phpstan/releases/download/2.3.6/phpstan.phar -o phpstan.phar
 # from the theme root
 OMEKA_PATH=/abs/path/omeka-s PHPSTAN=/abs/path/phpstan.phar npm run lint:phpstan

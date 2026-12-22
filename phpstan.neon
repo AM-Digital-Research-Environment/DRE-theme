@@ -16,7 +16,7 @@ parameters:
     # return null), so the helpers' defensive null and method_exists() guards
     # are not reported as always true.
     treatPhpDocTypesAsCertain: false
-    # Omeka 4.2.1's floor through production's runtime (8.5.10).
+    # Omeka 4.2.1's floor (4.3.0 needs 8.2) through production's runtime (8.5.10).
     phpVersion:
         min: 80100
         max: 80599

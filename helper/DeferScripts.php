@@ -18,9 +18,12 @@ use Laminas\View\Helper\AbstractHelper;
  * (and module scripts) run after parsing, in document order, so every
  * dependency chain holds: jQuery, then global.js, then whatever a template or a
  * module appended after them, then the theme's own scripts at the end of the
- * body. Scripts that are already deferred, async or modules are left as they
- * are, and so are data blocks (JSON-LD, JSON islands) and inline scripts, which
- * cannot be deferred.
+ * body. A script marked both async and defer is deferred too: browsers take
+ * async, and core's captchas (reCAPTCHA v2, `onload=recaptchaCallback`) would
+ * then run before the deferred recaptcha.js that defines the callback, leaving
+ * a form with no widget. Scripts that are only deferred, only async or modules
+ * are left as they are, and so are data blocks (JSON-LD, JSON islands) and
+ * inline scripts, which cannot be deferred.
  *
  * One inline script needs global.js: core's jsTranslate() writes
  * `Omeka.jsTranslate = …` into <head>. asModules() turns the inline scripts
@@ -46,10 +49,11 @@ final class DeferScripts extends AbstractHelper
         foreach ($this->items($scripts) as $item) {
             $attributes = is_array($item->attributes ?? null) ? $item->attributes : [];
             if (!$this->isClassic($item) || empty($attributes['src'])
-                || !empty($attributes['defer']) || !empty($attributes['async'])
+                || (!empty($attributes['defer']) xor !empty($attributes['async']))
             ) {
                 continue;
             }
+            unset($attributes['async']);
             $attributes['defer'] = 'defer';
             $item->attributes = $attributes;
         }

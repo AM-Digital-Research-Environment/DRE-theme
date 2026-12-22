@@ -22,13 +22,16 @@ permissions:
   contents: read
 
 env:
-  # The Omeka S release the compatibility job installs the theme into. Keep it
-  # equal to OMEKA_S_VERSION in release.yml; live-smoke.yml warns when a newer
-  # one exists.
-  OMEKA_S_VERSION: 4.2.1
+  # The Omeka S releases the compatibility job installs the theme into: the
+  # current one, which production runs, and the oldest that theme.ini's
+  # omeka_version_constraint admits. Keep OMEKA_S_VERSION equal to the one in
+  # release.yml; live-smoke.yml warns when a newer one exists.
+  OMEKA_S_VERSION: 4.3.0
   # The release asset's published digest:
   #   gh api repos/omeka/omeka-s/releases/tags/v<version> --jq '.assets[].digest'
-  OMEKA_S_SHA256: cc27d1c7aca0209523d19aa285f4a08e29e34950dcc446951a7c1311de348e82
+  OMEKA_S_SHA256: b2412ba666acd5de9f6e85508878dfc819e4c202d986b16ea1ca0f8de09a2815
+  OMEKA_S_FLOOR_VERSION: 4.2.1
+  OMEKA_S_FLOOR_SHA256: cc27d1c7aca0209523d19aa285f4a08e29e34950dcc446951a7c1311de348e82
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -213,12 +216,12 @@ jobs:
         # Both ends of the supported range, because local development happens at
         # ONE version and the theme is published for any of them:
         #   8.1 — the floor. theme.ini allows Omeka S ^4.2.1, and 4.2.1 runs on
-        #         PHP 8.1+, so a GPL theme installed from GitHub can land on an
-        #         8.1 host. 8.2+ syntax parses happily on a newer local PHP and
-        #         fatals there.
+        #         PHP 8.1+ (4.3.0 needs 8.2), so a GPL theme installed from
+        #         GitHub can land on an 8.1 host. 8.2+ syntax parses happily on a
+        #         newer local PHP and fatals there.
         #   8.5 — the ceiling, and what the Cluster's own instance runs (Omeka S
-        #         4.2.1 supports up to 8.5). Catches the deprecations that would
-        #         actually show up in production.
+        #         4.2.1 and later support up to 8.5). Catches the deprecations
+        #         that would actually show up in production.
         # 8.3 covers the middle.
         php: ['8.1', '8.3', '8.5']
     steps:
@@ -243,9 +246,13 @@ jobs:
 
   omeka-compatibility:
     # A job name cannot read `env`; the version is in the step names below.
-    name: Omeka S release + PHP 8.5
+    name: Omeka S release + PHP 8.5 (${{ matrix.omeka }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        omeka: [current, floor]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -260,6 +267,12 @@ jobs:
 
       - name: Validate Composer metadata
         run: composer validate --strict --no-check-publish
+
+      - name: Choose the Omeka S release
+        if: matrix.omeka == 'floor'
+        run: |
+          echo "OMEKA_S_VERSION=$OMEKA_S_FLOOR_VERSION" >> "$GITHUB_ENV"
+          echo "OMEKA_S_SHA256=$OMEKA_S_FLOOR_SHA256" >> "$GITHUB_ENV"
 
       - name: Download official Omeka S ${{ env.OMEKA_S_VERSION }} release (SHA-256 verified)
         run: |

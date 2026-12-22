@@ -136,20 +136,28 @@ dre_check($failures, $checks, 'the sort list keeps title, the reader\'s dates by
     json_encode($curated));
 dre_check($failures, $checks, 'with no date property known, no numeric sort is offered',
     BrowseSort::curate($core, []) === ['title' => 'Title', 'created' => 'Date added']);
+// Omeka S 4.3 sorts public items by record ID by default and labels it "Custom (id)".
+dre_check($failures, $checks, 'the record ID is never offered beside the date added',
+    BrowseSort::curate($core + ['id' => 'Custom (id)'], []) === ['title' => 'Title', 'created' => 'Date added']);
+dre_check($failures, $checks, 'the record ID stands in for a date added that is not offered',
+    BrowseSort::curate(['id' => 'Custom (id)'], []) === ['id' => 'Date added']);
 
 // The sort form: Numeric Data Types adds its sorts from `view.sort-selector`,
 // after any list passed to core, so the curation runs on what the event returns.
 $rendered = [];
 /** Just what BrowseSort::selector() asks of the renderer; core's Trigger hands back the params. */
 $sortView = new class($rendered) {
+    public array $query = ['sort_by' => 'title'];
+    public array $core = ['created' => 'Created', 'resource_class_label' => 'Resource class', 'title' => 'Title'];
     public function __construct(public array &$rendered) {}
     public function params(): self { return $this; }
-    public function fromQuery(?string $key = null) { $q = ['sort_by' => 'title']; return $key === null ? $q : ($q[$key] ?? null); }
+    public function fromQuery(?string $key = null) { return $key === null ? $this->query : ($this->query[$key] ?? null); }
     public function translate(string $text): string { return $text; }
     public function browse(): object {
-        return new class {
+        return new class($this->core) {
+            public function __construct(private array $core) {}
             public function getBrowseService() {
-                return new class { public function getSortConfig($context, $type) { return ['created' => 'Created', 'resource_class_label' => 'Resource class', 'title' => 'Title']; } };
+                return new class($this->core) { public function __construct(private array $core) {} public function getSortConfig($context, $type) { return $this->core; } };
             }
             public function renderSortSelector($type) { return 'CORE'; }
         };
@@ -184,5 +192,17 @@ dre_check($failures, $checks, 'the sort form curates the options a module adds f
     $sortHelper->selector('items') === 'FORM'
     && $rendered['sortConfig'] === ['title' => 'Title', 'numeric:timestamp:7' => 'Date', 'created' => 'Date added']
     && $rendered['sortByQuery'] === 'title', json_encode($rendered));
+$sortView->core += ['id' => 'Custom (id)'];
+$sortView->query = ['sort_by' => 'id', 'sort_order' => 'desc'];
+$sortHelper->selector('items');
+dre_check($failures, $checks, 'a list sorted by record ID, the 4.3 default, reads "Date added"',
+    $rendered['sortByQuery'] === 'created' && !in_array('Custom (id)', $rendered['sortConfig'], true), json_encode($rendered));
+// Core has no public sorts for item sets: getSortConfig() returns the ID alone.
+$sortView->core = ['id' => 'Custom (id)'];
+$sortView->query = [];
+$sortHelper->selector('item_sets');
+dre_check($failures, $checks, 'item sets offer their default order, the title and the date added',
+    array_keys($rendered['sortConfig']) === ['', 'title', 'numeric:timestamp:7', 'created']
+    && $rendered['sortConfig'][''] === 'Default order' && $rendered['sortByQuery'] === '', json_encode($rendered));
 
 dre_report('ProjectCollections', $failures, $checks);

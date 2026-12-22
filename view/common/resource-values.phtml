@@ -213,7 +213,8 @@ $fullTextWhole = '1' === $this->params()->fromQuery('full-text');
       // here was `aria-role`, which is not a real attribute and did nothing. ?>
                             <span class="o-icon-private" role="img" title="<?php echo $this->escapeHtmlAttr($translate('Private')); ?>" aria-label="<?php echo $this->escapeHtmlAttr($translate('Private')); ?>"></span>
                         <?php endif; ?>
-                        <?php if ($valueAnnotation && $showValueAnnotations) : ?>
+                        <?php // As core since 4.3: no popover when every annotation value is hidden from this visitor. ?>
+                        <?php if ($valueAnnotation && $showValueAnnotations && $valueAnnotation->values()) : ?>
                             <?php echo $this->partial('common/value-annotation', ['valueAnnotation' => $valueAnnotation]); ?>
                         <?php endif; ?>
                         <?php $this->trigger('view.show.value', ['value' => $value]); ?>

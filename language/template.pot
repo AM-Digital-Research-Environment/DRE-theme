@@ -327,7 +327,7 @@ msgstr ""
 msgid "Copy permanent link"
 msgstr ""
 
-#: helper/BrowseSort.php:98
+#: helper/BrowseSort.php:119
 msgid "Date added"
 msgstr ""
 
@@ -337,6 +337,10 @@ msgstr ""
 
 #: view/common/numeric-duration.phtml:19
 msgid "Days"
+msgstr ""
+
+#: helper/BrowseSort.php:76
+msgid "Default order"
 msgstr ""
 
 #: helper/ResourceGroups.php:70
@@ -919,7 +923,7 @@ msgstr ""
 msgid "Relationship"
 msgstr ""
 
-#: helper/BrowseSort.php:53
+#: helper/BrowseSort.php:59
 msgid "Relevance"
 msgstr ""
 

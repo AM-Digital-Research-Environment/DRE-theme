@@ -11,6 +11,17 @@ to create.
 
 ## [Unreleased]
 
+### Changed
+
+- **Tested on Omeka S 4.3.0.** CI runs the theme manager check, PHPStan and the relationship queries on 4.3.0, which production runs, and on 4.2.1, still the oldest version the theme accepts. The release package is checked on 4.3.0.
+
+### Fixed
+
+- **The sort menu no longer offers "Custom (id)".** Omeka S 4.3 sorts public item lists by record ID unless the site says otherwise, and its label for that sort reached visitors. It now reads "Date added". The item-set list, where it was the only option, offers "Default order" (the order set in the site's admin), the title and the date added.
+- **A reCAPTCHA v2 checkbox always appears.** Its loader is marked `async`, so it could run before the script it calls, which the theme defers, and leave the form without the checkbox and impossible to submit. It now keeps its place.
+- **A value whose annotation holds nothing the visitor may see shows no annotation button**, as in Omeka S 4.3. It used to open an empty popover.
+- **The "add" button of the advanced search form is not covered by the first field on Omeka S 4.3**, whose stylesheet moved it into a corner too small for the theme's button. Only sites without DRE Search show that form.
+
 ## [2.67.1] - 2026-12-22
 
 ### Fixed

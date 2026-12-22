@@ -95,7 +95,7 @@ the Author under “Further details”. That half is covered by `tests/ResourceG
 asserted against `tests/fixtures/research-items-template.json`, the real property
 list of the live template. The helper and template contract suites also make
 every warning and deprecation fatal. CI validates discovery through Omeka S
-4.2.1's real theme manager on PHP 8.5. Refresh the fixture with
+4.3.0's and 4.2.1's real theme managers on PHP 8.5. Refresh the fixture with
 `npm run fixtures:refresh` when the template changes. See
 [`docs/TESTING.md`](https://github.com/AM-Digital-Research-Environment/DRE-theme/blob/master/docs/TESTING.md)
 for the complete matrix and nightly smoke test.

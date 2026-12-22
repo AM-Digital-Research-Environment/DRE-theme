@@ -253,6 +253,9 @@ msgstr "Jour"
 msgid "Days"
 msgstr "Jours"
 
+msgid "Default order"
+msgstr "Ordre par défaut"
+
 msgid "Description"
 msgstr "Description"
 

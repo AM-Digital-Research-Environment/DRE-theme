@@ -1,8 +1,8 @@
 <?php
-/** Execute the real Omeka 4.2.1 relationship builder against an isolated SQLite DB. */
+/** Execute Omeka's real relationship builder against an isolated SQLite DB. */
 $omekaPath = rtrim((string) getenv('OMEKA_PATH'), '/');
 if ($omekaPath === '' || !is_file($omekaPath . '/bootstrap.php')) {
-    fwrite(STDERR, "OMEKA_PATH must point to an unpacked Omeka S 4.2.1 release.\n");
+    fwrite(STDERR, "OMEKA_PATH must point to an unpacked Omeka S release (4.2.1 or later).\n");
     exit(2);
 }
 require $omekaPath . '/bootstrap.php';

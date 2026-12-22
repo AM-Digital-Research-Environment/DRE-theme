@@ -168,3 +168,12 @@ fieldset {
         margin: 0;
     }
 }
+
+// Core's advanced-search form, shown when DRE Search is not installed. Omeka S
+// 4.3 pins the "add" button to the corner of the label's box, sized for its own
+// smaller buttons; at this theme's size it slid under the first field. `form`
+// outranks core's stylesheet, which loads after this one.
+form#advanced-search .multi-value .field-meta {
+    min-height: var(--size-control-md);
+    padding-right: calc(var(--size-control-md) + var(--space-2));
+}

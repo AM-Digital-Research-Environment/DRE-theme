@@ -121,7 +121,7 @@ $annotated = fn($text, $note) => new class($text, $note) {
     public function valueResource() { return null; }
     public function asHtml(...$args) { return htmlspecialchars($this->text, ENT_QUOTES); }
 };
-$note = new class { public function displayValues() { return '<p>Editorial note</p>'; } public function value(string $term, array $options = []) { return []; } };
+$note = new class { public function values() { return ['dcterms:source' => []]; } public function displayValues() { return '<p>Editorial note</p>'; } public function value(string $term, array $options = []) { return []; } };
 $values = [];
 foreach (['dcterms:description' => 'An abstract.', 'dcterms:subject' => 'Archives', 'dcterms:date' => '2026'] as $term => $text) {
     $values[$term] = ['property' => $property, 'alternate_label' => '', 'values' => [$annotated($text, $note)]];
@@ -130,6 +130,14 @@ $view = new ThemeTestView();
 $resource = new ThemeTestResource('Record', 9);
 $html = $view->render('common/resource-values', ['resource' => $resource, 'values' => $values]);
 dre_check($failures, $checks, 'value annotations show by default, as in core', str_contains($html, 'Editorial note'));
+// Every value of the annotation is hidden from this visitor (it links a private
+// record): nothing to open, as in core since 4.3.
+$hiddenNote = new class { public function values() { return []; } public function displayValues() { return '<dl></dl>'; } public function value(string $term, array $options = []) { return []; } };
+$bare = $view->render('common/resource-values', ['resource' => $resource, 'values' => [
+    'dcterms:description' => ['property' => $property, 'alternate_label' => '', 'values' => [$annotated('An abstract.', $hiddenNote)]],
+]]);
+dre_check($failures, $checks, 'an annotation with no visible value renders no popover',
+    str_contains($bare, 'An abstract.') && !str_contains($bare, 'annotation-btn'), $bare);
 dre_check($failures, $checks, 'collapsed annotations start closed', !str_contains($html, '<details class="annotation-btn" open'));
 $view->settings['show_value_annotations'] = 'expanded';
 $expanded = $view->render('common/resource-values', ['resource' => $resource, 'values' => $values]);

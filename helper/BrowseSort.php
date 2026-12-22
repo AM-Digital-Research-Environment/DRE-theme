@@ -15,6 +15,12 @@ use Laminas\View\Helper\AbstractHelper;
  * label) and the date a record was added. A sort already in the URL still
  * works; it is only not offered.
  *
+ * The record ID is never offered as such. Omeka S 4.3 sorts public item lists
+ * by it unless the site says otherwise, and labels that sort "Custom (id)":
+ * records are numbered as they are added, so it is shown as "Date added". Item
+ * sets have no sorts of their own in core; without one they keep the order the
+ * site's administrator gave them.
+ *
  * Numeric Data Types adds its sorts from the `view.sort-selector` event, which
  * core fires inside renderSortSelector() — after any list a theme passes in.
  * selector() therefore fires the event itself and curates what comes back.
@@ -59,7 +65,21 @@ final class BrowseSort extends AbstractHelper
             ];
             $result = $view->trigger('view.sort-selector', $params, true);
             $args = (is_array($result) || $result instanceof \ArrayObject) ? (array) $result : $params;
-            $sorts = self::curate((array) ($args['sortConfig'] ?? []), $this->dateProperties ??= $this->findDateProperties());
+            $offered = (array) ($args['sortConfig'] ?? []);
+            if ($resourceType === 'item_sets') {
+                $offered += ['title' => 'Title', 'created' => 'Created'];
+            }
+            $sorts = self::curate($offered, $this->dateProperties ??= $this->findDateProperties());
+            if ($resourceType === 'item_sets') {
+                // Core's item-set list applies no default sort: no sort_by, or an
+                // empty one, is the order set in the site's admin.
+                $default = 'Default order'; // @translate
+                $sorts = ['' => $default] + $sorts;
+                $args['sortByQuery'] = (string) ($args['sortByQuery'] ?? '');
+            }
+            if (($args['sortByQuery'] ?? null) === 'id' && !isset($sorts['id']) && isset($sorts['created'])) {
+                $args['sortByQuery'] = 'created';
+            }
             foreach ($sorts as $key => $label) {
                 $sorts[$key] = $view->translate($label);
             }
@@ -72,7 +92,8 @@ final class BrowseSort extends AbstractHelper
 
     /**
      * Title first, then the reader's dates, then the date added; the resource
-     * class (one class per list here) and every other numeric sort dropped.
+     * class (one class per list here) and every other numeric sort dropped. The
+     * record ID stands in for the date added where that is not offered.
      *
      * @param array<string,string> $config Sort key => label, as core builds it.
      * @param array<int,string> $dateProperties Property id => label.
@@ -83,7 +104,7 @@ final class BrowseSort extends AbstractHelper
         $title = $dates = $rest = [];
         foreach ($config as $key => $label) {
             $key = (string) $key;
-            if ($key === 'resource_class_label') {
+            if ($key === 'resource_class_label' || ($key === 'id' && isset($config['created']))) {
                 continue;
             }
             if (str_starts_with($key, 'numeric:')) {
@@ -94,7 +115,7 @@ final class BrowseSort extends AbstractHelper
             }
             if ($key === 'title') {
                 $title[$key] = $label;
-            } elseif ($key === 'created') {
+            } elseif ($key === 'created' || $key === 'id') {
                 $rest[$key] = 'Date added'; // @translate
             } else {
                 $rest[$key] = $label;

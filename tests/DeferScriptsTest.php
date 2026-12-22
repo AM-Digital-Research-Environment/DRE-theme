@@ -32,6 +32,10 @@ $mark = count($scripts->container);
 $scripts->container->append(defer_item('text/javascript', [], 'Omeka.jsTranslate = function (s) { return s; };'));
 $scripts->container->append(defer_item('text/javascript', ['src' => '/lg-itemfiles-config.js']));
 
+// What core's reCAPTCHA v2 queues: the callback, then Google's loader.
+$scripts->container->append(defer_item('text/javascript', ['src' => '/recaptcha.js']));
+$scripts->container->append(defer_item('text/javascript', ['src' => '/api.js?onload=recaptchaCallback', 'async' => true, 'defer' => true]));
+
 $helper = new DeferScripts();
 $helper->asModules($scripts, $mark);
 $helper($scripts);
@@ -44,6 +48,9 @@ dre_check($failures, $checks, 'a classic script that calls $ during parsing is d
 dre_check($failures, $checks, 'an already deferred, async or module script is left as it was',
     $items[2]->attributes['defer'] === true && !isset($items[3]->attributes['defer'])
     && $items[4]->type === 'module' && !isset($items[4]->attributes['defer']));
+dre_check($failures, $checks, 'a script marked async and defer keeps its place after the one it needs',
+    ($items[9]->attributes['defer'] ?? null) === 'defer' && ($items[10]->attributes['defer'] ?? null) === 'defer'
+    && !isset($items[10]->attributes['async']));
 dre_check($failures, $checks, 'data blocks and earlier inline scripts are untouched',
     $items[5]->type === 'application/ld+json' && !isset($items[5]->attributes['defer'])
     && $items[6]->type === 'text/javascript');

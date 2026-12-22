@@ -84,7 +84,7 @@ opt-in: set `OMEKA_PATH` to an unpacked Omeka S release and `PHPSTAN` to a
 The PHP runner installs an error handler before every behavior suite, so
 warnings and deprecations fail the job instead of merely printing to the log.
 
-CI exercises PHP 8.1 (the floor of Omeka S 4.2.1), 8.3, and 8.5 — the
+CI exercises PHP 8.1 (the floor of Omeka S 4.2.1; 4.3.0 needs 8.2), 8.3, and 8.5 — the
 production runtime (8.5.10). A local PHP of another version does not report
 8.5-only deprecations; CI's 8.5 job does, or check locally with Docker:
 
@@ -93,8 +93,10 @@ docker pull php:8.5-cli
 DRE_PHP_RUNNER=docker DRE_PHP_IMAGE=php:8.5-cli npm run lint:php
 ```
 
-A separate CI job downloads the official Omeka S release named by
-`OMEKA_S_VERSION` in `.github/workflows/ci.yml` (currently 4.2.1), verifies its
+A separate CI job runs twice: on the official Omeka S release named by
+`OMEKA_S_VERSION` in `.github/workflows/ci.yml` (currently 4.3.0, as in
+production), and on `OMEKA_S_FLOOR_VERSION` (4.2.1), the oldest that
+`omeka_version_constraint` admits. It downloads the release, verifies its
 SHA-256, copies this checkout into its `themes/dre` directory, and asks Omeka's
 real theme manager to parse and activate the theme. This catches invalid
 configuration, framework loading problems and an incorrect Omeka version
@@ -163,8 +165,8 @@ linked filtering and theme adapters.
 
 ## Relationship integration test
 
-To exercise the real Omeka query builder, unpack the official Omeka S 4.2.1
-release including its vendor libraries, enable PHP's `pdo_sqlite` and `mbstring`
+To exercise the real Omeka query builder, unpack an official Omeka S
+release (4.2.1 or later) including its vendor libraries, enable PHP's `pdo_sqlite` and `mbstring`
 extensions, and run:
 
 ```sh

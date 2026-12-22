@@ -31,8 +31,8 @@ const fail = (message) => {
 
 const omeka = process.env.OMEKA_PATH ? resolve(process.env.OMEKA_PATH) : '';
 if (!omeka) {
-  fail('set OMEKA_PATH to an unpacked Omeka S 4.2.1 release, e.g.\n'
-    + '  curl -fsSL https://github.com/omeka/omeka-s/releases/download/v4.2.1/omeka-s-4.2.1.zip -o omeka.zip && unzip -q omeka.zip\n'
+  fail('set OMEKA_PATH to an unpacked Omeka S release, e.g.\n'
+    + '  curl -fsSL https://github.com/omeka/omeka-s/releases/download/v4.3.0/omeka-s-4.3.0.zip -o omeka.zip && unzip -q omeka.zip\n'
     + '  OMEKA_PATH=$PWD/omeka-s npm run lint:phpstan   (outside this repository)');
 }
 if (!existsSync(join(omeka, 'vendor', 'autoload.php'))) {
