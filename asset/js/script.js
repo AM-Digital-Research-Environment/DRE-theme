@@ -44,6 +44,13 @@ const dreScripts = () => {
         return mainHeader !== null && mainHeader.contains(document.activeElement);
     }
 
+    // Focus a reader is using: the keyboard's, or a text field's. A button that
+    // was only clicked (the theme toggle) keeps focus too, and must not pin the
+    // header for the rest of the page.
+    function headerInUse() {
+        return mainHeader.querySelector(':focus-visible') !== null;
+    }
+
     function onScroll(scrollPos) {
         if (!mainHeader) {
             return;
@@ -57,7 +64,7 @@ const dreScripts = () => {
             && scrollPos > AUTO_HIDE_AFTER
             && !drawerOpen
             && !megaMenuInUse
-            && !headerHasFocus(); // never steal the search bar mid-typing or mid-keyboard-nav
+            && !headerInUse(); // never steal the search bar mid-typing or mid-keyboard-nav
 
         mainHeader.classList.toggle('is-scrolled-away', mayHide);
     }

@@ -187,6 +187,43 @@ test('desktop panels open from the caret or the pointer, and Escape dismisses a 
     await expect(item).not.toHaveClass(/\bopen\b/);
 });
 
+test('on a touch screen a tap on the caret opens the panel, and a second closes it', async ({browser}) => {
+    const context = await browser.newContext({hasTouch: true, viewport: {width: 1280, height: 850}});
+    const page = await context.newPage();
+    await fixture(page, 1280);
+    const item = page.locator('.main-navigation .navigation > li.menu-item-has-children').first();
+    const caret = item.locator('.submenu-btn');
+    await caret.tap();
+    await expect(caret).toHaveAttribute('aria-expanded', 'true');
+    await expect(item.locator('.nav-panel')).toBeVisible();
+    await caret.tap();
+    await expect(caret).toHaveAttribute('aria-expanded', 'false');
+    await context.close();
+});
+
+test('a button that was only clicked does not pin the header; a field in use does', async ({page}) => {
+    await fixture(page, 1280);
+    await page.evaluate(() => {
+        document.documentElement.classList.add('js'); // which reveals the theme toggle
+        document.body.style.minHeight = '4000px';
+    });
+    const header = page.locator('.main-header');
+    await page.locator('[data-theme-toggle]').click();
+    await page.mouse.move(640, 700);
+    await page.mouse.wheel(0, 900);
+    await expect(header).toHaveClass(/is-scrolled-away/);
+    await page.mouse.wheel(0, -900);
+    await expect(header).not.toHaveClass(/is-scrolled-away/);
+
+    // From the keyboard the same button is where the reader is.
+    await page.locator('[data-theme-toggle]').focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    await page.mouse.wheel(0, 900);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(400);
+    await expect(header).not.toHaveClass(/is-scrolled-away/);
+});
+
 test('the measured header height feeds the anchor offset', async ({page}) => {
     await fixture(page, 1280);
     await expect.poll(() => page.evaluate(() => {
