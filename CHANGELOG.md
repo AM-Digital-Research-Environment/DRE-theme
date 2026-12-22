@@ -11,6 +11,8 @@ to create.
 
 ## [Unreleased]
 
+## [2.69.0] - 2026-12-22
+
 ### Changed
 
 - **Tested on Omeka S 4.3.0.** CI runs the theme manager check, PHPStan and the relationship queries on 4.3.0, which production runs, and on 4.2.1, still the oldest version the theme accepts. The release package is checked on 4.3.0.
@@ -1039,7 +1041,8 @@ were also checked in local compiled fixtures at mobile and desktop widths.
 Versions before 2.30.2 are documented in
 [GitHub Releases](https://github.com/AM-Digital-Research-Environment/DRE-theme/releases).
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.68.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.69.0...HEAD
+[2.69.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.68.0...v2.69.0
 [2.68.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.67.1...v2.68.0
 [2.67.1]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.67.0...v2.67.1
 [2.67.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.66.0...v2.67.0
