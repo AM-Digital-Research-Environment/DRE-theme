@@ -54,6 +54,31 @@ $homeView->url = 'https://example.test/s/archive/item/1';
 $notHome->setView($homeView);
 dre_check($failures, $checks, 'an item route is not the home page', $notHome() === false);
 
+// Without a chosen home page, Omeka sends the site root to the menu's first page.
+$menuSite = new class {
+    public function url(): string { return 'https://example.test/s/archive-fr'; }
+    public function homepage(): ?object { return null; }
+    public function linkedPages(): array {
+        $page = fn(string $slug) => new class($slug) {
+            public function __construct(private string $slug) {}
+            public function slug(): string { return $this->slug; }
+        };
+        return [12 => $page('home'), 13 => $page('about')];
+    }
+};
+$menuView = new class($menuSite) {
+    public string $url = '';
+    public function __construct(private object $site) {}
+    public function currentSite(): object { return $this->site; }
+    public function serverUrl(bool $current = false): string { return $this->url; }
+};
+foreach (['/page/home' => true, '/page/about' => false, '/item/1' => false] as $path => $expected) {
+    $menuView->url = 'https://example.test/s/archive-fr' . $path;
+    $menuHome = new IsHomePage();
+    $menuHome->setView($menuView);
+    dre_check($failures, $checks, 'with no home page chosen, ' . $path . ($expected ? ' is' : ' is not') . ' home', $menuHome() === $expected);
+}
+
 // A site that DRE Site URLs serves at the root of its own host: its URL's path
 // is '/', which the detection must not mistake for "unknown".
 $rootSite = new class {

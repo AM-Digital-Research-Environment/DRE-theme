@@ -116,6 +116,29 @@ final class SiteChrome extends AbstractHelper
     }
 
     /**
+     * The site whose records the masthead counts: the site itself, or `amira`
+     * for its translations. They show one collection, so they show one set of
+     * figures; and a translation still private, whose own count is zero, can
+     * be prepared with the real ones.
+     *
+     * @param \Omeka\Api\Representation\SiteRepresentation $site
+     */
+    private function countedSiteId($site): int
+    {
+        $id = (int) $site->id();
+        try {
+            $view = $this->getView();
+            if ((string) $site->slug() === self::PAGES_SITE_SLUG || !self::describes($site, $view)) {
+                return $id;
+            }
+            $original = $view->api()->searchOne('sites', ['slug' => self::PAGES_SITE_SLUG])->getContent();
+            return $original ? (int) $original->id() : $id;
+        } catch (\Throwable $e) {
+            return $id;
+        }
+    }
+
+    /**
      * The masthead's heading: the "Banner heading" setting, else the site
      * title; '' when neither is set.
      *
@@ -212,7 +235,7 @@ final class SiteChrome extends AbstractHelper
         // CollectionStats, which returns [] on any hiccup: the masthead renders.
         $stats = [];
         if ($isHome && !$isOff($view->themeSetting('banner_show_stats', '1'))) {
-            $stats = $view->CollectionStats($site ? $site->id() : null);
+            $stats = $view->CollectionStats($site ? $this->countedSiteId($site) : null);
         }
         // The metrics are AMIRA's corpora, counted on this site. Another site
         // (the ICDL bibliography) holds none of them, and a column of zeros
