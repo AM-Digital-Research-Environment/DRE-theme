@@ -355,3 +355,23 @@ test('a keyboard citation-style switch updates the saved citation', () => {
     assert.equal(JSON.parse(w.localStorage.getItem(key)).records[0].citation, 'APA citation');
     w.close();
 });
+
+test('a visit keeps the citation style a record was saved in', () => {
+    const key = 'dre-research-shortlist-v1';
+    const visit = saved => {
+        const d = shortlistFixture(), w = d.window;
+        w.localStorage.setItem(key, JSON.stringify({version: 1, records: [{url: '/item/2', title: 'Record', ...saved}]}));
+        w.document.querySelector('[data-shortlist-save]').setAttribute('data-shortlist-detail', '');
+        // The page opens on Chicago, whatever was chosen on the last visit.
+        w.document.body.insertAdjacentHTML('beforeend', `<section class="record-apparatus" data-shortlist-record-url="/item/2">
+            <p data-citation-panel="chicago">Chicago citation</p><p data-citation-panel="apa" hidden>APA citation, corrected</p></section>`);
+        w.eval(source('utils.js'));w.eval(source('shortlist.js'));
+        const [record] = JSON.parse(w.localStorage.getItem(key)).records;
+        w.close();
+        return [record.citation, record.style];
+    };
+    assert.deepEqual(visit({citation: 'APA citation', style: 'apa'}), ['APA citation, corrected', 'apa'], 'the saved style, up to date');
+    assert.deepEqual(visit({citation: 'MLA citation', style: 'mla'}), ['Chicago citation', 'chicago'], 'a style no longer offered gives way');
+    assert.deepEqual(visit({}), ['Chicago citation', 'chicago'], 'a record saved from a list takes the page’s');
+    assert.equal(visit({citation: 'APA citation'})[0], 'APA citation', 'one saved before styles were recorded is left alone');
+});

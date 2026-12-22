@@ -26,6 +26,7 @@
             if (!url || typeof record?.title !== 'string') return;
             unique.set(url, { url, title: record.title.slice(0, 2000),
                 citation: typeof record.citation === 'string' ? record.citation.slice(0, 20000) : '',
+                style: typeof record.style === 'string' ? record.style.slice(0, 100) : '',
                 downloads: Array.isArray(record.downloads) ? record.downloads.slice(0, 10)
                     .filter(link => safeUrl(link?.url) && typeof link?.label === 'string')
                     .map(link => ({url: safeUrl(link.url), label: link.label.slice(0, 100)})) : [],
@@ -51,32 +52,43 @@
         if (storageError && notifyFailure && !dialog.open) dialog.showModal();
     }
 
-    function snapshot(button) {
+    // `style`: the citation style to read, where the record offers it; else the
+    // one its page is showing.
+    function snapshot(button, style = '') {
         const url = safeUrl(button.dataset.url);
         const apparatus = button.hasAttribute('data-shortlist-detail')
             ? Array.from(document.querySelectorAll('[data-shortlist-record-url]'))
                 .find(node => safeUrl(node.dataset.shortlistRecordUrl) === url)
             : null;
-        const citation = apparatus?.querySelector('[data-citation-panel]:not([hidden]), .record-apparatus__citation:not([hidden])');
+        const citation = (style && Array.from(apparatus?.querySelectorAll('[data-citation-panel]') || [])
+            .find(panel => panel.dataset.citationPanel === style))
+            || apparatus?.querySelector('[data-citation-panel]:not([hidden]), .record-apparatus__citation:not([hidden])');
         return {url, title: (button.dataset.title || '').slice(0, 2000),
             // normaliseSpace, as record.js reads the same panel: the template's
             // indentation and line breaks are not part of the citation.
             citation: (citation ? window.DREUtils.normaliseSpace(citation.textContent) : '').slice(0, 20000),
+            style: citation?.dataset.citationPanel || '',
             downloads: Array.from(apparatus?.querySelectorAll('.record-apparatus__downloads a') || [])
                 .filter(link => safeUrl(link.href)).slice(0, 10)
                 .map(link => ({url: link.href, label: window.DREUtils.normaliseSpace(link.textContent).slice(0, 100)})),
         };
     }
 
-    function enrichSavedRecord() {
+    // A page opens on the default style: a visit keeps the style the record was
+    // saved in. Only choosing another one (`chosen`) changes it.
+    function enrichSavedRecord(chosen = '') {
         let changed = false;
         document.querySelectorAll('[data-shortlist-detail]').forEach(button => {
             const record = records.find(record => record.url === safeUrl(button.dataset.url));
             if (!record) return;
-            const fresh = snapshot(button);
-            // A missing optional citation service must not erase an earlier citation.
+            const fresh = snapshot(button, chosen || record.style);
+            // A missing optional citation service must not erase an earlier
+            // citation, nor may the default style replace one saved before
+            // styles were recorded, which may have been in another.
+            const keep = !fresh.citation || (record.citation && !record.style && !chosen);
             const enriched = {...record, title: fresh.title || record.title,
-                citation: fresh.citation || record.citation,
+                citation: keep ? record.citation : fresh.citation,
+                style: keep ? record.style : fresh.style,
                 downloads: fresh.downloads.length ? fresh.downloads : record.downloads};
             if (JSON.stringify(record) !== JSON.stringify(enriched)) {
                 Object.assign(record, enriched);
@@ -196,7 +208,7 @@
     // overwriting each other's citation through each other's storage events.
     window.addEventListener('storage', event => { if (event.key === key || event.key === null) { read(); render(); } });
     // record.js announces every style change, pointer or arrow key alike.
-    document.addEventListener('dre:citation-style', () => enrichSavedRecord());
+    document.addEventListener('dre:citation-style', event => enrichSavedRecord(event.detail?.style));
     // Connection pages replace their cards without reloading the document.
     document.addEventListener('dre:connections-loaded', syncButtons);
 })();
