@@ -355,6 +355,9 @@ test('on a small screen the drawer carries the languages, within reach of the ke
     const french = page.getByRole('navigation', {name:'Mobile navigation'}).getByRole('link', {name:'Français', exact:true});
     await expect(french).toBeVisible();
     await expect(french).not.toBeFocused();
+    // The drawer slides in: two Tabs a millisecond apart, which only a script
+    // can send, leave it in WebKit while its menu is still on the way.
+    await page.locator('#menu-drawer').evaluate((drawer) => Promise.all(drawer.getAnimations({subtree:true}).map((animation) => animation.finished)));
     await page.keyboard.press('Tab');
     await expect(french).toBeFocused();
     await page.keyboard.press('Tab');
