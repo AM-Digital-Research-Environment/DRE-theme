@@ -23,6 +23,9 @@
  * DESIGN.md §8 "Mirador". This file only switches *which* theme is active, so it
  * stays brand-agnostic and needs no rebuild when the palette is tuned.
  *
+ * It also takes the viewer's own hidden <h1> ("Mirador viewer") down a level:
+ * the page's one level-one heading is the record's title.
+ *
  * Loaded deferred in <head> (resource-page-block-layout/mirador.phtml), after
  * dre-token-bridge.js and before the body's utils.js, so it uses DRETokens and
  * not DREUtils.
@@ -62,6 +65,16 @@
         Object.values(window.miradors || {}).forEach((viewer) => applyToViewer(viewer, theme));
     }
 
+    // Mirador offers no setting for it. True once every viewer's has been met.
+    function demoteHeadings() {
+        const ids = Object.keys(window.miradors || {});
+        return ids.filter((id) => {
+            const headings = document.getElementById(id)?.querySelectorAll('h1') ?? [];
+            headings.forEach((heading) => heading.setAttribute('aria-level', '2'));
+            return headings.length > 0;
+        }).length === ids.length;
+    }
+
     // A viewer is ready once the module has reassigned its config object to the
     // Mirador.viewer() return value, which exposes `.store`.
     function viewersReady() {
@@ -75,7 +88,8 @@
     const MAX_TRIES = 100; // ~15s at 150ms
     function syncWhenReady() {
         applyToAll(currentTheme());
-        if (!viewersReady() && tries++ < MAX_TRIES) {
+        const settled = demoteHeadings() && viewersReady();
+        if (!settled && tries++ < MAX_TRIES) {
             window.setTimeout(syncWhenReady, 150);
         }
     }

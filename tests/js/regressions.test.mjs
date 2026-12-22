@@ -153,6 +153,21 @@ test('Mirador themes early and late viewers once, then follows theme changes', a
     assert.deepEqual(calls, [['dark', 'light'], ['dark', 'light']]);
     d.window.close();
 });
+test('Mirador’s own h1 is taken down a level, whenever it mounts, and the page’s is not', () => {
+    const d = dom('<body><h1>Record</h1><div id="viewer"></div></body>');
+    const queue = [];
+    d.window.setTimeout = callback => queue.push(callback);
+    d.window.miradors = {viewer: {store: {dispatch() {}}}};
+    d.window.eval(source('mirador-theme.js'));
+    d.window.dispatchEvent(new d.window.Event('load'));
+    // Mirador renders after its store exists.
+    d.window.document.getElementById('viewer').innerHTML = '<h1>Mirador viewer</h1>';
+    queue.shift()();
+    const levels = [...d.window.document.querySelectorAll('h1')].map(h1 => h1.getAttribute('aria-level'));
+    assert.deepEqual(levels, [null, '2']);
+    assert.equal(queue.length, 0, 'and it stops looking');
+    d.window.close();
+});
 test('token bridge follows explicit preferences and supports unsubscribe', async () => {
     const d = dom('<body data-theme="light"></body>');
     d.window.matchMedia = () => ({matches:true});
