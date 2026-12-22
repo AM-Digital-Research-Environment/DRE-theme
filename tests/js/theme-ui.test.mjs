@@ -153,6 +153,8 @@ test('mobile navigation opens and closes with synchronized ARIA state', () => {
     dom.window.close();
 });
 
+const pointer = (dom, type, pointerType) => Object.assign(new dom.window.Event(type), { pointerType });
+
 test('desktop panels open from the caret or the pointer, never from focus alone', () => {
     const { dom, doc, key } = navigationFixture('inline');
     const item = doc.querySelector('.main-navigation .navigation > li');
@@ -178,7 +180,10 @@ test('desktop panels open from the caret or the pointer, never from focus alone'
     // Hover opens by class; Escape dismisses it with the pointer still there
     // and keyboard focus elsewhere on the page (WCAG 1.4.13).
     doc.getElementById('page-link').focus();
-    item.dispatchEvent(new dom.window.MouseEvent('mouseenter'));
+    // A finger "enters" on the tap itself, just before the caret's click.
+    item.dispatchEvent(pointer(dom, 'pointerenter', 'touch'));
+    assert.equal(item.classList.contains('open'), false, 'a touch opens nothing by itself');
+    item.dispatchEvent(pointer(dom, 'pointerenter', 'mouse'));
     assert.equal(item.classList.contains('open'), true);
     key(doc.activeElement, 'Escape');
     assert.equal(item.classList.contains('open'), false);
@@ -206,6 +211,24 @@ test('drawer parent links state whether their sub-level is showing', () => {
     opener.click();
     doc.querySelector('.main-navigation__toggle').click();
     assert.equal(opener.getAttribute('aria-expanded'), 'false', 'closing the drawer resets every level');
+    dom.window.close();
+});
+
+test('a tap between two links of an open drawer level leaves it as it is, and back returns to its opener', () => {
+    const { dom, doc } = navigationFixture();
+    const drawer = doc.getElementById('menu-drawer');
+    doc.querySelector('.main-navigation__toggle').click();
+    const parent = drawer.querySelector('.menu-item-has-children');
+    const opener = parent.querySelector(':scope > a');
+    opener.click();
+    const slide = doc.getElementById('menu-clones').style.transform;
+
+    parent.querySelector('ul').click();
+    assert.equal(doc.getElementById('menu-clones').style.transform, slide, 'no second level is slid in');
+
+    doc.getElementById('menu-backer').click();
+    assert.match(doc.getElementById('menu-clones').style.transform, /\(\s*-?0%\s*\)/, 'one step back is the top level');
+    assert.equal(doc.activeElement, opener, 'focus is where the reader left it, not on the first link');
     dom.window.close();
 });
 

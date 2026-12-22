@@ -26,6 +26,7 @@ to create.
 - **A card headed by a linked property shows the linked record's title**, not its URL, when a site's browse heading or description setting names such a property.
 - **A long title no longer pushes a phone's page sideways.**
 - **The print styles apply.** The stylesheet was linked for screens only, so a printed record or PDF kept the menu, buttons and dark colours. A record now prints as designed: linked records in full, browse cards one under the other, long abstracts across pages, and each outside address once.
+- **The menu on touch screens.** On a wide touch screen, a tap on a menu's arrow opened its panel and closed it again. In the phone menu, a tap between two links could slide the whole menu out of sight, and *All sections* put focus on the first entry instead of the one the reader came from.
 
 ## [2.67.1] - 2026-12-22
 

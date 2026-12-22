@@ -161,7 +161,7 @@
 
     function openMenuDrawer() {
         backerContext();
-        drawer.querySelectorAll('a:not(#menu-backer)').forEach((item) => {
+        drawer.querySelectorAll('a').forEach((item) => {
             item.tabIndex = 0;
         });
         document.body.classList.add('menu-drawer-toggled');
@@ -257,12 +257,17 @@
 
         // Hover-intent: open immediately on enter, but defer closing so the
         // pointer can travel from the label into the panel without it snapping
-        // shut. mouseenter/mouseleave (unlike mouseover/mouseout) don't fire on
-        // inner-element transitions, so there's no flicker. The pointer works
+        // shut. pointerenter/pointerleave (unlike pointerover/out) don't fire on
+        // inner-element transitions, so there's no flicker. Not for touch,
+        // which "enters" on the tap itself: the panel would open just before
+        // the tap's click on the caret closed it again. The pointer works
         // through this .open class only: the stylesheet's :hover fallback is
         // off once the script is ready, or Escape could not hide a hovered panel.
-        item.addEventListener('mouseenter', openSubmenu);
-        item.addEventListener('mouseleave', () => {
+        item.addEventListener('pointerenter', (event) => {
+            if (event.pointerType !== 'touch') openSubmenu();
+        });
+        item.addEventListener('pointerleave', (event) => {
+            if (event.pointerType === 'touch') return;
             clearTimeout(closeTimer);
             closeTimer = setTimeout(() => {
                 // A keyboard user working in the panel keeps it when the
@@ -388,9 +393,7 @@
                 itemButton.setAttribute('aria-controls', itemSubmenu.id);
                 itemButton.setAttribute('aria-expanded', 'false');
 
-                if (item.closest('.main-navigation')) { // desktop only
-                    wireDesktopSubmenu(item, itemButton);
-                }
+                wireDesktopSubmenu(item, itemButton);
             });
 
         // Escape closes whichever panel is open, wherever focus is: a panel the
@@ -439,6 +442,14 @@
                 child.addEventListener('click', e => e.stopPropagation());
             });
             item.addEventListener('click', function (event) {
+                event.stopPropagation();
+                // Its sub-level is already showing: the tap fell between two
+                // links. Opening it again would count a level too many and slide
+                // the menu out of the drawer.
+                if (item.classList.contains('expanded')) {
+                    return;
+                }
+                event.preventDefault();
 
                 item.classList.add('expanded');
                 setDrawerExpanded(item, true);
@@ -450,16 +461,9 @@
                 }
                 setFocusableToElementsInViewPort();
 
-
-                releaseTrap();
-                cleanupTrap = trapFocus(header);
-
                 expandedTargets.push(this);
                 slideMenus(this);
                 scrollMenuToTop();
-
-                event.stopPropagation();
-                event.preventDefault();
             });
         });
 
@@ -479,6 +483,9 @@
                 setDrawerExpanded(collapse, false);
                 slideMenus(this);
                 scrollMenuToTop();
+                // Back where the reader was, not at the top of the list; after
+                // the scroll, which focusing a link further down corrects.
+                collapse.querySelector(':scope > a')?.focus();
             } else {
                 closeMenuDrawer();
             }
