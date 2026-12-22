@@ -176,4 +176,22 @@ dre_check($failures, $checks, 'no alt text at all is the empty string', ValueRea
 dre_check($failures, $checks, 'a broken media gives no alt text rather than an error',
     ValueReader::altText(new class { public function altTextResolved() { throw new RuntimeException(); } }) === '');
 
+// A property a site setting puts on a card: read as a label, never cast to string.
+$card = new ThemeTestResource('A letter', 21);
+$card->values['dcterms:creator'] = new ReaderTestValue('https://example.test/s/a/item/12', 'resource:item', $depicted);
+dre_check($failures, $checks, 'a card headed by a linked property shows the linked title, not its URL',
+    ValueReader::heading($card, 'dcterms:creator') === 'Bayreuth market' && ValueReader::label($card, 'dcterms:creator') === 'Bayreuth market');
+dre_check($failures, $checks, 'without a value, or a setting, the heading is the title',
+    ValueReader::heading($card, 'dcterms:date') === 'A letter' && ValueReader::heading($card, null) === 'A letter' && ValueReader::label($card, 'dcterms:date') === '');
+
+// A URI value whose text is already where it leads: print adds no second copy.
+$uri = fn($label) => new class($label) {
+    public function __construct(private ?string $label) {}
+    public function value() { return $this->label; }
+    public function uri() { return 'https://doi.org/10.21504/amj.v12i1.2528'; }
+};
+foreach ([[null, true], ['10.21504/amj.v12i1.2528', true], ['https://doi.org/10.21504/amj.v12i1.2528', true], ['Publisher’s page', false]] as [$label, $bare]) {
+    dre_check($failures, $checks, 'spells out its address or not: ' . ($label ?? '(no label)'), ValueReader::isBareAddress($uri($label)) === $bare);
+}
+
 dre_report('ValueReader', $failures, $checks);

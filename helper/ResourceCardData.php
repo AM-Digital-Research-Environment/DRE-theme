@@ -11,7 +11,7 @@ final class ResourceCardData extends AbstractHelper
     /**
      * @param \Omeka\Api\Representation\ItemRepresentation|\Omeka\Api\Representation\ItemSetRepresentation|\Omeka\Api\Representation\MediaRepresentation $resource
      * @param array{showBody?: bool, showThumbnail?: bool, thumbnailSize?: string} $options
-     * @return array{resource: \Omeka\Api\Representation\ItemRepresentation|\Omeka\Api\Representation\ItemSetRepresentation|\Omeka\Api\Representation\MediaRepresentation, heading: \Omeka\Api\Representation\ValueRepresentation|string|null, body: \Omeka\Api\Representation\ValueRepresentation|string|null, thumbnail: string}
+     * @return array{resource: \Omeka\Api\Representation\ItemRepresentation|\Omeka\Api\Representation\ItemSetRepresentation|\Omeka\Api\Representation\MediaRepresentation, heading: string, body: string|null, thumbnail: string}
      */
     public function __invoke($resource, array $options = []): array
     {
@@ -19,11 +19,11 @@ final class ResourceCardData extends AbstractHelper
         $lang = $view->plugin('ValueReader')->valueLang();
         $headingTerm = $view->siteSetting('browse_heading_property_term');
         $bodyTerm = $view->siteSetting('browse_body_property_term');
-        $title = $resource->displayTitle(null, $lang);
-        $heading = $headingTerm ? $resource->value($headingTerm, ['default' => $title, 'lang' => $lang]) : $title;
+        $title = ValueReader::title($resource, $lang);
+        $heading = ValueReader::heading($resource, $headingTerm, $lang);
         $body = null;
         if ($options['showBody'] ?? true) {
-            $body = $bodyTerm ? $resource->value($bodyTerm, ['lang' => $lang]) : $resource->displayDescription(null, $lang);
+            $body = $bodyTerm ? ValueReader::label($resource, $bodyTerm, $lang) : $resource->displayDescription(null, $lang);
         }
         $thumbnail = '';
         if ($options['showThumbnail'] ?? true) {

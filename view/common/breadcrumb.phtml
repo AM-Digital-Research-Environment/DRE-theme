@@ -35,7 +35,7 @@ if (!is_array($trail) || count($trail) < 2) {
         $site = $this->currentSite();
         $trail = $site ? [
             ['name' => $site->title(), 'url' => $site->siteUrl()],
-            ['name' => (string) $resource->displayTitle(), 'url' => $resource->url()],
+            ['name' => $this->ValueReader()->title($resource), 'url' => $resource->url()],
         ] : [];
     } catch (\Throwable $e) {
         $trail = [];
@@ -44,11 +44,16 @@ if (!is_array($trail) || count($trail) < 2) {
 if (count($trail) < 2) {
     return;
 }
+$trail = array_values($trail);
 $last = count($trail) - 1;
+// DRE SEO names an untitled media by its source, a web address.
+if ($this->ValueReader()->isAddress((string) ($trail[$last]['name'] ?? ''))) {
+    $trail[$last]['name'] = $this->ValueReader()->title($resource);
+}
 ?>
 <nav class="breadcrumb-trail" aria-label="<?php echo $escapeAttr($translate('Breadcrumb')); ?>">
     <ol class="breadcrumb-trail__list">
-    <?php foreach (array_values($trail) as $index => $crumb):
+    <?php foreach ($trail as $index => $crumb):
         $name = $index === 0 ? $translate('Home') : (string) ($crumb['name'] ?? '');
         ?>
         <li class="breadcrumb-trail__item">

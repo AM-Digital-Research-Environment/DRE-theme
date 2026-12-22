@@ -32,7 +32,7 @@ $bodyTruncate = (string) ($bodyTruncate ?? '');
 $showTags = isset($showTags) ? (bool) $showTags : true;
 $showHeading = isset($showHeading) ? (bool) $showHeading : true;
 $reveal = $reveal ?? null;
-$heading = $heading ?? $resource->displayTitle();
+$heading = $heading ?? $this->ValueReader()->title($resource);
 
 // Derive the type class from the resource itself. Callers used to pass it in,
 // and one of them hardcoded "item-set" for media (a copy-paste from the

@@ -1,6 +1,7 @@
 <?php
 $escape = $this->plugin('escapeHtml');
 $resourceMedia = $resource->media();
+$valueLang = $this->ValueReader()->valueLang();
 ?>
 <?php if ($resourceMedia): ?>
 <dl class="media-list">
@@ -15,7 +16,7 @@ $resourceMedia = $resource->media();
             $thumbnail = $this->thumbnail($media, 'square', ['alt' => $altText]);
             $linkContent = sprintf('%s<span class="resource-name">%s</span>',
                 $thumbnail,
-                $escape($media->displayTitle())
+                $escape($this->ValueReader()->title($media, $valueLang))
             );
             ?>
             <dd class="value">

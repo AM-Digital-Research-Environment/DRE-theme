@@ -22,6 +22,9 @@ to create.
 - **A value whose annotation holds nothing the visitor may see shows no annotation button**, as in Omeka S 4.3. It used to open an empty popover.
 - **The "add" button of the advanced search form is not covered by the first field on Omeka S 4.3**, whose stylesheet moved it into a corner too small for the theme's button. Only sites without DRE Search show that form.
 - **The live-site smoke tests follow AMIRA to its address.** The site is served at `/amira` and redirects `/s/amira`; two tests still expected the old path. The path is now in one place (`AMIRA_BASE` in `scripts/lib/amira-pages.mjs`).
+- **A media without a title is no longer headed by a web address.** Omeka falls back to the source, so most of AMIRA's media pages, lists and breadcrumbs showed a long URL. They now show the media's alt text, or its item's title with the media's number when there are several. Video players get the same name, which a screen reader announces.
+- **A card headed by a linked property shows the linked record's title**, not its URL, when a site's browse heading or description setting names such a property.
+- **A long title no longer pushes a phone's page sideways.**
 
 ## [2.67.1] - 2026-12-22
 

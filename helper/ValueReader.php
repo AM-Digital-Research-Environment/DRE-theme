@@ -147,6 +147,121 @@ final class ValueReader extends AbstractHelper
     }
 
     /**
+     * A record's title as the page prints it. A media nobody titled answers
+     * displayTitle() with its source, which for an embed or an image held
+     * elsewhere is a web address: no heading, link or label for a reader. Such
+     * a media is named by its alt text, else by the item it belongs to, with
+     * its place among the item's media when there are several.
+     *
+     * @param \Omeka\Api\Representation\AbstractResourceEntityRepresentation $resource
+     * @param list<string>|string|null $lang as for displayTitle()
+     */
+    public static function title($resource, $lang = null): string
+    {
+        $title = trim((string) $resource->displayTitle(null, $lang));
+        if (!self::isMedia($resource) || ($title !== '' && !self::isAddress($title))) {
+            return $title;
+        }
+        $alt = self::altText($resource);
+        if ($alt !== '') {
+            return $alt;
+        }
+        try {
+            $item = $resource->item();
+            $name = trim((string) $item->displayTitle(null, $lang));
+            if ($name === '') {
+                return $title;
+            }
+            $place = self::placeOf($resource, $item);
+            return $place === null ? $name : $name . ' (' . $place . ')';
+        } catch (\Throwable $e) {
+            return $title;
+        }
+    }
+
+    /**
+     * By what only a media can answer, so the tests' stand-ins count as one.
+     *
+     * @param object $resource
+     * @phpstan-assert-if-true \Omeka\Api\Representation\MediaRepresentation $resource
+     */
+    private static function isMedia($resource): bool
+    {
+        return method_exists($resource, 'ingester');
+    }
+
+    /**
+     * What a reader sees of a property's first value (entry()'s label), ''
+     * without one. For the settings that name a property to print on a card:
+     * a linked value cast to string is the linked record's URL.
+     *
+     * @param \Omeka\Api\Representation\AbstractResourceEntityRepresentation $resource
+     * @param list<string>|string|null $lang
+     */
+    public static function label($resource, string $term, $lang = null): string
+    {
+        try {
+            $value = $resource->value($term, ['lang' => $lang]);
+        } catch (\Throwable $e) {
+            return '';
+        }
+        return is_object($value) ? (self::entry($value)['label'] ?? '') : '';
+    }
+
+    /**
+     * A card's heading: the site's "browse heading" property when it has a
+     * value, else the title.
+     *
+     * @param \Omeka\Api\Representation\AbstractResourceEntityRepresentation $resource
+     * @param list<string>|string|null $lang
+     */
+    public static function heading($resource, ?string $term, $lang = null): string
+    {
+        return ($term ? self::label($resource, $term, $lang) : '') ?: self::title($resource, $lang);
+    }
+
+    /**
+     * A media's place among its item's, from 1; null when it is the only one.
+     * Remembered per item: a list of an item's media asks for each in turn.
+     *
+     * @param \Omeka\Api\Representation\AbstractResourceEntityRepresentation $media
+     * @param \Omeka\Api\Representation\ItemRepresentation $item
+     */
+    private static function placeOf($media, $item): ?int
+    {
+        static $places = [];
+        $id = $media->id();
+        if (!isset($places[$item->id()][$id])) {
+            $ids = array_map(fn ($sibling) => $sibling->id(), array_values($item->media()));
+            $places[$item->id()] = array_combine($ids, array_keys($ids));
+        }
+        $all = $places[$item->id()];
+        return count($all) > 1 && isset($all[$id]) ? $all[$id] + 1 : null;
+    }
+
+    /**
+     * Whether a URI value's text already spells out where it leads: it has no
+     * label, or its label is an address or the end of the URI (a bare DOI).
+     *
+     * @param \Omeka\Api\Representation\ValueRepresentation $value
+     */
+    public static function isBareAddress($value): bool
+    {
+        try {
+            $label = trim((string) $value->value());
+        } catch (\Throwable $e) {
+            return false;
+        }
+        return $label === '' || self::isAddress($label) || str_ends_with((string) $value->uri(), $label);
+    }
+
+    /** Whether a text is only a web address (`https://…`, `//host/…`, `www.…`). */
+    public static function isAddress(string $text): bool
+    {
+        return (bool) preg_match('~^(?:(?:[a-z][a-z0-9+.-]*:)?//|www\.)\S+$~i', trim($text));
+    }
+
+    /**
      * A media's alt text as core resolves it: its own, else the value of the
      * installation's "alt text property" (MediaRepresentation::altTextResolved),
      * read as a label like any other value, so a linked value gives its title

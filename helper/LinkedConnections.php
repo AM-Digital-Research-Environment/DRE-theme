@@ -56,7 +56,7 @@ final class LinkedConnections extends AbstractHelper
                 if (!isset($connections[$rid])) {
                     $connections[$rid] = [
                         'resource' => $resource,
-                        'heading'  => $this->heading($resource, $headingTerm, $valueLang),
+                        'heading'  => ValueReader::heading($resource, $headingTerm, $valueLang),
                         'rels'     => [],
                         'relIds'   => [],
                     ];
@@ -90,30 +90,6 @@ final class LinkedConnections extends AbstractHelper
         unset($c);
 
         return ['connections' => $connections, 'facets' => $facets, 'ranked' => $ranked];
-    }
-
-    /**
-     * A card's heading: the site's "browse heading" property when it has a
-     * value, else the title. A linked value is read through ValueReader: cast
-     * to string it is the linked record's URL, which the card printed as its
-     * heading.
-     *
-     * @param \Omeka\Api\Representation\AbstractResourceEntityRepresentation $resource
-     * @param list<string>|string|null $valueLang
-     */
-    private function heading($resource, ?string $headingTerm, $valueLang): string
-    {
-        $title = (string) $resource->displayTitle(null, $valueLang);
-        if (!$headingTerm) {
-            return $title;
-        }
-        try {
-            $value = $resource->value($headingTerm, ['lang' => $valueLang]);
-        } catch (\Throwable $e) {
-            return $title;
-        }
-        $entry = is_object($value) ? ValueReader::entry($value) : null;
-        return $entry['label'] ?? $title;
     }
 
     /**

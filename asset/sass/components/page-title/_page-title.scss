@@ -20,6 +20,9 @@
     display: inline-block;
     padding-bottom: 0.5rem;
     position: relative;
+    // A title can be one long word (a file name, a compound noun), which would
+    // push a phone's page sideways.
+    overflow-wrap: anywhere;
 
     &::after {
         content: "";

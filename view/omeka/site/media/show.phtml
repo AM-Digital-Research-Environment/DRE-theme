@@ -9,7 +9,7 @@ $valueLang = $this->ValueReader()->valueLang();
 
 <?php echo $this->partial('common/breadcrumb', ['resource' => $media]); ?>
 <?php echo $this->ResourceTags($media); ?>
-<?php echo $this->pageTitle($media->displayTitle(null, $valueLang), 1); ?>
+<?php echo $this->pageTitle($this->ValueReader()->title($media, $valueLang), 1); ?>
 
 <?php echo $this->partial('common/shortlist-button', ['resource' => $media, 'detail' => true]); ?>
 

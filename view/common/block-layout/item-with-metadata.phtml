@@ -48,8 +48,7 @@ $valueLang = $this->ValueReader()->valueLang();
                 <!-- Thumbnail -->
                 <?php if ($primaryMedia): ?>
                     <div class="item-with-metadata__thumbnail <?php echo $this->ImageDecoration('media') ? 'decoration' : ''; ?>">
-                        <?php $altText = $this->ValueReader()->altText($primaryMedia) ?: $primaryMedia->displayTitle() ?: ''; ?>
-                        <?php echo $this->thumbnail($primaryMedia, 'large', ['class' => 'item-thumbnail', 'alt' => $altText]); ?>
+                        <?php echo $this->thumbnail($primaryMedia, 'large', ['class' => 'item-thumbnail', 'alt' => $this->MediaRender()->name($primaryMedia)]); ?>
                     </div>
                 <?php endif; ?>
 

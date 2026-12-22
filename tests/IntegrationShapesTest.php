@@ -62,7 +62,7 @@ foreach ([[$embed], [$image], [$embed, $image], [], [$failed, $image]] as $i => 
 
 // An embed's thumbnail alt: its own alt text, else its title — unless that title
 // is just the source URL, when the item's title says more.
-$owner = new ThemeTestResource('Interview with a griot', 77);
+$owner = new class('Interview with a griot', 77) extends ThemeTestResource { public function media() { return []; } };
 $altFor = function (string $title, string $alt = '') use ($v, $owner): string {
     $embed = new class($title, $alt, $owner) extends ThemeTestResource {
         public array $rendered = [];
