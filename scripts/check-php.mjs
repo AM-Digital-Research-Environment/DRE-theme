@@ -48,7 +48,8 @@
  * warning, and the syntax pass alone.
  */
 import { join, relative, sep } from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import { availableParallelism } from 'node:os';
 
 import { walkFiles } from './lib/files.mjs';
 
@@ -75,10 +76,32 @@ const files = SCAN_DIRS.flatMap(d => [...walkFiles(join(ROOT, d), /\.(?:php|phtm
 // A runner turns a list of files into one result per file, in order:
 //   lint(files) → { file, status, output }
 //   run(files)  → { file, status, stdout, stderr }
-// The local runner yields lazily, so test output streams as each suite ends.
+// The local runner yields lazily, so test output streams as the suites end. It
+// keeps a few PHPs going at once: starting one can take seconds (Windows with a
+// virus scanner), and there are over a hundred files.
+async function* pooled(list, args) {
+  const width = Math.max(2, Math.min(6, Math.floor(availableParallelism() / 2)));
+  const start = (file) => new Promise((done) => {
+    const child = spawn('php', [...args, file], { stdio: ['ignore', 'pipe', 'pipe'] });
+    const out = { stdout: '', stderr: '' };
+    for (const stream of ['stdout', 'stderr']) {
+      child[stream].setEncoding('utf8').on('data', (chunk) => { out[stream] += chunk; });
+    }
+    child.on('error', (error) => done({ file, status: 1, stdout: out.stdout, stderr: String(error) }));
+    child.on('close', (status) => done({ file, status, ...out }));
+  });
+  // At most `width` are running or waiting to be read; results keep the list's order.
+  const running = [];
+  let next = 0;
+  while (next < list.length || running.length) {
+    while (next < list.length && running.length < width) running.push(start(list[next++]));
+    yield await running.shift();
+  }
+}
+
 function localPhp() {
   // No `shell: true`. PHP ships as a real binary on every platform (php.exe on
-  // Windows), which spawnSync resolves from PATH directly — and running through
+  // Windows), which spawn resolves from PATH directly — and running through
   // a shell would concatenate rather than escape these paths.
   const probe = spawnSync('php', ['-v'], { encoding: 'utf8' });
   if (probe.status !== 0) return null;
@@ -86,18 +109,12 @@ function localPhp() {
   return {
     label: `local php (${version})`,
     modules: () => spawnSync('php', ['-m'], { encoding: 'utf8' }).stdout ?? '',
-    *lint(list) {
-      for (const file of list) {
-        const result = spawnSync('php', ['-l', file], { encoding: 'utf8' });
-        yield { file, status: result.status, output: (result.stderr || '') + (result.stdout || '') };
+    async *lint(list) {
+      for await (const { file, status, stdout, stderr } of pooled(list, ['-l'])) {
+        yield { file, status, output: stderr + stdout };
       }
     },
-    *run(list) {
-      for (const file of list) {
-        const result = spawnSync('php', [file], { encoding: 'utf8' });
-        yield { file, status: result.status, stdout: result.stdout ?? '', stderr: result.stderr ?? '' };
-      }
-    },
+    run: (list) => pooled(list, []),
   };
 }
 
@@ -210,7 +227,7 @@ if (missingExtensions.length) {
 
 // --- 1. Syntax ------------------------------------------------------------
 const syntaxErrors = [];
-for (const { file, status, output } of php.lint(files)) {
+for await (const { file, status, output } of php.lint(files)) {
   if (status !== 0) {
     const detail = output
       .split('\n')
@@ -236,7 +253,7 @@ if (missingExtensions.length) {
 // by its dedicated CI job. The dependency-free suites run everywhere else.
 const tests = files.filter((f) => /Test\.php$/.test(f) && !f.endsWith('OmekaCompatibilityTest.php'));
 let failed = 0;
-for (const { status, stdout, stderr } of php.run(tests)) {
+for await (const { status, stdout, stderr } of php.run(tests)) {
   process.stdout.write(stdout);
   if (status !== 0) {
     process.stderr.write(stderr);
