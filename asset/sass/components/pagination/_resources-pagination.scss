@@ -16,11 +16,33 @@
     .pager-wrapper {
         display: flex;
         align-items: center;
-        flex-shrink: 0;
-        gap: var(--space-4);
+        gap: var(--space-2);
+        max-width: 100%;
 
         @include bp-up($sm) {
+            flex-shrink: 0;
             gap: var(--space-6);
+        }
+    }
+
+    // On a phone the field gives way first; on the narrowest, "Go" takes a
+    // line of its own rather than push the arrows past the text column.
+    .pager {
+        @include bp-down($sm) {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+            min-width: 0;
+
+            label,
+            .page-count { margin-right: 0; }
+
+            input[type=text] {
+                margin-left: var(--space-1);
+                width: 3.25rem;
+            }
         }
     }
 

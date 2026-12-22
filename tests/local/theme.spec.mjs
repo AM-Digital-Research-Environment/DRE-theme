@@ -67,6 +67,22 @@ for (const width of [375, 1280]) {
         }
     });
 }
+for (const width of [320, 375]) {
+    test(`the pager stays inside the text column at ${width}`, async ({page}) => {
+        await fixture(page, width, 'light');
+        // As many pages as AMIRA's item list has.
+        await page.locator('.page-count').evaluateAll(nodes => nodes.forEach(node => { node.textContent = 'of 505'; }));
+        const outside = await page.locator('.pagination').evaluateAll(pagers => pagers.flatMap(pager => {
+            const column = pager.getBoundingClientRect();
+            return [...pager.querySelectorAll('.button, input:not([type=hidden])')]
+                .map(node => node.getBoundingClientRect())
+                .filter(box => box.left < column.left - 0.5 || box.right > column.right + 0.5)
+                .map(box => [box.left - column.left, box.right - column.right]);
+        }));
+        expect(outside).toEqual([]);
+        await page.locator('.pagination').first().screenshot({path: `test-results/local/pager-${width}.png`});
+    });
+}
 test('a plain button takes the theme focus ring from the keyboard, in every engine', async ({page}) => {
     // The layout toggle has no focus rule of its own. normalize's
     // button:-moz-focusring (a 1px dotted outline) once out-ranked the global
