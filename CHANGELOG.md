@@ -11,6 +11,11 @@ to create.
 
 ## [Unreleased]
 
+### Fixed
+
+- **The home masthead of a translated site.** It counts the records of `amira`, for every site in its language group: the figures were counted on the translated site itself, and read zero while it was private. The rows link to the translated site's own pages.
+- **A site with no home page chosen has its masthead.** Omeka then opens the first page of the menu; the theme did not take that page for the home page, and showed it the narrow strip without the figures.
+
 ## [2.67.0] - 2026-12-22
 
 ### Added

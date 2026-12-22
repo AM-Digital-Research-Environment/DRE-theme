@@ -355,7 +355,7 @@ msgstr ""
 msgid "Digital collections and research data of the Africa Multiple Cluster of Excellence, University of Bayreuth."
 msgstr ""
 
-#: helper/SiteChrome.php:179
+#: helper/SiteChrome.php:202
 #: view/common/footer/footer-masthead.phtml:11
 msgid "Digital Research Environment"
 msgstr ""
@@ -404,7 +404,7 @@ msgstr ""
 msgid "Explore the Cluster's featured collections through timelines, image galleries and maps."
 msgstr ""
 
-#: helper/SiteChrome.php:198
+#: helper/SiteChrome.php:221
 msgid "Explore the collection"
 msgstr ""
 
@@ -484,7 +484,7 @@ msgstr ""
 msgid "Image viewer"
 msgstr ""
 
-#: helper/SiteChrome.php:227
+#: helper/SiteChrome.php:250
 msgid "In the collection"
 msgstr ""
 
@@ -993,7 +993,7 @@ msgstr[1] ""
 msgid "Search linked records by title"
 msgstr ""
 
-#: helper/SiteChrome.php:232
+#: helper/SiteChrome.php:255
 msgid "Search records, people, places, subjects…"
 msgstr ""
 

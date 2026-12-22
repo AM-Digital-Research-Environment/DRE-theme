@@ -54,8 +54,16 @@ final class IsHomePage extends AbstractHelper
 
             if ($currentPath === $sitePath) {
                 $this->isHome = true; // site root
-            } elseif (method_exists($site, 'homepage') && ($homepage = $site->homepage())) {
-                $this->isHome = ($currentPath === $sitePath . '/page/' . $homepage->slug());
+            } elseif (str_starts_with($currentPath, $sitePath . '/page/')) {
+                // Omeka's own rule for where the site root leads: the page
+                // chosen as home page, else the first page of the menu. A site
+                // copied for a translation can lack the choice.
+                $homepage = method_exists($site, 'homepage') ? $site->homepage() : null;
+                if (!$homepage && method_exists($site, 'linkedPages')) {
+                    $linkedPages = $site->linkedPages();
+                    $homepage = reset($linkedPages);
+                }
+                $this->isHome = $homepage && $currentPath === $sitePath . '/page/' . $homepage->slug();
             }
         } catch (\Throwable $e) {
             $this->isHome = false;

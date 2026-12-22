@@ -211,8 +211,19 @@ try {
     };
     $amira = $siteWithSlug('amira', 1);
     $icdl = $siteWithSlug('icdl', 3);
-    $renderBanner = function (object $bannerSite) use (&$statsSite): string {
+    $renderBanner = function (object $bannerSite, array $groups = []) use (&$statsSite, $amira): string {
         $banner = new LayoutTestView();
+        $banner->settings['internationalisation_site_groups'] = $groups;
+        $banner->callbacks['api'] = fn() => new class($amira) {
+            public function __construct(private object $amira) {}
+            public function searchOne(string $resource, array $query): object {
+                $found = $resource === 'sites' && $query === ['slug' => 'amira'] ? $this->amira : null;
+                return new class($found) {
+                    public function __construct(private ?object $found) {}
+                    public function getContent(): ?object { return $this->found; }
+                };
+            }
+        };
         $banner->callbacks['CollectionStats'] = function ($siteId) use (&$statsSite) {
             $statsSite = $siteId;
             return [
@@ -245,6 +256,15 @@ try {
     $html = $renderBanner($siteWithSlug('amira', 1, '/'));
     dre_check($failures, $checks, 'a site at the root of its host keeps its linked rows',
         str_contains($html, 'href="/page/research-projects"') && !str_contains($html, 'href="//'));
+
+    // A translation of AMIRA shows AMIRA's figures, on its own pages.
+    $statsSite = null;
+    $french = $siteWithSlug('amira-fr', 9);
+    $html = $renderBanner($french, ['amira' => ['amira', 'amira-fr'], 'amira-fr' => ['amira', 'amira-fr']]);
+    dre_check($failures, $checks, 'a translated site\'s masthead counts the original\'s records',
+        $statsSite === 1, var_export($statsSite, true));
+    dre_check($failures, $checks, 'and links them to its own pages',
+        str_contains($html, 'href="/s/amira-fr/page/research-projects"') && !str_contains($html, 'href="/s/amira/page/'));
 
     $statsSite = null;
     $html = $renderBanner($icdl);
