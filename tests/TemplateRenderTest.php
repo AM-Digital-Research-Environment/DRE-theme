@@ -1,6 +1,6 @@
 <?php
-// Templates no other suite rendered: the footer and its partials, the numeric
-// data-type inputs, the page-title and item-with-metadata blocks, item and
+// Templates no other suite rendered: the footer and its partials, the
+// contact bar, the page-title and item-with-metadata blocks, item and
 // item-set browse, and the media page. They were only read as text, if at all,
 // so a typo in one was a 500 on its page that no test saw. Core helpers are
 // stubbed; the theme's own partials and helpers run for real where they can.
@@ -117,23 +117,6 @@ try {
 }
 dre_check($failures, $checks, 'a faulty footer-credit translation falls back to the English credit', $faultyFormatSurvives);
 $view->translations = [];
-
-// --- Numeric data-type inputs ------------------------------------------------
-$view = new ThemeTestView();
-$view->callbacks['headLink'] = fn() => $chain;
-$view->callbacks['assetUrl'] = fn($file, $module = null) => '/' . $module . '/' . $file;
-$view->callbacks['formHidden'] = fn($e) => '<input type="hidden" name="' . $e . '">';
-$view->callbacks['formNumber'] = fn($e) => '<input type="number" name="' . $e . '">';
-$view->callbacks['formSelect'] = fn($e) => '<select name="' . $e . '"></select>';
-$element = new class {
-    public function __call(string $name, array $args): string { return preg_replace('/^get|Element$/', '', $name); }
-};
-foreach (['integer' => 1, 'timestamp' => 7, 'duration' => 6] as $type => $fields) {
-    $x = dre_doc($view->render("common/numeric-{$type}", ['element' => $element]));
-    dre_check($failures, $checks, "numeric-{$type} renders its value field and {$fields} labelled input(s)",
-        $x->query('//input[@type="hidden"][@name="Value"]')->length === 1
-        && $x->query('//label[contains(@class,"sub-label")][.//input or .//select]')->length === $fields);
-}
 
 // --- Page-title block ---------------------------------------------------------
 $view = new ThemeTestView();

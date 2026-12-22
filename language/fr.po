@@ -247,12 +247,6 @@ msgstr "Copier le lien permanent"
 msgid "Date added"
 msgstr "Date d’ajout"
 
-msgid "Day"
-msgstr "Jour"
-
-msgid "Days"
-msgstr "Jours"
-
 msgid "Default order"
 msgstr "Ordre par défaut"
 
@@ -346,12 +340,6 @@ msgstr "Grille"
 msgid "Home"
 msgstr "Accueil"
 
-msgid "Hour"
-msgstr "Heure"
-
-msgid "Hours"
-msgstr "Heures"
-
 msgid "How to reach the material, and how to reuse what AMIRA publishes."
 msgstr "Comment accéder aux documents et réutiliser ce que publie AMIRA."
 
@@ -372,9 +360,6 @@ msgstr "Installer l’application"
 
 msgid "Institutions & bodies"
 msgstr "Institutions et organismes"
-
-msgid "Invalid value: %s"
-msgstr "Valeur non valide : %s"
 
 msgid "It comes from %1$s and describes material kept elsewhere: %2$s holds only this description and cannot supply the material itself."
 msgstr "Elle provient de : %1$s, et décrit un document conservé ailleurs : %2$s ne détient que cette description et ne peut pas fournir le document lui-même."
@@ -457,20 +442,8 @@ msgstr "Notices de médias"
 msgid "Media: %s"
 msgstr "Média : %s"
 
-msgid "Minute"
-msgstr "Minute"
-
-msgid "Minutes"
-msgstr "Minutes"
-
 msgid "Mobile navigation"
 msgstr "Navigation mobile"
-
-msgid "Month"
-msgstr "Mois"
-
-msgid "Months"
-msgstr "Mois"
 
 msgid "More about access"
 msgstr "En savoir plus sur l’accès"
@@ -522,9 +495,6 @@ msgstr "Rien dans les collections ne correspond à cette recherche."
 
 msgid "of %s"
 msgstr "sur %s"
-
-msgid "Offset"
-msgstr "Décalage horaire"
 
 msgid "On records that link to no project but carry an access statement (dcterms:accessRights), show “Access to this material” with the online copies, the statement and the contact below. For a catalogue of works the site does not publish, such as the ICDL bibliography. Leave off on AMIRA."
 msgstr "Sur les notices qui ne sont liées à aucun projet mais portent une mention d’accès (dcterms:accessRights), afficher « Accès à ce document » avec les copies en ligne, la mention et le contact ci-dessous. Pour un catalogue d’œuvres que le site ne publie pas, comme la bibliographie ICDL. Laisser désactivé sur AMIRA."
@@ -742,12 +712,6 @@ msgstr "Rechercher dans ces notices"
 msgid "Search with filters"
 msgstr "Rechercher avec des filtres"
 
-msgid "Second"
-msgstr "Seconde"
-
-msgid "Seconds"
-msgstr "Secondes"
-
 msgid "Selected kind of record"
 msgstr "Type de notice sélectionné"
 
@@ -871,9 +835,6 @@ msgstr "Cette page ou cette notice n’est pas publique. Si vous disposez d’un
 msgid "This record"
 msgstr "Cette notice"
 
-msgid "Time"
-msgstr "Heure"
-
 msgid "Title (A–Z)"
 msgstr "Titre (A–Z)"
 
@@ -901,20 +862,8 @@ msgstr "Annuler le vidage"
 msgid "University of Bayreuth"
 msgstr "Université de Bayreuth"
 
-msgid "Value"
-msgstr "Valeur"
-
 msgid "Value Annotations"
 msgstr "Annotations de valeur"
-
-msgid "Value must be a datetime"
-msgstr "La valeur doit être une date et heure"
-
-msgid "Value must be a duration"
-msgstr "La valeur doit être une durée"
-
-msgid "Value must be an integer"
-msgstr "La valeur doit être un nombre entier"
 
 msgid "Video trends & playlists"
 msgstr "Tendances et playlists des vidéos"
@@ -951,12 +900,6 @@ msgstr "Écrire au DRE : %s"
 
 msgid "Writers in residence"
 msgstr "Écrivains et écrivaines en résidence"
-
-msgid "Year"
-msgstr "Année"
-
-msgid "Years"
-msgstr "Années"
 
 msgid "YouTube videos"
 msgstr "Vidéos YouTube"

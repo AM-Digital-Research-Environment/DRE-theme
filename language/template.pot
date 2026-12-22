@@ -112,15 +112,15 @@ msgstr ""
 msgid "Access and contact"
 msgstr ""
 
-#: config/theme.ini:174
+#: config/theme.ini:175
 msgid "Access card on records with an access statement"
 msgstr ""
 
-#: config/theme.ini:184
+#: config/theme.ini:185
 msgid "Access contact (person item id)"
 msgstr ""
 
-#: config/theme.ini:140
+#: config/theme.ini:141
 msgid "Access contact name"
 msgstr ""
 
@@ -129,7 +129,7 @@ msgstr ""
 msgid "Access denied"
 msgstr ""
 
-#: config/theme.ini:161
+#: config/theme.ini:162
 msgid "Access notice on record pages"
 msgstr ""
 
@@ -161,15 +161,15 @@ msgstr ""
 msgid "Africa's foremost music archive"
 msgstr ""
 
-#: helper/LinkedConnections.php:179
+#: helper/LinkedConnections.php:155
 msgid "All"
 msgstr ""
 
-#: helper/LinkedConnections.php:213
+#: helper/LinkedConnections.php:189
 msgid "All kinds"
 msgstr ""
 
-#: helper/LinkedConnections.php:179
+#: helper/LinkedConnections.php:155
 msgid "All relationships"
 msgstr ""
 
@@ -197,15 +197,15 @@ msgstr ""
 msgid "Available languages"
 msgstr ""
 
-#: view/layout/layout.phtml:241
+#: view/layout/layout.phtml:243
 msgid "Back to top"
 msgstr ""
 
-#: config/theme.ini:341
+#: config/theme.ini:342
 msgid "Banner search placeholder"
 msgstr ""
 
-#: view/common/breadcrumb.phtml:49
+#: view/common/breadcrumb.phtml:54
 msgid "Breadcrumb"
 msgstr ""
 
@@ -241,7 +241,7 @@ msgstr ""
 msgid "Browser storage is unavailable. This list will last for this page only. Export it to keep a copy."
 msgstr ""
 
-#: view/common/resource-values.phtml:201
+#: view/common/resource-values.phtml:203
 msgid "by %s"
 msgstr ""
 
@@ -303,13 +303,13 @@ msgstr ""
 msgid "Continue to %s."
 msgstr ""
 
-#: view/common/record-apparatus-rows.phtml:57
+#: view/common/record-apparatus-rows.phtml:59
 #: view/common/record-apparatus.phtml:101
 #: view/common/record-apparatus.phtml:95
 msgid "Copied"
 msgstr ""
 
-#: view/common/record-apparatus-rows.phtml:58
+#: view/common/record-apparatus-rows.phtml:60
 msgid "Copy"
 msgstr ""
 
@@ -329,14 +329,6 @@ msgstr ""
 
 #: helper/BrowseSort.php:119
 msgid "Date added"
-msgstr ""
-
-#: view/common/numeric-timestamp.phtml:19
-msgid "Day"
-msgstr ""
-
-#: view/common/numeric-duration.phtml:19
-msgid "Days"
 msgstr ""
 
 #: helper/BrowseSort.php:76
@@ -460,23 +452,15 @@ msgstr ""
 msgid "Grid"
 msgstr ""
 
-#: view/common/breadcrumb.phtml:52
+#: view/common/breadcrumb.phtml:57
 msgid "Home"
-msgstr ""
-
-#: view/common/numeric-timestamp.phtml:25
-msgid "Hour"
-msgstr ""
-
-#: view/common/numeric-duration.phtml:25
-msgid "Hours"
 msgstr ""
 
 #: config/amira-pages.php:37
 msgid "How to reach the material, and how to reuse what AMIRA publishes."
 msgstr ""
 
-#: config/theme.ini:186
+#: config/theme.ini:187
 msgid "Id of the Person item named under “Who to ask” on those cards, linked to their record and staff page. Empty: the address above answers."
 msgstr ""
 
@@ -500,12 +484,6 @@ msgstr ""
 msgid "Institutions & bodies"
 msgstr ""
 
-#: view/common/numeric-duration.phtml:7
-#: view/common/numeric-integer.phtml:7
-#: view/common/numeric-timestamp.phtml:7
-msgid "Invalid value: %s"
-msgstr ""
-
 #: view/common/record-notice.phtml:51
 msgid "It comes from %1$s and describes material kept elsewhere: %2$s holds only this description and cannot supply the material itself."
 msgstr ""
@@ -526,7 +504,7 @@ msgstr ""
 msgid "Item set"
 msgstr ""
 
-#: view/common/block-layout/item-with-metadata.phtml:62
+#: view/common/block-layout/item-with-metadata.phtml:61
 #: view/common/linked-resources.phtml:29
 #: view/omeka/site/index/search.phtml:19
 #: view/omeka/site/item-set/browse.phtml:14
@@ -601,22 +579,22 @@ msgstr ""
 msgid "Locations"
 msgstr ""
 
-#: view/common/resource-values.phtml:200
+#: view/common/resource-values.phtml:202
 msgid "Machine-generated"
 msgstr ""
 
 #: helper/ResourceTags.php:27
 #: view/common/linked-resources.phtml:30
-#: view/common/resource-page-block-layout/media-list.phtml:8
+#: view/common/resource-page-block-layout/media-list.phtml:9
 #: view/omeka/site/index/search.phtml:20
 msgid "Media"
 msgstr ""
 
-#: view/common/resource-page-block-layout/mirador.phtml:30
+#: view/common/resource-page-block-layout/mirador.phtml:21
 msgid "Media is unavailable."
 msgstr ""
 
-#: view/common/resource-page-block-layout/mirador.phtml:58
+#: view/common/resource-page-block-layout/mirador.phtml:49
 msgid "Media records"
 msgstr ""
 
@@ -624,31 +602,15 @@ msgstr ""
 msgid "Media: %s"
 msgstr ""
 
-#: view/common/numeric-timestamp.phtml:28
-msgid "Minute"
-msgstr ""
-
-#: view/common/numeric-duration.phtml:28
-msgid "Minutes"
-msgstr ""
-
 #: view/common/menu-drawer.phtml:7
 msgid "Mobile navigation"
-msgstr ""
-
-#: view/common/numeric-timestamp.phtml:16
-msgid "Month"
-msgstr ""
-
-#: view/common/numeric-duration.phtml:16
-msgid "Months"
 msgstr ""
 
 #: view/common/record-access.phtml:176
 msgid "More about access"
 msgstr ""
 
-#: config/theme.ini:142
+#: config/theme.ini:143
 msgid "Name of the team or office answering the fallback email above (e.g. “the ICDL team”). Leave blank to name the Digital Research Environment (DRE)."
 msgstr ""
 
@@ -694,7 +656,7 @@ msgstr ""
 msgid "No saved records yet."
 msgstr ""
 
-#: view/common/resource-values.phtml:181
+#: view/common/resource-values.phtml:183
 msgid "no. %s"
 msgstr ""
 
@@ -714,11 +676,7 @@ msgstr ""
 msgid "of %s"
 msgstr ""
 
-#: view/common/numeric-timestamp.phtml:34
-msgid "Offset"
-msgstr ""
-
-#: config/theme.ini:176
+#: config/theme.ini:177
 msgid "On records that link to no project but carry an access statement (dcterms:accessRights), show “Access to this material” with the online copies, the statement and the contact below. For a catalogue of works the site does not publish, such as the ICDL bibliography. Leave off on AMIRA."
 msgstr ""
 
@@ -730,7 +688,7 @@ msgstr ""
 msgid "Online copy"
 msgstr ""
 
-#: view/common/resource-page-block-layout/mirador.phtml:32
+#: view/common/resource-page-block-layout/mirador.phtml:23
 msgid "Open media record"
 msgstr ""
 
@@ -814,7 +772,7 @@ msgstr ""
 msgid "Permanent link"
 msgstr ""
 
-#: config/theme.ini:343
+#: config/theme.ini:344
 msgid "Placeholder text inside the home masthead's search field on narrow screens. Leave blank for the default “Search records, people, places, subjects…”."
 msgstr ""
 
@@ -846,7 +804,7 @@ msgid_plural "principal investigators"
 msgstr[0] ""
 msgstr[1] ""
 
-#: view/common/resource-values.phtml:214
+#: view/common/resource-values.phtml:216
 #: view/common/value-annotation-resource-values.phtml:42
 msgid "Private"
 msgstr ""
@@ -965,7 +923,7 @@ msgstr ""
 msgid "Save record"
 msgstr ""
 
-#: view/common/shortlist-button.phtml:17
+#: view/common/shortlist-button.phtml:18
 msgid "Save record: %s"
 msgstr ""
 
@@ -1026,23 +984,15 @@ msgstr ""
 msgid "Search with filters"
 msgstr ""
 
-#: view/common/numeric-timestamp.phtml:31
-msgid "Second"
-msgstr ""
-
-#: view/common/numeric-duration.phtml:31
-msgid "Seconds"
-msgstr ""
-
-#: helper/LinkedConnections.php:222
+#: helper/LinkedConnections.php:198
 msgid "Selected kind of record"
 msgstr ""
 
-#: helper/LinkedConnections.php:194
+#: helper/LinkedConnections.php:170
 msgid "Selected relationship"
 msgstr ""
 
-#: config/theme.ini:367
+#: config/theme.ini:368
 msgid "Show institutional marks"
 msgstr ""
 
@@ -1050,7 +1000,7 @@ msgstr ""
 msgid "Show submenu for “%s”"
 msgstr ""
 
-#: config/theme.ini:369
+#: config/theme.ini:370
 msgid "Show the University of Bayreuth and Africa Multiple marks in the footer. Untick for partner sites that should not carry those marks."
 msgstr ""
 
@@ -1062,7 +1012,7 @@ msgstr ""
 msgid "Showing %1$s–%2$s of %3$s matching records"
 msgstr ""
 
-#: config/theme.ini:163
+#: config/theme.ini:164
 msgid "Shown as an Access row in “Cite this record” on every record page of this site, e.g. “This media content is not freely available. Please contact us to request access.” Leave empty to show nothing."
 msgstr ""
 
@@ -1070,7 +1020,7 @@ msgstr ""
 msgid "Site pages"
 msgstr ""
 
-#: view/layout/layout.phtml:220
+#: view/layout/layout.phtml:222
 msgid "Skip to main content"
 msgstr ""
 
@@ -1173,7 +1123,7 @@ msgstr ""
 msgid "The site could not complete this request. Please try again in a moment; if it keeps happening, let us know which page you were on."
 msgstr ""
 
-#: view/common/resource-page-block-layout/mirador.phtml:45
+#: view/common/resource-page-block-layout/mirador.phtml:36
 msgid "The viewer is unavailable. Please try reloading the page."
 msgstr ""
 
@@ -1195,11 +1145,6 @@ msgstr ""
 
 #: helper/RecordApparatus.php:83
 msgid "This record"
-msgstr ""
-
-#: view/common/numeric-duration.phtml:22
-#: view/common/numeric-timestamp.phtml:22
-msgid "Time"
 msgstr ""
 
 #: view/common/linked-resources.phtml:154
@@ -1226,7 +1171,7 @@ msgstr ""
 msgid "Try again"
 msgstr ""
 
-#: helper/LinkedConnections.php:220
+#: helper/LinkedConnections.php:196
 msgid "Unclassified"
 msgstr ""
 
@@ -1238,25 +1183,9 @@ msgstr ""
 msgid "University of Bayreuth"
 msgstr ""
 
-#: view/common/numeric-integer.phtml:11
-msgid "Value"
-msgstr ""
-
 #: view/common/value-annotation.phtml:11
 #: view/common/value-annotation.phtml:16
 msgid "Value Annotations"
-msgstr ""
-
-#: view/common/numeric-timestamp.phtml:8
-msgid "Value must be a datetime"
-msgstr ""
-
-#: view/common/numeric-duration.phtml:8
-msgid "Value must be a duration"
-msgstr ""
-
-#: view/common/numeric-integer.phtml:8
-msgid "Value must be an integer"
 msgstr ""
 
 #: config/amira-pages.php:63
@@ -1291,7 +1220,7 @@ msgstr ""
 msgid "Who to ask"
 msgstr ""
 
-#: view/common/resource-values.phtml:193
+#: view/common/resource-values.phtml:195
 msgid "Wikidata entity"
 msgstr ""
 
@@ -1309,14 +1238,6 @@ msgstr ""
 
 #: config/amira-pages.php:56
 msgid "Writers in residence"
-msgstr ""
-
-#: view/common/numeric-timestamp.phtml:13
-msgid "Year"
-msgstr ""
-
-#: view/common/numeric-duration.phtml:13
-msgid "Years"
 msgstr ""
 
 #: helper/CollectionStats.php:119
