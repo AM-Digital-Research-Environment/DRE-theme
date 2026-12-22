@@ -23,6 +23,12 @@
     box-shadow: var(--shadow-lg);
     cursor: pointer;
 
+    // The AMIRA assistant's launcher has the same corner. Only once its script
+    // has loaded (:defined): when the assistant is unavailable it draws nothing.
+    body:has(amira-chat:defined) & {
+        bottom: calc(clamp(1rem, 3vw, 2rem) + var(--size-control-lg) + var(--space-3));
+    }
+
     // Hidden resting state.
     opacity: 0;
     visibility: hidden;

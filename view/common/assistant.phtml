@@ -1,0 +1,26 @@
+<?php
+/**
+ * AMIRA assistant: the chat button of a separate service.
+ *
+ * The web server passes /chat/ to it, at the root of the host whatever the
+ * site's own path. The element draws nothing until its script has loaded, so
+ * while the service is unavailable the page is what it was without it.
+ *
+ * "signed_in" decides who sees the button, not who can use /chat/: that is the
+ * web server's job.
+ */
+$audience = $this->themeSetting('amira_assistant') ?? 'disabled';
+if (!in_array($audience, ['signed_in', 'everyone'], true)) return;
+if ($audience === 'signed_in') {
+    // Core's identity() helper: the signed-in user, or null. This runs on every
+    // page, so a failure hides the button instead of breaking the page.
+    try {
+        $signedIn = $this->getHelperPluginManager()->has('identity') && $this->identity();
+    } catch (\Throwable $e) {
+        $signedIn = false;
+    }
+    if (!$signedIn) return;
+}
+?>
+<script type="module" src="/chat/widget.js"></script>
+<amira-chat></amira-chat>
