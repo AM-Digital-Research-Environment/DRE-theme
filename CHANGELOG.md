@@ -33,6 +33,7 @@ to create.
 - **High contrast (forced colours).** The menu button's bars, the current menu entry and the active linked-records filter could not be made out in Windows high contrast. They now use the system's own colours.
 - **Sorting on a phone.** The two sort lists were too narrow to read what was chosen. They now have room for it, with the button below them.
 - **Number, date and duration fields** follow the installed Numeric Data Types module again. The theme's older copies of its three templates turned away the decimals that version 1.14 and later accept, and are removed.
+- **Contact bar.** Placing contact details above the header without entering any no longer leaves an empty strip there.
 
 ## [2.67.1] - 2026-12-22
 

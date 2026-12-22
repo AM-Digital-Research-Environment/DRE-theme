@@ -2,14 +2,16 @@
     // The quiet top utility bar previously always carried an "Advanced search"
     // link; that has moved into the header's Typesense search. The bar now exists
     // only to show contact info, so render it only when contact info is enabled
-    // for the top header (otherwise it would be an empty sunken strip).
+    // for the top header and there is some (otherwise it would be an empty
+    // sunken strip).
     $contactInfoPosition = $this->themeSetting('contact_info_position');
-    $showTopBar = is_array($contactInfoPosition) && in_array('top_header', $contactInfoPosition);
+    $contactInfoPhone = trim((string) $this->themeSetting('contact_info_phone'));
+    $contactInfoEmail = trim((string) $this->themeSetting('contact_info_email'));
+    $contactInfoLocation = trim((string) $this->themeSetting('contact_info_location'));
+    $showTopBar = is_array($contactInfoPosition) && in_array('top_header', $contactInfoPosition)
+        && $contactInfoPhone . $contactInfoEmail . $contactInfoLocation !== '';
 
     if ($showTopBar) :
-        $contactInfoPhone = $this->themeSetting('contact_info_phone') ?? '';
-        $contactInfoEmail = $this->themeSetting('contact_info_email') ?? '';
-        $contactInfoLocation = $this->themeSetting('contact_info_location') ?? '';
         $contactInfoLocationLink = $this->themeSetting('contact_info_location_link') ?? '';
 ?>
 

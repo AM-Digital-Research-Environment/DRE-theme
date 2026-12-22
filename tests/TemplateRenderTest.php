@@ -118,6 +118,17 @@ try {
 dre_check($failures, $checks, 'a faulty footer-credit translation falls back to the English credit', $faultyFormatSurvives);
 $view->translations = [];
 
+// --- The contact bar above the header ----------------------------------------
+$view = new ThemeTestView();
+$view->themeSettings = ['contact_info_position' => ['top_header'], 'contact_info_location_link' => 'https://maps.example/', 'contact_info_phone' => ' '];
+dre_check($failures, $checks, 'the contact bar without a detail to show does not render', trim($view->render('common/top-header')) === '');
+$view->themeSettings['contact_info_email'] = 'dre@example.test';
+$x = dre_doc($view->render('common/top-header'));
+dre_check($failures, $checks, 'with one detail it shows that one',
+    $x->query('//*[contains(@class,"contact_info ")]')->length === 1 && $x->query('//a[@href="mailto:dre@example.test"]')->length === 1);
+$view->themeSettings['contact_info_position'] = ['footer'];
+dre_check($failures, $checks, 'placed in the footer, it leaves the header alone', trim($view->render('common/top-header')) === '');
+
 // --- Page-title block ---------------------------------------------------------
 $view = new ThemeTestView();
 $view->callbacks['IsHomePage'] = fn() => false;
