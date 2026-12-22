@@ -155,8 +155,9 @@ DRE SEO and DRE Linked Data for `npm run check:contract`.
 
 PHP tests cover rendered block/citation output, every page template the
 theme overrides (`tests/TemplateRenderTest.php` renders item and item-set
-browse, the item-set and media pages, the hierarchy page, the footer and the
-contact bar), bounded endpoint queries,
+browse, the item-set, media and site-page list pages, the hierarchy page, the
+footer and the contact bar; `tests/IntegrationShapesTest.php` the item page and
+its linked resources; `tests/TemplateFixesTest.php` the two search pages), bounded endpoint queries,
 manifest failures, hierarchy batching, cycles and private sets, site-scoped
 statistics and outages, brand contrast, compound relationship selections and
 optional viewer fallbacks. JavaScript tests cover history/pager

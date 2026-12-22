@@ -12,7 +12,8 @@
  * PHP-rendered theme chrome, with the theme's real stylesheet and scripts, and
  * stubs each module's network. It needs the siblings checked out next to this
  * repository and built (`npm run build` in each); without them every test here
- * is skipped with the command that would enable it.
+ * is skipped with the command that would enable it; or fails, where they must be
+ * there (DRE_REQUIRE_MODULES, set by CI's module-integration job).
  */
 import {test, expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
@@ -62,6 +63,13 @@ function themedPage(main, title, head, bodyEnd = '', base = chrome) {
             + head + IMPORT_MAP_PROBE + '</head>')
         + `<main id="content" class="container">${main}</main>${bodyEnd}`
         + chrome.slice(end);
+}
+
+/** Skip where a sibling's bundle is absent, unless this run exists to test it. */
+function needs(bundle, how) {
+    const missing = !existsSync(bundle);
+    if (missing && process.env.DRE_REQUIRE_MODULES) throw new Error(`DRE_REQUIRE_MODULES is set, but this ${how}`);
+    test.skip(missing, how);
 }
 
 /** Serve a file from a sibling repository's asset directory. */
@@ -161,7 +169,7 @@ async function seriousViolations(page) {
 }
 
 test.describe('DRE Search inside the theme', () => {
-    test.skip(!existsSync(SEARCH_BUNDLE), `needs ${SEARCH} built: cd ${SEARCH} && npm ci && npm run build`);
+    needs(SEARCH_BUNDLE, `needs ${SEARCH} built: cd ${SEARCH} && npm ci && npm run build`);
 
     for (const width of [320, 390, 1280]) {
         test(`a titled block sits in the theme's outline and never scrolls sideways at ${width}`, async ({page}) => {
@@ -306,7 +314,7 @@ const box = locator => locator.evaluate(el => {
 const near = (actual, expected, label) => expect(Math.abs(actual - expected), `${label}: ${actual} vs ${expected}`).toBeLessThanOrEqual(1);
 
 test.describe('DRE Search\'s header bar inside the theme', () => {
-    test.skip(!existsSync(SEARCH_BUNDLE), `needs ${SEARCH} built: cd ${SEARCH} && npm ci && npm run build`);
+    needs(SEARCH_BUNDLE, `needs ${SEARCH} built: cd ${SEARCH} && npm ci && npm run build`);
 
     // The theme sets only the module's custom properties, so this measures what
     // they alone produce with the sibling build (DRE Search 1.36.0 or later).
@@ -408,7 +416,7 @@ const chartColours = page => page.evaluate(() => [...document.querySelectorAll('
     .map(el => JSON.stringify(window.echarts.getInstanceByDom(el).getOption().textStyle ?? null)).join('|'));
 
 test.describe('DRE Visualizations inside the theme', () => {
-    test.skip(!existsSync(VIZ_BUNDLE), 'needs ../DREVisualizations checked out next to this repository (its bundles are committed)');
+    needs(VIZ_BUNDLE, 'needs ../DREVisualizations checked out next to this repository (its bundles are committed)');
 
     for (const width of [320, 1280]) {
         test(`a dashboard keeps the page outline and never scrolls sideways at ${width}`, async ({page}) => {

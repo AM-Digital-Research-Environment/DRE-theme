@@ -132,6 +132,11 @@ dre_check($failures, $checks, 'an unknown relationship or kind in the URL stays 
     $xp->query('//a[@aria-current="true"][contains(.,"Selected relationship")]')->length === 1
     && $xp->query('//a[@aria-current="true"][contains(.,"Selected kind of record")]')->length === 1
     && $xp->query('//p[contains(@class,"connections__empty")]//a[.="Clear filters"]')->length === 1);
+$v->callbacks['ConnectionPage'] = fn() => ['page' => 2, 'totalCount' => 3] + $data;
+$html = $v->render('omeka/site/index/linked-resources', ['resource' => $a]);
+dre_check($failures, $checks, 'a middle page links both ways, neither followed by crawlers',
+    preg_match_all('/<a data-connection-page rel="nofollow" href="[^"]*lr_page=3/', $html) === 1
+    && preg_match_all('/<a data-connection-page rel="nofollow"/', $html) === 2);
 $v->callbacks['ConnectionPage'] = fn() => ['totalCount' => 1, 'setTotal' => 1, 'perPage' => 25, 'resourceProperty' => 'items:', 'connectionSearch' => '',
     'resourceClasses' => [['id' => 5, 'label' => 'person', 'count' => 1]], 'resourcePropertiesAll' => ['items' => [$data['resourcePropertiesAll']['items'][0]], 'media' => []]] + $data;
 $html = $v->render('omeka/site/index/linked-resources', ['resource' => $a]);

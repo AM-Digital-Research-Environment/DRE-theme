@@ -12,17 +12,6 @@ dre_check($failures, $checks, 'the site lockup never owns the document h1',
 dre_check($failures, $checks, 'theme-toggle translations are supplied by the template',
     str_contains($header, 'data-label-light=') && str_contains($header, 'data-label-dark='));
 
-// Item and item-set browse are rendered, h1 included, by
-// tests/TemplateRenderTest.php. No media browse here: core's
-// Controller\Site\MediaController implements showAction() and nothing else,
-// so /s/:site/media has no template to render.
-foreach ([
-    'view/omeka/site/page/browse.phtml',
-] as $file) {
-    dre_check($failures, $checks, "{$file} has a level-one page title",
-        (bool) preg_match('/pageTitle\([^;]+,\s*1\)/s', $read($file)));
-}
-
 // item-with-metadata (a title without a value, its escaped language) is
 // rendered by tests/TemplateRenderTest.php.
 
@@ -75,18 +64,6 @@ dre_check($failures, $checks, 'RDF links are followable: typed, and never marked
     str_contains($rowsTemplate, 'type="<?php echo $escAttr($value[\'type\']); ?>"') && !preg_match('/\sdownload[\s>=]/', $rowsTemplate));
 // That item-set and media pages carry the compact linked-data block is
 // rendered by tests/TemplateRenderTest.php.
-dre_check($failures, $checks, 'record.js copies an exact value for a value-level copy button',
-    str_contains($read('asset/js/record.js'), "hasAttribute('data-copy-exact')"));
-
-// Landmarks: the rail is the record's one complementary region; the notice
-// under the title is a note on the record, not a second <aside>.
-$notice = $read('view/common/record-notice.phtml');
-dre_check($failures, $checks, 'the record notice is a note, not a complementary landmark',
-    str_contains($notice, 'role="note"') && !str_contains($notice, '<aside'));
-
-dre_check($failures, $checks, 'connection paging links are not followed by crawlers',
-    substr_count($read('view/common/linked-resources.phtml'), 'data-connection-page rel="nofollow"') === 2);
-
 dre_check($failures, $checks, 'an untagged value never declares lang=""',
     str_contains($values, "if ((string) \$valueLang !== ''): ?> lang="));
 

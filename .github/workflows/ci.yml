@@ -199,6 +199,8 @@ jobs:
         run: npx playwright install-deps chromium
       - name: Theme + modules
         working-directory: DRE-theme
+        env:
+          DRE_REQUIRE_MODULES: '1' # a bundle that moved must fail here, not skip
         run: npx playwright test --config=playwright.local.config.mjs tests/local/modules.spec.mjs --project=chromium
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()

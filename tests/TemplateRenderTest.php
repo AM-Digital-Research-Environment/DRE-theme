@@ -118,6 +118,35 @@ try {
 dre_check($failures, $checks, 'a faulty footer-credit translation falls back to the English credit', $faultyFormatSurvives);
 $view->translations = [];
 
+// --- Resource tags ------------------------------------------------------------
+$view = new ThemeTestView();
+$tagged = new class('Tagged', 5) extends ThemeTestResource {
+    public function resourceClass() { return new class { public function id() { return 23; } }; }
+    public function displayResourceClassLabel() { return 'Person <1>'; }
+};
+dre_check($failures, $checks, 'no tags without the setting, or without a resource',
+    $view->ResourceTags($tagged) === '' && $view->ResourceTags(null) === '');
+$view->themeSettings['resource_tags'] = ['resource_type', 'resource_class'];
+$html = $view->ResourceTags($tagged);
+$x = dre_doc($html);
+dre_check($failures, $checks, 'the type and class tags carry their labels, escaped',
+    array_map(fn($tag) => $tag->textContent, iterator_to_array($x->query('//div[@class="resource-tag"]'))) === ['Item', 'Person <1>']);
+preg_match_all('/--tag-hue: (\d+)deg;/', $html, $hues);
+dre_check($failures, $checks, 'each tag has a hue of its own, within the circle, the same every time',
+    count(array_unique($hues[1])) === 2 && max($hues[1]) < 360 && $view->ResourceTags($tagged) === $html);
+$view->themeSettings['resource_tags'] = ['resource_class'];
+dre_check($failures, $checks, 'a record without a class gets no empty tag row', $view->ResourceTags(new ThemeTestResource()) === '');
+
+// --- Collecting form block ------------------------------------------------------
+$view = new ThemeTestView();
+$view->callbacks['form'] = fn($form) => '<form name="' . $form . '"></form>';
+$x = dre_doc($view->render('common/block-layout/collecting-block-one', ['cForm' => new class {
+    public function label() { return 'Share a <photo>'; }
+    public function getForm() { return 'collecting'; }
+}]));
+dre_check($failures, $checks, 'a Collecting form sits under its escaped name',
+    $x->query('//div[@class="collecting-block-form"]/h2')->item(0)?->textContent === 'Share a <photo>' && $x->query('//form[@name="collecting"]')->length === 1);
+
 // --- The contact bar above the header ----------------------------------------
 $view = new ThemeTestView();
 $view->themeSettings = ['contact_info_position' => ['top_header'], 'contact_info_location_link' => 'https://maps.example/', 'contact_info_phone' => ' '];
