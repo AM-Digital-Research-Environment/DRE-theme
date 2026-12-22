@@ -11,6 +11,8 @@ to create.
 
 ## [Unreleased]
 
+## [2.67.1] - 2026-12-22
+
 ### Fixed
 
 - **The home masthead of a translated site.** It counts the records of `amira`, for every site in its language group: the figures were counted on the translated site itself, and read zero while it was private. The rows link to the translated site's own pages.
@@ -1004,7 +1006,8 @@ were also checked in local compiled fixtures at mobile and desktop widths.
 Versions before 2.30.2 are documented in
 [GitHub Releases](https://github.com/AM-Digital-Research-Environment/DRE-theme/releases).
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.67.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.67.1...HEAD
+[2.67.1]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.67.0...v2.67.1
 [2.67.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.66.0...v2.67.0
 [2.66.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.65.0...v2.66.0
 [2.65.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.64.1...v2.65.0
