@@ -11,6 +11,8 @@ to create.
 
 ## [Unreleased]
 
+## [2.68.0] - 2026-12-22
+
 ### Added
 
 - **A place for the AMIRA assistant.** The new *AMIRA assistant* setting (General, off by default) shows its chat button to signed-in users or to everyone. The theme only loads the script the web server provides at `/chat/`; while that is unavailable, nothing appears. Where the button is present, *Back to top* sits above it.
@@ -1010,7 +1012,8 @@ were also checked in local compiled fixtures at mobile and desktop widths.
 Versions before 2.30.2 are documented in
 [GitHub Releases](https://github.com/AM-Digital-Research-Environment/DRE-theme/releases).
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.67.1...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.68.0...HEAD
+[2.68.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.67.1...v2.68.0
 [2.67.1]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.67.0...v2.67.1
 [2.67.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.66.0...v2.67.0
 [2.66.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.65.0...v2.66.0
