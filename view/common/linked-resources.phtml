@@ -206,7 +206,7 @@ $renderFilters = function (array $links, string $labelledBy) use ($escape, $esca
         </ul>
         <?php else: ?>
         <p class="connections__empty" data-lr-status>
-            <?php echo $escape($translate('No linked records match these filters.')); ?>
+            <span><?php echo $escape($translate('No linked records match these filters.')); ?></span>
             <?php if ($narrowed): ?>
             <a data-connection-link rel="nofollow" href="<?php echo $escapeAttr($clearUrl); ?>"><?php echo $escape($translate('Clear filters')); ?></a>
             <?php endif; ?>

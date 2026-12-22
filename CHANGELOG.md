@@ -28,6 +28,7 @@ to create.
 - **The print styles apply.** The stylesheet was linked for screens only, so a printed record or PDF kept the menu, buttons and dark colours. A record now prints as designed: linked records in full, browse cards one under the other, long abstracts across pages, and each outside address once.
 - **The menu on touch screens.** On a wide touch screen, a tap on a menu's arrow opened its panel and closed it again. In the phone menu, a tap between two links could slide the whole menu out of sight, and *All sections* put focus on the first entry instead of the one the reader came from.
 - **The header hides again after a click on one of its buttons.** Switching between light and dark kept it on screen for the rest of the page.
+- **Linked resources and screen readers.** After a filter, only the result is announced, not the *Clear filters* link beside it, and it no longer shows twice on the page. *Try again* keeps keyboard focus instead of dropping it to the top of the page.
 
 ## [2.67.1] - 2026-12-22
 

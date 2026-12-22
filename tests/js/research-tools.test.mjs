@@ -39,10 +39,17 @@ test('failed connections preserve results, provide a real continuation and retry
     assert.ok(w.document.querySelector('form'));
     assert.match(w.document.querySelector('[data-connection-continue]').href,/lr_page=2/);
     assert.equal(w.location.search,'?view=list');
-    fail=false;w.document.querySelector('[data-connection-retry]').click();await tick();
+    assert.equal(w.document.querySelector('[data-connection-status]').classList.contains('sr-only'),false,'a failure is shown to everyone');
+    // Try again is hidden while it works: focus goes back to it if that fails,
+    // and to the block once it loads.
+    const retry=w.document.querySelector('[data-connection-retry]');
+    retry.focus();retry.click();retry.blur();await tick();
+    assert.equal(w.document.activeElement,retry);
+    fail=false;retry.click();retry.blur();await tick();
     assert.match(w.document.body.textContent,/Recovered/);
+    assert.equal(w.document.activeElement.tagName,'SUMMARY');
     w.history.replaceState(null,'','?lr_q=Beta');w.dispatchEvent(new w.PopStateEvent('popstate'));await tick();
-    assert.equal(calls,3);w.close();
+    assert.equal(calls,4);w.close();
 });
 test('a connection block without its status line or recovery link still loads, and a loaded block never reads as failed', async () => {
     const d = dom(`<div data-connection-endpoint="/index/linked-resources/1" data-loading="Loading" data-failed="Failed">
@@ -86,7 +93,7 @@ test('whole-set filter links carry kind and sort, announce the result and keep f
         <ul class="lr-facets"><li><a data-connection-link href="${link}"${current ? ' aria-current="true"' : ''}>Person</a></li></ul>
         <form data-connection-form><input type="hidden" name="lr_property" value="items:7-0"><input name="lr_q" id="linked-resources-query" value="">
         <select name="lr_sort" id="linked-resources-sort"><option value="title" selected>A–Z</option></select><button>Apply</button></form>
-        ${current ? '<p data-lr-status>Showing 1–25 of 40 matching records <a data-connection-link href="?">Clear filters</a></p>' : ''}</details>`;
+        ${current ? '<p data-lr-status><span>Showing 1–25 of 40 matching records</span> <a data-connection-link href="?">Clear filters</a></p>' : ''}</details>`;
     const d = dom(`<div data-connection-endpoint="/index/linked-resources/1" data-loading="Loading" data-failed="Failed">
         <p data-connection-status role="status"></p>${block(false)}</div>`);
     const w = d.window, requests = [];
@@ -100,7 +107,9 @@ test('whole-set filter links carry kind and sort, announce the result and keep f
     assert.equal(new URL(w.location.href).searchParams.get('lr_class'), '5');
     assert.equal(new URL(w.location.href).searchParams.get('view'), 'list');
     assert.equal(w.document.activeElement.getAttribute('aria-current'), 'true');
-    assert.match(w.document.querySelector('[data-connection-status]').textContent, /^Showing 1–25 of 40 matching records Clear filters$/);
+    assert.match(w.document.querySelector('[data-connection-status]').textContent, /^Showing 1–25 of 40 matching records$/,
+        'the sentence, without the link beside it');
+    assert.ok(w.document.querySelector('[data-connection-status]').classList.contains('sr-only'), 'the block shows the same line itself');
     // The form leaves the default order and an empty search out of the address
     // and drops the kind it does not carry; focus returns to the same field.
     w.document.querySelector('#linked-resources-query').focus();

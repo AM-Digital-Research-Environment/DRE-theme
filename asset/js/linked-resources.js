@@ -43,10 +43,17 @@
         // has nowhere to show.
         const status = container.querySelector('[data-connection-status]');
         const recovery = container.querySelector('[data-connection-recovery]');
-        const say = (message) => {
-            if (status) status.textContent = message;
+        // `result`: the block says the same in its own status line, so this one
+        // is for screen readers only.
+        const say = (message, result = false) => {
+            if (!status) return;
+            status.classList.toggle('sr-only', result);
+            status.textContent = message;
         };
         say(container.dataset.loading);
+        // Try again is about to be hidden, which drops its focus to the page.
+        const fromRecovery = recovery?.contains(document.activeElement) ?? false;
+        const focusLost = () => fromRecovery && document.activeElement === document.body;
         if (recovery) recovery.hidden = true;
         container.setAttribute('aria-busy', 'true');
         try {
@@ -83,9 +90,10 @@
             try {
                 if (push && stateKey(new URL(location.href)) !== state.key) history.pushState(null, '', destination);
             } catch { /* see above */ }
-            const result = replacement.querySelector('[data-lr-status]') || replacement.querySelector('.resources-linked__summary');
-            say(result ? window.DREUtils.normaliseSpace(result.textContent) : '');
-            if (active) (sameControl || replacement.querySelector('summary'))?.focus();
+            // The sentence alone: its line also holds the Clear filters link.
+            const result = replacement.querySelector('[data-lr-status] > span') || replacement.querySelector('.resources-linked__summary');
+            say(result ? window.DREUtils.normaliseSpace(result.textContent) : '', true);
+            if (active || focusLost()) (sameControl || replacement.querySelector('summary'))?.focus();
         } catch (error) {
             if ((error.name === 'AbortError' && !state.timedOut) || requests.get(container) !== state) return;
             say(container.dataset.failed);
@@ -93,6 +101,7 @@
                 recovery.hidden = false;
                 const resume = recovery.querySelector('[data-connection-continue]');
                 if (resume) resume.href = destination.href;
+                if (focusLost()) recovery.querySelector('[data-connection-retry]')?.focus();
             }
         } finally {
             clearTimeout(timeout);
