@@ -181,6 +181,28 @@ try {
         !array_filter($view->inline->files, fn($file) => str_contains($file, 'shortlist.min.js'))
         && !str_contains($html, 'data-shortlist-dialog') && !str_contains($html, 'data-shortlist-open'));
 
+    $hasAssistant = fn(string $html): bool => str_contains($html, '<script type="module" src="/chat/widget.js"></script>')
+        && str_contains($html, '<amira-chat></amira-chat>');
+    $signedIn = ['identity' => fn() => new stdClass()];
+    $signedOut = ['identity' => fn() => null];
+    $address = 'https://theme.test/s/a/page/about';
+    [$html] = $render([], $address, [], $signedIn);
+    dre_check($failures, $checks, 'the assistant is off by default, signed in or not', !str_contains($html, 'amira-chat'));
+    [$html] = $render(['amira_assistant' => 'disabled'], $address, [], $signedIn);
+    dre_check($failures, $checks, 'assistant off: nothing of it renders', !str_contains($html, 'amira-chat'));
+    [$html] = $render(['amira_assistant' => 'on'], $address, [], $signedIn);
+    dre_check($failures, $checks, 'an unknown assistant value counts as off', !str_contains($html, 'amira-chat'));
+    [$html] = $render(['amira_assistant' => 'signed_in'], $address, [], $signedOut);
+    dre_check($failures, $checks, 'assistant for signed-in users: a visitor gets nothing', !str_contains($html, 'amira-chat'));
+    [$html] = $render(['amira_assistant' => 'signed_in'], $address, [], $signedIn);
+    dre_check($failures, $checks, 'assistant for signed-in users: a signed-in user gets it', $hasAssistant($html));
+    [$html] = $render(['amira_assistant' => 'signed_in']);
+    dre_check($failures, $checks, 'without an identity helper the assistant stays hidden and the page renders',
+        !str_contains($html, 'amira-chat') && str_contains($html, 'Page content'));
+    [$html] = $render(['amira_assistant' => 'everyone'], $address, [], $signedOut);
+    dre_check($failures, $checks, 'assistant for everyone: a visitor gets it, once',
+        $hasAssistant($html) && substr_count($html, '<amira-chat') === 1);
+
     [$html] = $render(['primary_color' => '#7A1F5C', 'masthead_brand' => 'quiet']);
     dre_check($failures, $checks, 'a valid custom brand seed is used', str_contains($html, '--primary-base: #7A1F5C;'));
     [$html] = $render(['primary_color' => "#7A1F5C\n"]);
