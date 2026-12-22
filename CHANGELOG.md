@@ -11,6 +11,8 @@ to create.
 
 ## [Unreleased]
 
+## [2.67.0] - 2026-12-22
+
 ### Added
 
 - **French interface.** On a site whose locale is `fr`, everything the theme prints is in French (`language/fr.po` and its compiled `fr.mo`, 309 strings; terms in `docs/GLOSSARY-FR.md`). `theme.ini` now declares `has_translations`, without which Omeka loads no theme catalogue.
@@ -997,7 +999,8 @@ were also checked in local compiled fixtures at mobile and desktop widths.
 Versions before 2.30.2 are documented in
 [GitHub Releases](https://github.com/AM-Digital-Research-Environment/DRE-theme/releases).
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.66.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.67.0...HEAD
+[2.67.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.66.0...v2.67.0
 [2.66.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.65.0...v2.66.0
 [2.65.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.64.1...v2.65.0
 [2.64.1]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.64.0...v2.64.1
