@@ -50,7 +50,8 @@ test('cards Masonry has placed print one under the other', async ({page}) => {
     });
     const cards = await page.locator('.resource-grid .resource').all();
     const boxes = await Promise.all(cards.map(box));
-    for (let i = 1; i < boxes.length; i++) expect(boxes[i].top).toBeGreaterThanOrEqual(boxes[i - 1].bottom);
+    // Half a pixel of grace: Firefox places the next card 0.00003px early.
+    for (let i = 1; i < boxes.length; i++) expect(boxes[i].top).toBeGreaterThan(boxes[i - 1].bottom - 0.5);
     expect((await box(page.locator('.resource-grid'))).height).toBeGreaterThan(120);
 });
 
