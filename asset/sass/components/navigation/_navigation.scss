@@ -71,6 +71,12 @@
             left: calc(50% - 17.5px);
             transform: rotate(0deg);
             transition: var(--transition-base);
+
+            // High contrast repaints every other colour as the button's own,
+            // which left a blank square; a system colour is kept.
+            @media (forced-colors: active) {
+                background: ButtonText;
+            }
         }
 
         span:nth-child(2) {
@@ -137,6 +143,13 @@
             &.open > a {
                 color: var(--primary-text);
                 box-shadow: inset 0 -2px 0 0 var(--primary);
+
+                // High contrast drops shadows.
+                @media (forced-colors: active) {
+                    text-decoration: underline;
+                    text-decoration-thickness: 2px;
+                    text-underline-offset: 0.35em;
+                }
             }
 
             // Hover / keyboard focus anywhere in the item: a quiet colour shift.

@@ -30,6 +30,7 @@ to create.
 - **The header hides again after a click on one of its buttons.** Switching between light and dark kept it on screen for the rest of the page.
 - **Linked resources and screen readers.** After a filter, only the result is announced, not the *Clear filters* link beside it, and it no longer shows twice on the page. *Try again* keeps keyboard focus instead of dropping it to the top of the page.
 - **The research shortlist keeps the citation style you chose.** Opening a saved record again replaced its citation with the page's default style.
+- **High contrast (forced colours).** The menu button's bars, the current menu entry and the active linked-records filter could not be made out in Windows high contrast. They now use the system's own colours.
 
 ## [2.67.1] - 2026-12-22
 

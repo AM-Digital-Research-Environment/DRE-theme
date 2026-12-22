@@ -105,6 +105,21 @@ test('complete chrome passes accessibility checks at enlarged text and forced co
     const results = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
     expect(results.violations).toEqual([]);
 });
+test('in forced colours the menu button keeps its bars, and the current section is marked', async ({page}) => {
+    await page.emulateMedia({forcedColors: 'active', reducedMotion: 'reduce'});
+    await fixture(page, 390);
+    const toggle = page.locator('.main-navigation__toggle');
+    await expect(toggle).toBeVisible();
+    const colours = await toggle.evaluate(button => [button, ...button.querySelectorAll('span:not(.sr-only)')]
+        .map(node => getComputedStyle(node).backgroundColor));
+    expect(colours).toHaveLength(4);
+    for (const bar of colours.slice(1)) expect(bar).not.toBe(colours[0]);
+
+    await page.setViewportSize({width: 1280, height: 850});
+    const item = page.locator('.main-navigation .navigation > li').first();
+    await item.evaluate(node => node.classList.add('active'));
+    await expect(item.locator(':scope > a')).toHaveCSS('text-decoration-line', 'underline');
+});
 test('shortlist saves, survives reload, clears with undo and exports', async ({page}) => {
     await fixture(page,1280);
     await page.addScriptTag({path: themeScript('shortlist')});

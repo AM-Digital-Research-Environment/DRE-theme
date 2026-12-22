@@ -208,3 +208,21 @@ test('controls that need JavaScript are hidden without it and shown with it', as
         await context.close();
     }
 });
+
+test('in forced colours the filter that is on differs from the others, and keeps a focus outline', async ({page}) => {
+    await page.emulateMedia({forcedColors: 'active', reducedMotion: 'reduce'});
+    await routeFixture(page, html);
+    await page.goto('https://theme.test/');
+    const [active, other] = ['.lr-facet.is-active', 'a.lr-facet:not(.is-active)'].map(selector => page.locator(selector).first());
+    const background = locator => locator.evaluate(node => getComputedStyle(node).backgroundColor);
+    expect(await background(active)).not.toBe(await background(other));
+    await page.keyboard.press('Tab');
+    await active.focus();
+    const outline = await active.evaluate(node => {
+        const {outlineStyle, outlineColor, backgroundColor} = getComputedStyle(node);
+        return {outlineStyle, outlineColor, backgroundColor};
+    });
+    expect(outline.outlineStyle).toBe('solid');
+    expect(outline.outlineColor).not.toBe('rgba(0, 0, 0, 0)');
+    expect(outline.outlineColor).not.toBe(outline.backgroundColor);
+});
