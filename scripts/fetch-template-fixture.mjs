@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
  * Refresh the resource-template fixtures in tests/fixtures/ from the live AMIRA
- * API: research-items-template.json (template 10) and
- * cluster-chronicles-template.json (template 34, the writers-in-residence works).
+ * API: research-items-template.json (template 10), cluster-chronicles-template.json
+ * (template 34, the writers-in-residence works) and publication-template.json
+ * (template 14, the bibliography's book chapters).
  *
  *   node scripts/fetch-template-fixture.mjs      (also: npm run fixtures:refresh)
  *

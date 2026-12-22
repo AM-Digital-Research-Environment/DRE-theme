@@ -89,9 +89,4 @@
             font-size: $font__sm-size;
         }
     }
-
-    .permalink {
-        @include secondary-button;
-        padding: var(--space-3) var(--space-5);
-    }
 }

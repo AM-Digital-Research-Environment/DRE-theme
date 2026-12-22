@@ -379,9 +379,6 @@ msgstr "Collection"
 msgid "Item sets"
 msgstr "Collections"
 
-msgid "Item: %s"
-msgstr "Contenu : %s"
-
 msgid "Items"
 msgstr "Contenus"
 
@@ -438,9 +435,6 @@ msgstr "Le média est indisponible."
 
 msgid "Media records"
 msgstr "Notices de médias"
-
-msgid "Media: %s"
-msgstr "Média : %s"
 
 msgid "Mobile navigation"
 msgstr "Navigation mobile"

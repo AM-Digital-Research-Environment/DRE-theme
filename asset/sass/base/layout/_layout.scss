@@ -21,16 +21,3 @@ html, body {
         padding-bottom: var(--space-16);
     }
 }
-
-// Search results page — a content column beside the facet rail rather than a
-// container with 160px of asymmetric right padding hacked into it
-// (`padding: 3rem 10rem 4rem 4rem` inside a 1160px box). The measure comes from
-// the reading-measure family; the gutter and rail from the layout tokens.
-body.items.search #content {
-    max-width: var(--measure-wide);
-
-    @include bp-up($lg) {
-        padding-top: var(--space-12);
-        padding-bottom: var(--space-16);
-    }
-}

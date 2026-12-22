@@ -511,10 +511,6 @@ msgstr ""
 msgid "Item sets"
 msgstr ""
 
-#: view/common/block-layout/mapping-block-popup-content.phtml:14
-msgid "Item: %s"
-msgstr ""
-
 #: view/common/linked-resources.phtml:28
 #: view/hierarchy/site/index/hierarchy.phtml:80
 #: view/omeka/site/index/search.phtml:18
@@ -596,10 +592,6 @@ msgstr ""
 
 #: view/common/resource-page-block-layout/mirador.phtml:49
 msgid "Media records"
-msgstr ""
-
-#: view/common/block-layout/mapping-block-popup-content.phtml:19
-msgid "Media: %s"
 msgstr ""
 
 #: view/common/menu-drawer.phtml:7
