@@ -226,3 +226,28 @@ test('in forced colours the filter that is on differs from the others, and keeps
     expect(outline.outlineColor).not.toBe('rgba(0, 0, 0, 0)');
     expect(outline.outlineColor).not.toBe(outline.backgroundColor);
 });
+
+for (const width of [320, 375]) {
+    test(`the sort lists are wide enough to read at ${width}`, async ({page}) => {
+        await page.setViewportSize({width, height: 800});
+        await routeFixture(page, html);
+        await page.goto('https://theme.test/');
+        // Core's sort form (common/sort-selector), with the longest options offered.
+        await page.locator('.browse-controls').evaluate(controls => controls.insertAdjacentHTML('beforeend', `
+            <form class="sorting" method="get"><select aria-label="Sort by"><option>Date added</option></select>
+            <select aria-label="Sort order"><option>Descending</option></select><button>Sort</button></form>`));
+        for (const select of await page.locator('.sorting select').all()) {
+            const {room, text} = await select.evaluate(node => {
+                const style = getComputedStyle(node);
+                const context = document.createElement('canvas').getContext('2d');
+                context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+                return {
+                    room: node.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight),
+                    text: context.measureText(node.selectedOptions[0].text).width,
+                };
+            });
+            expect(room).toBeGreaterThanOrEqual(text);
+        }
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    });
+}

@@ -31,6 +31,7 @@ to create.
 - **Linked resources and screen readers.** After a filter, only the result is announced, not the *Clear filters* link beside it, and it no longer shows twice on the page. *Try again* keeps keyboard focus instead of dropping it to the top of the page.
 - **The research shortlist keeps the citation style you chose.** Opening a saved record again replaced its citation with the page's default style.
 - **High contrast (forced colours).** The menu button's bars, the current menu entry and the active linked-records filter could not be made out in Windows high contrast. They now use the system's own colours.
+- **Sorting on a phone.** The two sort lists were too narrow to read what was chosen. They now have room for it, with the button below them.
 
 ## [2.67.1] - 2026-12-22
 

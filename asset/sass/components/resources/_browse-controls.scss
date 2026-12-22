@@ -67,6 +67,17 @@
         button {
             padding: var(--space-3) var(--space-8);
         }
+
+        // Side by side on a phone, the two lists were too narrow to read what
+        // was chosen: they share a row where both fit "Descending" (9.5rem with
+        // the arrow), else stack, and the button takes the next.
+        @include bp-down($sm) {
+            flex-wrap: wrap;
+            width: 100%;
+
+            select { flex: 1 1 9.5rem; }
+            button { flex: 1 1 100%; }
+        }
     }
 
     .collection-search-container {
