@@ -112,15 +112,15 @@ msgstr ""
 msgid "Access and contact"
 msgstr ""
 
-#: config/theme.ini:174
+#: config/theme.ini:186
 msgid "Access card on records with an access statement"
 msgstr ""
 
-#: config/theme.ini:184
+#: config/theme.ini:196
 msgid "Access contact (person item id)"
 msgstr ""
 
-#: config/theme.ini:140
+#: config/theme.ini:152
 msgid "Access contact name"
 msgstr ""
 
@@ -129,7 +129,7 @@ msgstr ""
 msgid "Access denied"
 msgstr ""
 
-#: config/theme.ini:161
+#: config/theme.ini:173
 msgid "Access notice on record pages"
 msgstr ""
 
@@ -197,11 +197,11 @@ msgstr ""
 msgid "Available languages"
 msgstr ""
 
-#: view/layout/layout.phtml:241
+#: view/layout/layout.phtml:242
 msgid "Back to top"
 msgstr ""
 
-#: config/theme.ini:341
+#: config/theme.ini:353
 msgid "Banner search placeholder"
 msgstr ""
 
@@ -472,7 +472,7 @@ msgstr ""
 msgid "How to reach the material, and how to reuse what AMIRA publishes."
 msgstr ""
 
-#: config/theme.ini:186
+#: config/theme.ini:198
 msgid "Id of the Person item named under “Who to ask” on those cards, linked to their record and staff page. Empty: the address above answers."
 msgstr ""
 
@@ -644,7 +644,7 @@ msgstr ""
 msgid "More about access"
 msgstr ""
 
-#: config/theme.ini:142
+#: config/theme.ini:154
 msgid "Name of the team or office answering the fallback email above (e.g. “the ICDL team”). Leave blank to name the Digital Research Environment (DRE)."
 msgstr ""
 
@@ -714,7 +714,7 @@ msgstr ""
 msgid "Offset"
 msgstr ""
 
-#: config/theme.ini:176
+#: config/theme.ini:188
 msgid "On records that link to no project but carry an access statement (dcterms:accessRights), show “Access to this material” with the online copies, the statement and the contact below. For a catalogue of works the site does not publish, such as the ICDL bibliography. Leave off on AMIRA."
 msgstr ""
 
@@ -810,7 +810,7 @@ msgstr ""
 msgid "Permanent link"
 msgstr ""
 
-#: config/theme.ini:343
+#: config/theme.ini:355
 msgid "Placeholder text inside the home masthead's search field on narrow screens. Leave blank for the default “Search records, people, places, subjects…”."
 msgstr ""
 
@@ -1038,7 +1038,7 @@ msgstr ""
 msgid "Selected relationship"
 msgstr ""
 
-#: config/theme.ini:367
+#: config/theme.ini:379
 msgid "Show institutional marks"
 msgstr ""
 
@@ -1046,7 +1046,7 @@ msgstr ""
 msgid "Show submenu for “%s”"
 msgstr ""
 
-#: config/theme.ini:369
+#: config/theme.ini:381
 msgid "Show the University of Bayreuth and Africa Multiple marks in the footer. Untick for partner sites that should not carry those marks."
 msgstr ""
 
@@ -1058,7 +1058,7 @@ msgstr ""
 msgid "Showing %1$s–%2$s of %3$s matching records"
 msgstr ""
 
-#: config/theme.ini:163
+#: config/theme.ini:175
 msgid "Shown as an Access row in “Cite this record” on every record page of this site, e.g. “This media content is not freely available. Please contact us to request access.” Leave empty to show nothing."
 msgstr ""
 

@@ -11,6 +11,10 @@ to create.
 
 ## [Unreleased]
 
+### Added
+
+- **A place for the AMIRA assistant.** The new *AMIRA assistant* setting (General, off by default) shows its chat button to signed-in users or to everyone. The theme only loads the script the web server provides at `/chat/`; while that is unavailable, nothing appears. Where the button is present, *Back to top* sits above it.
+
 ## [2.67.1] - 2026-12-22
 
 ### Fixed
