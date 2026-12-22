@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
-import {amiraPagePath, amiraSlugs, parseAmiraPages, statPage} from '../../scripts/lib/amira-pages.mjs';
+import {AMIRA_BASE, amiraPagePath, amiraSlugs, parseAmiraPages, statPage} from '../../scripts/lib/amira-pages.mjs';
 import {surfaces} from '../browser/surfaces.mjs';
 
 const FILE = resolve(import.meta.dirname, '../../config/amira-pages.php');
@@ -38,7 +38,7 @@ test('a list the reader cannot find is an error, not an empty menu', () => {
 });
 
 test('paths are built only for pages the theme names', () => {
-    assert.equal(amiraPagePath('research-items'), '/s/amira/page/research-items');
+    assert.equal(amiraPagePath('research-items'), '/amira/page/research-items');
     assert.throws(() => amiraPagePath('no-such-page'), /no page no-such-page/);
     assert.throws(() => statPage('resourceTypes'), /resourceTypes/);
 });
@@ -46,7 +46,7 @@ test('paths are built only for pages the theme names', () => {
 test('every AMIRA page in the smoke inventory is one the theme names', () => {
     const slugs = amiraSlugs();
     for (const {id, path} of surfaces) {
-        const slug = path.match(/^\/s\/amira\/page\/([^/]+)$/)?.[1];
+        const slug = path.split(`${AMIRA_BASE}/page/`)[1];
         if (slug && slug !== 'home') assert.ok(slugs.has(slug), `${id}: ${path}`);
     }
 });

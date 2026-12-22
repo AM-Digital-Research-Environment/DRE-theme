@@ -72,8 +72,14 @@ export function statPage(metric) {
     return slug;
 }
 
-/** `/s/<site>/page/<slug>` for a slug the data file knows; throws for one it does not. */
-export function amiraPagePath(slug, site = 'amira') {
+/**
+ * Where production serves AMIRA. DRE Site URLs gives the site the address
+ * `/amira` and redirects Omeka's own `/s/amira` to it, so its pages link here.
+ */
+export const AMIRA_BASE = '/amira';
+
+/** `/amira/page/<slug>` for a slug the data file knows; throws for one it does not. */
+export function amiraPagePath(slug) {
     if (!amiraSlugs().has(slug)) throw new Error(`config/amira-pages.php has no page ${slug}`);
-    return `/s/${site}/page/${slug}`;
+    return `${AMIRA_BASE}/page/${slug}`;
 }

@@ -219,8 +219,8 @@ versions. The suite checks:
 - the legacy advanced-search redirect;
 - mobile drawer state and horizontal overflow;
 - lazy-loaded visualization canvases.
-- the canonical DRESearch surface at `/s/amira/dre-search`;
-- the Mirador workspace and digitized canvas at `/s/amira/item/32328`;
+- the canonical DRESearch surface at `/amira/dre-search`;
+- the Mirador workspace and digitized canvas at `/amira/item/32328`;
 - the research gateway's links to research sections, projects, and items;
 - duplicate IDs on those three integration routes.
 
@@ -257,7 +257,7 @@ job. The performance score (≥ 80), best practices (≥ 90), LCP and total
 blocking time only annotate, because they swing between runs on a shared runner
 and partly depend on nginx cache headers, which no repository here controls.
 Layout shift (CLS ≤ 0.1) annotates too. DRE Search's footer jump on
-`/s/amira/dre-search` is fixed in production (1.32.1). The desktop shift of
+`/amira/dre-search` is fixed in production (1.32.1). The desktop shift of
 about 0.157 that most nights reported on a different page each time, with
 `main#site-main` moving, was the header's brand lockup: the global
 `img { height: auto }` rule left its box 0×0 until the file arrived, so it

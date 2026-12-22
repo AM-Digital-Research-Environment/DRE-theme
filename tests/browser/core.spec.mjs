@@ -1,4 +1,5 @@
 import { test, expect, watchErrors } from './read-only-test.mjs';
+import { AMIRA_BASE } from '../../scripts/lib/amira-pages.mjs';
 import { getSurface, smokeSurfaces } from './surfaces.mjs';
 
 for (const surface of smokeSurfaces('core')) {
@@ -33,8 +34,8 @@ test('an API-resolved media page has one document heading and no runtime errors'
 });
 
 test('legacy advanced search redirects to DRE Search', async ({ page }) => {
-    await page.goto('/s/amira/item/search', { waitUntil: 'domcontentloaded' });
-    await expect(page).toHaveURL(/\/s\/amira\/dre-search\/?$/);
+    await page.goto(`${AMIRA_BASE}/item/search`, { waitUntil: 'domcontentloaded' });
+    await expect(page).toHaveURL(new RegExp(`${AMIRA_BASE}/dre-search/?$`));
 });
 
 test('mobile navigation remains accessible and within the viewport', async ({ page }) => {

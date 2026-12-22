@@ -41,7 +41,7 @@ providing a connected discovery layer and a consistent public interface.
 ## Operating Context
 
 - The public site is available at
-  <https://data.africamultiple.uni-bayreuth.de/s/amira/> and requires no user
+  <https://data.africamultiple.uni-bayreuth.de/amira/> and requires no user
   account for exploration.
 - The Omeka S theme owns global layout, typography, semantic tokens, navigation,
   record presentation, and shared browser utilities.

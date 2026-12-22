@@ -5,7 +5,7 @@
  * marks the deliberately small production-monitoring sample; the remaining
  * entries are available for focused audit runs and manual evidence gathering.
  */
-import { amiraPagePath } from '../../scripts/lib/amira-pages.mjs';
+import { AMIRA_BASE, amiraPagePath } from '../../scripts/lib/amira-pages.mjs';
 
 // AMIRA page paths come from config/amira-pages.php, the slugs the theme's
 // menu and banner link to, so the inventory cannot name a page the theme
@@ -19,7 +19,7 @@ export const surfaces = [
         id: 'home',
         label: 'Home and collection overview',
         group: 'core',
-        path: '/s/amira/page/home',
+        path: `${AMIRA_BASE}/page/home`,
         mode: 'stable',
         owners: ['DRE-theme', 'DRESearch', 'DRE-Visualizations'],
         selectors: ['h1', 'header', 'main', 'footer'],
@@ -58,7 +58,7 @@ export const surfaces = [
         id: 'item-browse',
         label: 'Item browse',
         group: 'core',
-        path: '/s/amira/item',
+        path: `${AMIRA_BASE}/item`,
         mode: 'stable',
         owners: ['DRE-theme'],
         selectors: ['h1', 'main'],
@@ -69,7 +69,7 @@ export const surfaces = [
         id: 'item-record',
         label: 'Canonical Mirador item record',
         group: 'core',
-        path: '/s/amira/item/32328',
+        path: `${AMIRA_BASE}/item/32328`,
         mode: 'stable-sample',
         owners: ['DRE-theme', 'DRE-Visualizations', 'Mirador'],
         selectors: ['h1', 'main', '.block-mirador', '[aria-label="Workspace"]'],
@@ -80,7 +80,7 @@ export const surfaces = [
         id: 'item-set-browse',
         label: 'Item-set browse',
         group: 'core',
-        path: '/s/amira/item-set',
+        path: `${AMIRA_BASE}/item-set`,
         mode: 'stable',
         owners: ['DRE-theme'],
         selectors: ['h1', 'main'],
@@ -91,7 +91,7 @@ export const surfaces = [
         id: 'media-record',
         label: 'API-resolved media record',
         group: 'core',
-        path: '/s/amira/media/{id}',
+        path: `${AMIRA_BASE}/media/{id}`,
         mode: 'api-resolved',
         resolve: { endpoint: '/api/media?per_page=1', idProperty: 'o:id' },
         owners: ['DRE-theme'],
@@ -105,7 +105,7 @@ export const surfaces = [
         id: 'federated-search',
         label: 'Federated DRE Search',
         group: 'search',
-        path: '/s/amira/dre-search',
+        path: `${AMIRA_BASE}/dre-search`,
         mode: 'stable',
         owners: ['DRESearch', 'DRE-theme'],
         selectors: ['h1', 'main', '.dre-search', '.dre-search__facets', '.dre-search__results'],

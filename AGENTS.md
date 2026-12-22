@@ -7,7 +7,7 @@ and [docs/TESTING.md](docs/TESTING.md) say the same things at more length.
 ## What this is
 
 The Omeka S theme (4.2.1 or later) of AMIRA, the Africa Multiple research-data platform
-(production: <https://data.africamultiple.uni-bayreuth.de/s/amira>, Omeka S 4.3.0, PHP 8.5).
+(production: <https://data.africamultiple.uni-bayreuth.de/amira>, Omeka S 4.3.0, PHP 8.5).
 PHP templates in `view/`, view helpers in `helper/`, Sass in `asset/sass/`
 compiled to the committed `asset/css/style.css`, vanilla JavaScript in
 `asset/js/`. It renders as one interface with two modules, DRE Search and DRE

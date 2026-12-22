@@ -1,5 +1,6 @@
 import { test as base, expect } from '@playwright/test';
 
+import { AMIRA_BASE } from '../../scripts/lib/amira-pages.mjs';
 import { productionRequestDecision } from './production-request-policy.mjs';
 
 /**
@@ -7,7 +8,7 @@ import { productionRequestDecision } from './production-request-policy.mjs';
  * storage and is served only through this site route; the old public
  * `/modules/DreVisualizations/asset/data/` tree is purged on upgrade.
  */
-export const SNAPSHOT_ROOT = '/s/amira/dre-data/';
+export const SNAPSHOT_ROOT = `${AMIRA_BASE}/dre-data/`;
 
 export function watchErrors(page) {
     const errors = [];
