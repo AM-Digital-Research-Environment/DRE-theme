@@ -32,6 +32,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+import { parsePo } from './lib/po.mjs';
 import { sibling } from './lib/siblings.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2)
@@ -218,6 +219,26 @@ const CHECKS = {
     if (texts.includes(null)) return;
     if (texts.some((t) => t !== texts[0])) {
       problems.push(`${c.files.map((f) => where(f.repo, f.file)).join(' and ')} are no longer byte-identical`);
+    }
+  },
+
+  // Omeka merges every catalogue into one text domain, and the last one loaded
+  // wins: two translations of one string make each page's wording depend on
+  // which modules are installed.
+  catalogues(c, problems) {
+    const text = need('theme', c.file, problems);
+    if (text === null) return;
+    const strings = (po) => new Map(parsePo(po).filter((e) => e.msgid && !e.fuzzy && e.msgstr.some(Boolean)).map((e) => [e.msgid, e.msgstr]));
+    const ours = strings(text);
+    for (const key of c.modules) {
+      const theirs = repo(key).found ? read(key, c.file) : null;
+      if (theirs === null) continue;
+      for (const [msgid, msgstr] of strings(theirs)) {
+        const own = ours.get(msgid);
+        if (own && own.join('\0') !== msgstr.join('\0')) {
+          problems.push(`${where(key, c.file)} translates "${msgid}" as "${msgstr[0]}", the theme as "${own[0]}" (docs/GLOSSARY-FR.md)`);
+        }
+      }
     }
   },
 

@@ -9,7 +9,15 @@
  * the value. So a translation must use the same placeholders as its msgid,
  * in any order: `%s … %d` may become `%2$d … %1$s`.
  *
- * Used by `npm run i18n:check` (scripts/extract-translations.mjs --check).
+ * And the other half of a translation: Omeka loads `<locale>.mo`, never the
+ * `.po`, and the release zip can only carry a committed one, so the compiled
+ * file is in the repository beside its source. compileMo() writes it (there is
+ * no msgfmt on the maintainers' machines) and checkCompiled() proves the pair
+ * still agree. A `.mo` left behind serves English for every reworded string
+ * without an error anywhere.
+ *
+ * Used by `npm run i18n:check` (scripts/extract-translations.mjs --check) and
+ * `npm run build:mo` (scripts/build-mo.mjs).
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -121,4 +129,141 @@ export function checkCatalogues(languageDir) {
     const problems = names.flatMap((name) =>
         placeholderMismatches(readFileSync(join(languageDir, name), 'utf8'), `language/${name}`));
     return { files: names.length, problems };
+}
+
+// --- Completeness and typography ------------------------------------------
+
+const show = (msgid) => JSON.stringify(msgid.length > 70 ? `${msgid.slice(0, 70)}…` : msgid);
+
+/**
+ * What a translation lacks against the template, as messages naming the file:
+ * an untranslated, fuzzy or missing string, one the source no longer has, or
+ * the wrong number of plural forms. Any of the first three prints English in
+ * the middle of a translated page.
+ */
+export function coverageProblems(potText, poText, file) {
+    const template = new Map(parsePo(potText).filter((e) => e.msgid).map((e) => [e.msgid, e]));
+    const entries = parsePo(poText);
+    const header = entries.find((e) => e.msgid === '');
+    const forms = Number(/nplurals\s*=\s*(\d+)/.exec(header?.msgstr[0] ?? '')?.[1] ?? 0);
+    const problems = [];
+    const seen = new Set();
+    for (const entry of entries) {
+        if (!entry.msgid) continue;
+        if (seen.has(entry.msgid)) problems.push(`${file}:${entry.line}  ${show(entry.msgid)} is translated twice`);
+        seen.add(entry.msgid);
+        const source = template.get(entry.msgid);
+        if (!source) {
+            problems.push(`${file}:${entry.line}  ${show(entry.msgid)} is no longer in template.pot`);
+            continue;
+        }
+        if (source.msgidPlural !== entry.msgidPlural) {
+            problems.push(`${file}:${entry.line}  ${show(entry.msgid)} has another plural than template.pot`);
+        }
+        const wanted = source.msgidPlural === undefined ? 1 : forms;
+        if (entry.fuzzy || entry.msgstr.length !== wanted || entry.msgstr.some((form) => !form)) {
+            problems.push(`${file}:${entry.line}  ${show(entry.msgid)} is not fully translated (${wanted} form(s) needed)`);
+        }
+    }
+    for (const msgid of template.keys()) {
+        if (!seen.has(msgid)) problems.push(`${file}  ${show(msgid)} is missing`);
+    }
+    return problems;
+}
+
+/**
+ * The plural rule of Omeka core's French catalogue. Omeka merges the theme's
+ * and every module's catalogue into core's, and Laminas throws when two of
+ * them declare a different number of plural forms: every French page fails.
+ */
+export const FRENCH_PLURALS = 'nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;';
+
+/**
+ * French-only rules: core's plural rule, and the no-break spaces that keep a
+ * line from starting with a punctuation mark. U+00A0 before `:` and inside
+ * `« »`, the narrow U+202F before `;`, `!`, `?` and `%`.
+ */
+export function frenchProblems(poText, file) {
+    const problems = [];
+    for (const entry of parsePo(poText)) {
+        if (entry.msgid === '') {
+            if (!entry.msgstr[0].includes(`Plural-Forms: ${FRENCH_PLURALS}\n`)) {
+                problems.push(`${file}:${entry.line}  Plural-Forms must be core's: ${FRENCH_PLURALS}`);
+            }
+            continue;
+        }
+        for (const text of entry.msgstr) {
+            const wrong = /[^\u00A0]:(?=\s|$)|«[^\u00A0]|[^\u00A0]»|[^\u202F][;!?](?=\s|$)|[ \u00A0]%(?=\s|$)|'/u.exec(text);
+            if (wrong) problems.push(`${file}:${entry.line}  spacing or a straight apostrophe at ${JSON.stringify(wrong[0])} in ${show(text)}`);
+        }
+    }
+    return problems;
+}
+
+// --- .mo files --------------------------------------------------------------
+//
+// Format: GNU gettext manual, "The Format of GNU MO Files". Little-endian,
+// revision 0, without the optional hash table. Ported from IwacVisualizations.
+
+const MO_MAGIC = 0x950412de;
+const MO_HEADER_BYTES = 28;
+
+/** What msgfmt would compile: `key → value`, untranslated and fuzzy entries left out. */
+function catalogueOf(poText) {
+    const catalogue = new Map();
+    for (const entry of parsePo(poText)) {
+        if (entry.msgctxt !== undefined) throw new Error(`msgctxt is not supported (line ${entry.line})`);
+        if (entry.msgid && (entry.fuzzy || !entry.msgstr.some(Boolean))) continue;
+        const key = entry.msgidPlural === undefined ? entry.msgid : `${entry.msgid}\0${entry.msgidPlural}`;
+        catalogue.set(key, entry.msgstr.join('\0'));
+    }
+    return catalogue;
+}
+
+/** The bytes of the `.mo` for one `.po` text. */
+export function compileMo(poText) {
+    // Sorted by UTF-8 bytes: readers binary-search the table.
+    const items = [...catalogueOf(poText)]
+        .map(([key, value]) => [Buffer.from(key, 'utf8'), Buffer.from(value, 'utf8')])
+        .sort((a, b) => Buffer.compare(a[0], b[0]));
+    const tableBytes = items.length * 8;
+    const head = Buffer.alloc(MO_HEADER_BYTES + tableBytes * 2);
+    [MO_MAGIC, 0, items.length, MO_HEADER_BYTES, MO_HEADER_BYTES + tableBytes, 0, 0]
+        .forEach((value, i) => head.writeUInt32LE(value, i * 4));
+    const strings = [];
+    let offset = head.length;
+    for (const column of [0, 1]) {
+        items.forEach((item, i) => {
+            const at = MO_HEADER_BYTES + column * tableBytes + i * 8;
+            head.writeUInt32LE(item[column].length, at);
+            head.writeUInt32LE(offset, at + 4);
+            strings.push(item[column], Buffer.from([0]));
+            offset += item[column].length + 1;
+        });
+    }
+    return Buffer.concat([head, ...strings]);
+}
+
+/** Whether `mo` is what `poText` compiles to. */
+export const isCompiled = (poText, mo) => mo !== null && compileMo(poText).equals(mo);
+
+/** Every check of the committed translations beyond placeholders. */
+export function checkTranslations(languageDir) {
+    const read = (name, encoding) => {
+        try { return readFileSync(join(languageDir, name), encoding); } catch (error) {
+            if (error.code === 'ENOENT') return null;
+            throw error;
+        }
+    };
+    const pot = (read('template.pot', 'utf8') ?? '').replace(/\r\n/g, '\n');
+    return readdirSync(languageDir).filter((name) => name.endsWith('.po')).sort().flatMap((name) => {
+        const file = `language/${name}`;
+        const po = read(name, 'utf8');
+        const problems = coverageProblems(pot, po, file);
+        if (/^fr\b/.test(name)) problems.push(...frenchProblems(po, file));
+        if (!isCompiled(po, read(name.replace(/\.po$/, '.mo'), null))) {
+            problems.push(`${file}  is newer than its compiled .mo: run npm run build:mo`);
+        }
+        return problems;
+    });
 }

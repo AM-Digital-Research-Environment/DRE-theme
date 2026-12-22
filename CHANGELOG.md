@@ -11,6 +11,16 @@ to create.
 
 ## [Unreleased]
 
+### Added
+
+- **French interface.** On a site whose locale is `fr`, everything the theme prints is in French (`language/fr.po` and its compiled `fr.mo`, 309 strings; terms in `docs/GLOSSARY-FR.md`). `theme.ini` now declares `has_translations`, without which Omeka loads no theme catalogue.
+- **A language switcher**, in the header from 768px and in the menu drawer below it. It offers the current page in the other languages of a site the Internationalisation module groups with others, and keeps the search and filters in the address. A page without a translation, and an error page, lead to the other site's home page. Without that module, or on a site with no translation, nothing is added to the page.
+
+### Changed
+
+- **A translation of AMIRA is AMIRA.** The menu copy, the masthead's linked counts, the *Research items* search links and the name in the access texts were tied to the slug `amira`. They now also apply to a site in its language group.
+- `npm run i18n:check` also fails on an untranslated or outdated string, a stale `.mo`, a plural rule other than core's, or French spacing errors; `npm run check:contract` fails when a module translates a shared string differently.
+
 ## [2.66.0] - 2026-12-21
 
 ### Fixed

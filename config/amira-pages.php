@@ -16,7 +16,8 @@
  * where they print it. A page missing here still renders, just without an
  * intro or description.
  *
- * Only the AMIRA site reads it (SiteChrome::PAGES_SITE_SLUG, `amira`). Any
+ * Only AMIRA reads it: the site `amira` and its translations
+ * (SiteChrome::describes()), whose pages keep the English slugs below. Any
  * other site on the theme, such as the ICDL bibliography, gets empty lists:
  * its menu is its own Omeka navigation without panel copy, and its masthead
  * counts are not linked, so a page of its own that shares a slug here (an

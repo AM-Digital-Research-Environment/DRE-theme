@@ -233,7 +233,7 @@ final class ProjectCollections extends AbstractHelper
             if (!$site || !method_exists($site, 'slug')) {
                 return true;
             }
-            return (string) $site->slug() === SiteChrome::PAGES_SITE_SLUG;
+            return SiteChrome::describes($site, $this->getView());
         } catch (\Throwable $e) {
             return true;
         }

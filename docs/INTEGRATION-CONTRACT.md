@@ -57,6 +57,9 @@ red run can also mean that a module changed first: fix whichever side drifted.
 | `dreBreadcrumb` | view helper | DRE SEO | `view/common/breadcrumb.phtml` | *Home › record* |
 | `dreLinkedData` | view helper | DRE Linked Data | `helper/RecordLinkedData.php`; DRE SEO | page URL as permanent link, no RDF or *Same as* rows |
 | `DRESearch\Search\CorpusCounts` | service | DRE Search | `helper/CollectionStats.php`; DRE Visualizations | counts from the Omeka API |
+| `languageList` | view helper | Internationalisation | `helper/SiteLanguages.php` | no language switcher |
+| `internationalisation_site_groups` | global setting | Internationalisation | `helper/SiteChrome.php` | only the site `amira` is AMIRA |
+| `language/fr.po` | shared strings | theme | every module's `language/fr.po` | — |
 | `/dre-search` | route, URL parameters | DRE Search | `helper/DreSearchUrl.php` | `/index/search?fulltext_search=` |
 | `research_items` | search profile | DRE Search | `helper/ProjectCollections.php` | (with Search installed) a search that fails |
 | `project_id_s` | search facet | DRE Search | `helper/ProjectCollections.php` | (with Search installed) a search that fails |
@@ -247,6 +250,43 @@ helper first.
   label and item-set title (slower, and a renamed template reads as 0, which it
   logs); a throw is reported through `IntegrationWarning`. Visualizations
   stores no corpus statistics.
+
+## Languages
+
+Each language is an Omeka site of its own, and Daniel Berthereau's
+[Internationalisation](https://gitlab.com/Daniel-KM/Omeka-S-module-Internationalisation)
+module pairs the sites and their pages. It is not one of the DRE modules, so
+the check reads only the theme's half.
+
+### `languageList`
+
+- **Provider:** Internationalisation, `View\Helper\LanguageList`.
+- **Signature:** `languageList(?string $type = null)`. The theme asks for
+  `site_groups` (slug => the slugs of its group, as a list or keyed by them),
+  `locale_sites` (slug => locale, public sites only for a visitor) and
+  `current_page` (`[['site' => …, 'url' => …], …]`).
+- **Consumer:** `helper/SiteLanguages.php`, for the switcher in the header and
+  the drawer (`common/language-switcher`, which also overrides the module's
+  own template). On an error page, or for a page without a translation, the
+  link is the other site's home page.
+- **Absent, throwing, or fewer than two sites:** nothing is printed.
+
+### `internationalisation_site_groups`
+
+- **Provider:** Internationalisation, a global setting with the groups above.
+- **Consumer:** `SiteChrome::describes($site, $view)`, the theme's one answer to
+  "is this AMIRA?": the site `amira`, or a site grouped with it. A module that
+  asks the same question applies the same rule and never names a translation's
+  slug. Without the module only `amira` is.
+
+### `language/fr.po`
+
+Omeka loads the theme's and every module's catalogue into one text domain, so a
+string two of them share has one translation, whichever loaded last. The check
+fails when a module's French differs from the theme's.
+[`GLOSSARY-FR.md`](GLOSSARY-FR.md) holds the terms. All catalogues must also
+declare core's plural rule: Laminas throws on a different number of forms, on
+every French page.
 
 ## DRE Search's routes, profiles and facets
 

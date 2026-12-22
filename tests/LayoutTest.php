@@ -10,6 +10,8 @@ require_once __DIR__ . '/bootstrap.php';
 require_once __DIR__ . '/support/ThemeView.php';
 require_once __DIR__ . '/support/Navigation.php';
 
+use OmekaTheme\Helper\SiteChrome;
+
 $failures = [];
 $checks = 0;
 
@@ -268,6 +270,17 @@ try {
     dre_check($failures, $checks, 'another site\'s menu shows its own pages without AMIRA\'s copy',
         str_contains($html, 'href="/s/icdl/page/about"') && str_contains($html, '>Research items<')
         && !str_contains($html, 'nav-panel__intro') && !str_contains($html, 'nav-panel__cell-desc'));
+    // A translation of AMIRA is AMIRA: the group decides, not the slug.
+    $french = $siteWithSlug('amira-fr', 4);
+    foreach (['a list' => ['amira', 'amira-fr'], 'an array keyed by slug' => ['amira' => ['x'], 'amira-fr' => ['x']]] as $shape => $group) {
+        $menu = new LayoutTestView();
+        $menu->settings['internationalisation_site_groups'] = ['amira' => $group, 'amira-fr' => $group];
+        dre_check($failures, $checks, "a site grouped with amira is AMIRA (group as {$shape})",
+            SiteChrome::describes($french, $menu) && !SiteChrome::describes($icdl, $menu));
+    }
+    dre_check($failures, $checks, 'without the module only amira is AMIRA',
+        SiteChrome::describes($amira, new LayoutTestView()) && !SiteChrome::describes($french, new LayoutTestView()));
+
     // DRE Search installed but failing: the page still renders, with core search
     // in both header slots, and nothing is printed before the doctype.
     $boom = fn() => throw new RuntimeException('search down');

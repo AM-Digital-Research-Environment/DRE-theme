@@ -18,14 +18,17 @@ npm run test:browser   # or `npm test` for test:unit + test:browser
 1. `npm run lint:source` — the design-token, theme.ini, template,
    module-contract (`lint:contract`, the theme's half: see below),
    JavaScript (ESLint), Sass correctness (Stylelint) and PHP checks;
-2. `npm run build` — the Sass build, the script minification (`build:js`),
+2. `npm run build` — the Sass build, the script minification (`build:js`), the
+   translations (`build:mo`),
    then the compiled-CSS integrity check (`lint:css`). It only compiles, so a
    failing lint never leaves the committed output half rebuilt;
    `npm run watch` (`npm start`) rebuilds both outputs on every save;
 3. `npm run i18n:check` — `language/template.pot` matches the templates, and
    every translation in `language/*.po` uses exactly its msgid's printf
    placeholders (in any order): one with an extra placeholder makes PHP 8's
-   `sprintf()` throw on the page that prints it;
+   `sprintf()` throw on the page that prints it. Each catalogue must also be
+   complete and match its committed `.mo`, and French must keep core's plural
+   rule and French spacing (`scripts/lib/po.mjs`);
 4. `npm run test:unit` — the `node:test` suites in `tests/js/`, then
    (`scripts/test-dist.mjs`, with `tests/dist.env`) again on the minified
    files in `asset/js/dist/` that the templates load, for the suites that

@@ -60,7 +60,7 @@ with a source map, and the templates load those. Edit the sources, never
 | `npm run lint:php` | **Real `php -l`** over every `.php`/`.phtml`, then the theme's PHP tests |
 | `npm run test:unit` | JavaScript behavior tests against the sources, then the suites that load theme scripts again against the minified `asset/js/dist/` files, plus CSS compilation, metadata/prefixing, failed-build output preservation and watch-mode recovery |
 | `npm run test:browser` | Actual PHP-rendered fixtures in Chromium, Firefox and WebKit: navigation, keyboard access, no-JS fallback, shortlist exports, record sections and browse layouts |
-| `npm run i18n:check` | `language/template.pot` is up to date (regenerate with `npm run i18n:extract`), and every translation keeps its msgid's printf placeholders |
+| `npm run i18n:check` | `language/template.pot` is up to date (regenerate with `npm run i18n:extract`), and every translation is complete, keeps its msgid's printf placeholders and matches its compiled `.mo` |
 | `npm run verify` | What CI's build job runs: `lint:source`, `build`, `i18n:check`, `test:unit`, `audit:deps` (`npm audit` at high, minus the written exceptions in `scripts/lib/audit-exceptions.mjs`), then a check that the committed `asset/css/style.css` and `asset/js/dist/` match the build |
 | `npm test` | `test:unit`, then `test:browser` |
 
@@ -141,11 +141,17 @@ npm run i18n:extract
 
 The extractor reads `$translate('…')` calls and strings marked `// @translate` in templates, helpers and `config/`, and in `config/theme.ini` the value of a line placed directly under a `; @translate` comment line (an INI line cannot carry a trailing marker). Only the settings marked that way are in the template so far.
 
-To add a locale, copy it to `<locale>.po`, translate the `msgstr` values, compile to `<locale>.mo`, and drop both in `language/`.
+French is complete ([`language/fr.po`](https://github.com/AM-Digital-Research-Environment/DRE-theme/blob/master/language/fr.po), terms in [`docs/GLOSSARY-FR.md`](docs/GLOSSARY-FR.md)) and used on a site whose locale is `fr`. After changing a translation, run `npm run build:mo` and commit the `.po` and the `.mo` together: Omeka loads only the `.mo`. `npm run i18n:check` fails on a string without a translation, a lost placeholder or a stale `.mo`.
+
+To add a locale, copy the template to `<locale>.po`, translate the `msgstr` values and run `npm run build:mo`. Its `Plural-Forms` must be the ones in Omeka core's catalogue for that language, or omitted when it has no plural strings.
+
+### Several languages
+
+Each language is an Omeka site, paired with the others by the [Internationalisation](https://gitlab.com/Daniel-KM/Omeka-S-module-Internationalisation) module. The header (and, on small screens, the menu drawer) then offers the current page in the other languages. Give **every** site its own locale: the module leaves out a site that inherits the global one. A site grouped with `amira` is treated as AMIRA throughout, so its pages keep AMIRA's English slugs.
 
 ## Theme settings
 
-Theme settings are per site, so several Omeka sites can share the theme. The main menu is always the site's own Omeka navigation. The menu's section intros and page descriptions, and the pages the masthead counts link to, are AMIRA's (`config/amira-pages.php`) and apply only to the site with the slug `amira`. On any other site, such as the ICDL bibliography, the menu panels carry no intros or descriptions, and the masthead counts are plain rows that list only the corpora the site holds. That site sets its own masthead, footer description and social links below.
+Theme settings are per site, so several Omeka sites can share the theme. The main menu is always the site's own Omeka navigation. The menu's section intros and page descriptions, and the pages the masthead counts link to, are AMIRA's (`config/amira-pages.php`) and apply only to the site with the slug `amira` and the sites the Internationalisation module groups with it. On any other site, such as the ICDL bibliography, the menu panels carry no intros or descriptions, and the masthead counts are plain rows that list only the corpora the site holds. That site sets its own masthead, footer description and social links below.
 
 - **General** — *Brand colour* (single seed; default Uni-Grün `#009260`), *Research shortlist* (default on; saves records in the visitor's browser) and *Append installation title to page titles* (default off: titles read “Record · Site title”, and the home page is titled with the site title alone).
 - **Contact info** — location, phone, email; show in top header and/or footer.

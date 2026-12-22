@@ -316,3 +316,55 @@ test('the mobile DRE Search suggestions clear the 44px field', async ({page}) =>
     expect(gap).toBeGreaterThan(0);
     expect(offset).toBe(TOUCH + 2 * gap);
 });
+
+const languagesHtml = renderFixture('header', '--languages').replace('<html lang="en">', '<html lang="en" class="js">');
+async function languagesFixture(page, width) {
+    await page.setViewportSize({width, height:850});
+    await routeFixture(page, languagesHtml);
+    await page.goto('https://theme.test/s/a/page/research?q=old');
+    await page.addScriptTag({path: themeScript('navigation')});
+    await page.addScriptTag({path: themeScript('script')});
+    await page.addScriptTag({path: themeScript('language-switcher')});
+}
+test('a site without translations has no language switcher', async ({page}) => {
+    await fixture(page, 1280);
+    await expect(page.locator('.language-switcher')).toHaveCount(0);
+});
+test('the header offers the page in the other language, with the search now in the address', async ({page}) => {
+    await languagesFixture(page, 1280);
+    const toggle = page.getByRole('button', {name:'Language EN', exact:true});
+    const french = page.getByRole('list', {name:'Available languages'}).getByRole('link', {name:'Français', exact:true});
+    await expect(french).toBeHidden();
+    await toggle.click();
+    await expect(french).toBeVisible();
+    const results = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+    expect(results.violations).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(french).toBeHidden();
+    await expect(toggle).toBeFocused();
+    await page.evaluate(() => history.replaceState(null, '', '?q=new'));
+    await toggle.click();
+    await french.click();
+    await expect(page).toHaveURL('https://theme.test/s/a-fr/page/research?q=new');
+});
+test('on a small screen the drawer carries the languages, within reach of the keyboard', async ({page}) => {
+    await languagesFixture(page, 320);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+    await expect(page.getByRole('button', {name:'Language EN', exact:true})).toBeHidden();
+    await page.getByRole('button', {name:'Open menu', exact:true}).click();
+    const french = page.getByRole('navigation', {name:'Mobile navigation'}).getByRole('link', {name:'Français', exact:true});
+    await expect(french).toBeVisible();
+    await expect(french).not.toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(french).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('navigation', {name:'Mobile navigation'}).getByRole('link', {name:'Research', exact:true})).toBeFocused();
+});
+test('without JavaScript the languages show as links in the header', async ({browser}) => {
+    const context = await browser.newContext({javaScriptEnabled:false, viewport:{width:1280,height:850}});
+    const page = await context.newPage();
+    await routeFixture(page, renderFixture('header', '--languages'));
+    await page.goto('https://theme.test/');
+    await expect(page.locator('.main-header__utilities').getByRole('link', {name:'Français', exact:true})).toBeVisible();
+    await context.close();
+});

@@ -23,13 +23,14 @@
  *
  * Pass --check to fail (exit 1) when template.pot is out of date instead of
  * rewriting it — useful in CI — or when a translation in language/*.po uses
- * printf placeholders its msgid does not (scripts/lib/po.mjs).
+ * printf placeholders its msgid does not, is incomplete, or is not what its
+ * committed .mo was compiled from (scripts/lib/po.mjs).
  */
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
 import { walkFiles } from './lib/files.mjs';
-import { checkCatalogues } from './lib/po.mjs';
+import { checkCatalogues, checkTranslations } from './lib/po.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const OUT_DIR = join(ROOT, 'language');
@@ -122,7 +123,7 @@ const header = `# Africa Multiple — DRE (Omeka S theme)
 # Translation template. Regenerate with: npm run i18n:extract
 #
 # To add a language, copy this file to <locale>.po (e.g. de.po), fill in the
-# msgstr values, compile it to <locale>.mo, and place both in language/.
+# msgstr values, and compile it to <locale>.mo with: npm run build:mo
 #
 msgid ""
 msgstr ""
@@ -170,7 +171,13 @@ if (CHECK) {
         for (const problem of problems) console.error('  ' + problem);
         process.exit(1);
     }
-    console.log(`Translations: placeholders match in ${files} catalogue(s).`);
+    const incomplete = checkTranslations(OUT_DIR);
+    if (incomplete.length) {
+        console.error(`Translations: ${incomplete.length} problem(s)\n`);
+        for (const problem of incomplete) console.error('  ' + problem);
+        process.exit(1);
+    }
+    console.log(`Translations: ${files} catalogue(s) complete, compiled, placeholders matching.`);
 } else {
     if (!existsSync(OUT_DIR)) mkdirSync(OUT_DIR, { recursive: true });
     writeFileSync(OUT, pot, 'utf8');

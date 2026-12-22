@@ -1,0 +1,124 @@
+@use "../../abstracts" as *;
+
+// ==========================================================================
+// Language switcher (view/common/language-switcher.phtml)
+//
+// In the header, a button matched to .theme-toggle that discloses a short list
+// of languages. In the drawer (--list), the same links in a row. The header's
+// leaves below $md, where the bar has no room beside the search and the
+// hamburger; the drawer's shows only there, so a page offers one or the other.
+// ==========================================================================
+.language-switcher {
+    position: relative;
+    flex-shrink: 0;
+
+    @include bp-down($md) {
+        html.js &:not(.language-switcher--list) { display: none; }
+    }
+
+    &__toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-2);
+        height: var(--size-control-lg);
+        padding: 0 var(--space-3);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background-color: transparent;
+        color: var(--ink-light);
+        font: inherit;
+        font-size: $font__sm-size;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+            color var(--transition-fast),
+            background-color var(--transition-fast),
+            border-color var(--transition-fast);
+
+        // The button needs the script; without it the list shows in its place.
+        html:not(.js) & { display: none; }
+
+        &:hover,
+        &[aria-expanded="true"] {
+            background-color: var(--surface-sunken);
+            border-color: var(--border-strong);
+            color: var(--primary-text);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--focus-color);
+            outline-offset: 2px;
+        }
+
+        // Sized by its own attributes, like the glyphs beside it.
+        svg { display: block; }
+    }
+
+    &__list {
+        display: flex;
+        gap: var(--space-1);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        > li { margin: 0; }
+    }
+
+    // The header's panel, once a script can open and close it.
+    html.js &:not(.language-switcher--list) &__list {
+        position: absolute;
+        top: calc(100% + var(--space-2));
+        right: 0;
+        z-index: var(--z-dropdown);
+        flex-direction: column;
+        min-width: 10rem;
+        padding: var(--space-1);
+        background-color: var(--surface-raised);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-lg);
+    }
+
+    html.js & &__toggle[aria-expanded="false"] + &__list {
+        display: none;
+    }
+
+    &__link {
+        display: block;
+        padding: var(--space-2) var(--space-3);
+        border-radius: var(--radius-sm);
+        color: var(--ink);
+        font-size: $font__sm-size;
+
+        // As specific as base/_links.scss's `a:link`, which this follows.
+        &:is(a) {
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        &:is(a):hover {
+            background-color: var(--surface-sunken);
+            color: var(--primary-text);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--focus-color);
+            outline-offset: 2px;
+        }
+
+        // Weight as well as colour, so the current language is not told apart
+        // by colour alone.
+        &.is-current {
+            color: var(--primary-text);
+            font-weight: 600;
+        }
+    }
+
+    &--list {
+        padding: var(--space-2) var(--space-3);
+        border-bottom: 1px solid var(--border-light);
+
+        @include bp-up($md) { display: none; }
+    }
+}

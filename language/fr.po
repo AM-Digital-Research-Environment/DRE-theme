@@ -1,0 +1,959 @@
+# Africa Multiple — DRE (Omeka S theme), French
+#
+# Terms follow docs/GLOSSARY-FR.md. Compile with: npm run build:mo
+# Plural forms 1 and 2 are both plurals (core's rule has a form for millions).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: DRE theme\n"
+"Report-Msgid-Bugs-To: https://github.com/AM-Digital-Research-Environment/DRE-theme/issues\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+
+msgid "(%s item)"
+msgid_plural "(%s items)"
+msgstr[0] "(%s contenu)"
+msgstr[1] "(%s contenus)"
+msgstr[2] "(%s contenus)"
+
+msgid "[%1$s] Access request: project %2$s: %3$s"
+msgstr "[%1$s] Demande d’accès : projet %2$s : %3$s"
+
+msgid "[%1$s] Access request: record %2$s: %3$s"
+msgstr "[%1$s] Demande d’accès : notice %2$s : %3$s"
+
+msgid "[%1$s] Correction to project %2$s: %3$s"
+msgstr "[%1$s] Correction du projet %2$s : %3$s"
+
+msgid "[%1$s] Correction to record %2$s: %3$s"
+msgstr "[%1$s] Correction de la notice %2$s : %3$s"
+
+msgid "[AMIRA] Access request: project %1$s: %2$s"
+msgstr "[AMIRA] Demande d’accès : projet %1$s : %2$s"
+
+msgid "[AMIRA] Access request: record %1$s: %2$s"
+msgstr "[AMIRA] Demande d’accès : notice %1$s : %2$s"
+
+msgid "[AMIRA] Correction to project %1$s: %2$s"
+msgstr "[AMIRA] Correction du projet %1$s : %2$s"
+
+msgid "[AMIRA] Correction to record %1$s: %2$s"
+msgstr "[AMIRA] Correction de la notice %1$s : %2$s"
+
+msgid "[Untitled]"
+msgstr "[Sans titre]"
+
+msgid "%1$s–%2$s of %3$s"
+msgstr "%1$s–%2$s sur %3$s"
+
+msgid "%s (unavailable)"
+msgstr "%s (indisponible)"
+
+msgid "%s holds the descriptions of this collection only, not the material."
+msgstr "%s ne conserve que les descriptions de cette collection, pas les documents eux-mêmes."
+
+msgid "%s matching record"
+msgid_plural "%s matching records"
+msgstr[0] "%s notice correspondante"
+msgstr[1] "%s notices correspondantes"
+msgstr[2] "%s notices correspondantes"
+
+msgid "%s more"
+msgstr "%s de plus"
+
+msgid "0 results"
+msgstr "0 résultat"
+
+msgid "A project’s collection."
+msgstr "La collection d’un projet."
+
+msgid "about %s words"
+msgstr "environ %s mots"
+
+msgid "About the collection"
+msgstr "À propos de la collection"
+
+msgid "About this record"
+msgstr "À propos de cette notice"
+
+msgid "Abstract"
+msgstr "Résumé"
+
+msgid "Access"
+msgstr "Accès"
+
+msgid "Access and contact"
+msgstr "Accès et contact"
+
+msgid "Access card on records with an access statement"
+msgstr "Encadré d’accès sur les notices ayant une mention d’accès"
+
+msgid "Access contact (person item id)"
+msgstr "Contact pour l’accès (identifiant du contenu Personne)"
+
+msgid "Access contact name"
+msgstr "Nom du contact pour l’accès"
+
+msgid "Access denied"
+msgstr "Accès refusé"
+
+msgid "Access notice on record pages"
+msgstr "Mention d’accès sur les pages de notice"
+
+msgid "Access rights"
+msgstr "Droits d’accès"
+
+msgid "Access there may be restricted."
+msgstr "L’accès peut y être restreint."
+
+msgid "Access to this material"
+msgstr "Accès à ce document"
+
+msgid "Advanced item search"
+msgstr "Recherche de contenus avancée"
+
+msgid "Advanced item set search"
+msgstr "Recherche avancée dans les collections"
+
+msgid "Africa Multiple Cluster of Excellence"
+msgstr "Cluster d’excellence Africa Multiple"
+
+msgid "Africa's foremost music archive"
+msgstr "Les plus importantes archives musicales d’Afrique"
+
+msgid "All"
+msgstr "Tout"
+
+msgid "All kinds"
+msgstr "Tous les types"
+
+msgid "All relationships"
+msgstr "Toutes les relations"
+
+msgid "All sections"
+msgstr "Toutes les rubriques"
+
+msgid "AMIRA holds the descriptions of this collection only, not the material."
+msgstr "AMIRA ne conserve que les descriptions de cette collection, pas les documents eux-mêmes."
+
+msgid "Apply"
+msgstr "Appliquer"
+
+msgid "Audio series"
+msgstr "Séries audio"
+
+msgid "Authors & named persons"
+msgstr "Auteurs, autrices et personnes citées"
+
+msgid "Available languages"
+msgstr "Langues disponibles"
+
+msgid "Back to top"
+msgstr "Haut de page"
+
+msgid "Banner search placeholder"
+msgstr "Texte indicatif du champ de recherche de la bannière"
+
+msgid "Breadcrumb"
+msgstr "Fil d’Ariane"
+
+msgid "Browse"
+msgstr "Parcourir"
+
+msgid "Browse all item sets"
+msgstr "Parcourir toutes les collections"
+
+msgid "Browse all items"
+msgstr "Parcourir tous les contenus"
+
+msgid "Browse all pages"
+msgstr "Parcourir toutes les pages"
+
+msgid "Browse projects interactively"
+msgstr "Parcourir les projets de façon interactive"
+
+msgid "Browse records"
+msgstr "Parcourir les notices"
+
+msgid "Browse the collection"
+msgstr "Parcourir la collection"
+
+msgid "Browser storage is unavailable. This list will last for this page only. Export it to keep a copy."
+msgstr "Le stockage du navigateur est indisponible. Cette liste ne sera conservée que sur cette page. Exportez-la pour en garder une copie."
+
+msgid "by %s"
+msgstr "par %s"
+
+msgid "Check the spelling, or try another form of the word."
+msgstr "Vérifiez l’orthographe ou essayez une autre forme du mot."
+
+msgid "Citation style"
+msgstr "Style de citation"
+
+msgid "Cite this record"
+msgstr "Citer cette notice"
+
+msgid "Clear filters"
+msgstr "Effacer les filtres"
+
+msgid "Clear list"
+msgstr "Vider la liste"
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "Close menu"
+msgstr "Fermer le menu"
+
+msgid "Cluster Chronicles"
+msgstr "Chroniques du Cluster"
+
+msgid "Collections@UBT, University of Bayreuth"
+msgstr "Collections@UBT, Université de Bayreuth"
+
+msgid "Connection pages"
+msgstr "Pages de ressources liées"
+
+msgid "Connections could not be loaded."
+msgstr "Les ressources liées n’ont pas pu être chargées."
+
+msgid "Connections could not be loaded. Your previous results are still shown."
+msgstr "Les ressources liées n’ont pas pu être chargées. Vos résultats précédents restent affichés."
+
+msgid "Contains resources from:"
+msgstr "Contient des ressources de :"
+
+msgid "Continue to %s."
+msgstr "Continuer vers %s."
+
+msgid "Copied"
+msgstr "Copié"
+
+msgid "Copy"
+msgstr "Copier"
+
+msgid "Copy citation"
+msgstr "Copier la citation"
+
+msgid "Copy link"
+msgstr "Copier le lien"
+
+msgid "Copy permanent link"
+msgstr "Copier le lien permanent"
+
+msgid "Date added"
+msgstr "Date d’ajout"
+
+msgid "Day"
+msgstr "Jour"
+
+msgid "Days"
+msgstr "Jours"
+
+msgid "Description"
+msgstr "Description"
+
+msgid "Designed & developed by %s"
+msgstr "Conception et développement : %s"
+
+msgid "Details"
+msgstr "Détails"
+
+msgid "Digital collections and research data of the Africa Multiple Cluster of Excellence, University of Bayreuth."
+msgstr "Collections numériques et données de recherche du Cluster d’excellence Africa Multiple, Université de Bayreuth."
+
+msgid "Digital Research Environment"
+msgstr "Environnement de recherche numérique"
+
+msgid "Digital Research Environment (DRE)"
+msgstr "Environnement de recherche numérique (DRE)"
+
+msgid "Dismiss"
+msgstr "Fermer"
+
+msgid "Document & media types"
+msgstr "Types de documents et de médias"
+
+msgid "DOI"
+msgstr "DOI"
+
+msgid "Download"
+msgstr "Télécharger"
+
+msgid "DRE ID"
+msgstr "Identifiant DRE"
+
+msgid "DRE Search"
+msgstr "DRE Search"
+
+msgid "Episode trends & transcripts"
+msgstr "Tendances et transcriptions des épisodes"
+
+msgid "Error"
+msgstr "Erreur"
+
+msgid "Error %s"
+msgstr "Erreur %s"
+
+msgid "Explore the Cluster's featured collections through timelines, image galleries and maps."
+msgstr "Explorez les collections à la une du Cluster à travers des chronologies, des galeries d’images et des cartes."
+
+msgid "Explore the collection"
+msgstr "Explorer la collection"
+
+msgid "Export format"
+msgstr "Format d’export"
+
+msgid "Export list"
+msgstr "Exporter la liste"
+
+msgid "Fewer, broader terms cast a wider net."
+msgstr "Des termes moins nombreux et plus généraux élargissent la recherche."
+
+msgid "Formats"
+msgstr "Formats"
+
+msgid "Found a mistake in this record? Tell %s."
+msgstr "Vous avez repéré une erreur dans cette notice ? Signalez-la à %s."
+
+msgid "Found a mistake in this record? Tell the DRE."
+msgstr "Vous avez repéré une erreur dans cette notice ? Signalez-la au DRE."
+
+msgid "Full text"
+msgstr "Texte intégral"
+
+msgid "Full text loaded"
+msgstr "Texte intégral chargé"
+
+msgid "Further details"
+msgstr "Autres informations"
+
+msgid "Go"
+msgstr "Aller"
+
+msgid "Go to the home page"
+msgstr "Aller à la page d’accueil"
+
+msgid "Grid"
+msgstr "Grille"
+
+msgid "Home"
+msgstr "Accueil"
+
+msgid "Hour"
+msgstr "Heure"
+
+msgid "Hours"
+msgstr "Heures"
+
+msgid "How to reach the material, and how to reuse what AMIRA publishes."
+msgstr "Comment accéder aux documents et réutiliser ce que publie AMIRA."
+
+msgid "Id of the Person item named under “Who to ask” on those cards, linked to their record and staff page. Empty: the address above answers."
+msgstr "Identifiant du contenu Personne indiqué sous « À qui s’adresser » dans ces encadrés, avec un lien vers sa notice et sa page professionnelle. Vide : l’adresse ci-dessus répond."
+
+msgid "Identifiers & sources"
+msgstr "Identifiants et sources"
+
+msgid "Image viewer"
+msgstr "Visionneuse d’images"
+
+msgid "In the collection"
+msgstr "Dans la collection"
+
+msgid "Install app"
+msgstr "Installer l’application"
+
+msgid "Institutions & bodies"
+msgstr "Institutions et organismes"
+
+msgid "Invalid value: %s"
+msgstr "Valeur non valide : %s"
+
+msgid "It comes from %1$s and describes material kept elsewhere: %2$s holds only this description and cannot supply the material itself."
+msgstr "Elle provient de : %1$s, et décrit un document conservé ailleurs : %2$s ne détient que cette description et ne peut pas fournir le document lui-même."
+
+msgid "It comes from %s and describes material kept elsewhere: AMIRA holds only this description and cannot supply the material itself."
+msgstr "Elle provient de : %s, et décrit un document conservé ailleurs : AMIRA ne détient que cette description et ne peut pas fournir le document lui-même."
+
+msgid "It comes from %s. The original material is kept elsewhere: the images or files shown here are copies for reference and may show only part of it."
+msgstr "Elle provient de : %s. Le document original est conservé ailleurs : les images ou fichiers présentés ici sont des copies de consultation et peuvent n’en montrer qu’une partie."
+
+msgid "Item"
+msgstr "Contenu"
+
+msgid "Item set"
+msgstr "Collection"
+
+msgid "Item sets"
+msgstr "Collections"
+
+msgid "Item: %s"
+msgstr "Contenu : %s"
+
+msgid "Items"
+msgstr "Contenus"
+
+msgid "Kind of record"
+msgstr "Type de notice"
+
+msgid "Knowledge-graph links"
+msgstr "Liens du graphe de connaissances"
+
+msgid "Language"
+msgstr "Langue"
+
+msgid "Languages"
+msgstr "Langues"
+
+msgid "Languages represented"
+msgstr "Langues représentées"
+
+msgid "Licence of the material"
+msgstr "Licence du document"
+
+msgid "Linked data"
+msgstr "Données liées"
+
+msgid "linked record"
+msgid_plural "linked records"
+msgstr[0] "notice liée"
+msgstr[1] "notices liées"
+msgstr[2] "notices liées"
+
+msgid "Linked resources"
+msgstr "Ressources liées"
+
+msgid "List"
+msgstr "Liste"
+
+msgid "Loading connections…"
+msgstr "Chargement des ressources liées…"
+
+msgid "Loading the full text…"
+msgstr "Chargement du texte intégral…"
+
+msgid "Locations"
+msgstr "Lieux"
+
+msgid "Machine-generated"
+msgstr "Généré automatiquement"
+
+msgid "Media"
+msgstr "Médias"
+
+msgid "Media is unavailable."
+msgstr "Le média est indisponible."
+
+msgid "Media records"
+msgstr "Notices de médias"
+
+msgid "Media: %s"
+msgstr "Média : %s"
+
+msgid "Minute"
+msgstr "Minute"
+
+msgid "Minutes"
+msgstr "Minutes"
+
+msgid "Mobile navigation"
+msgstr "Navigation mobile"
+
+msgid "Month"
+msgstr "Mois"
+
+msgid "Months"
+msgstr "Mois"
+
+msgid "More about access"
+msgstr "En savoir plus sur l’accès"
+
+msgid "Name of the team or office answering the fallback email above (e.g. “the ICDL team”). Leave blank to name the Digital Research Environment (DRE)."
+msgstr "Nom de l’équipe ou du service qui répond à l’adresse électronique de secours ci-dessus (par exemple « l’équipe ICDL »). Laisser vide pour nommer l’Environnement de recherche numérique (DRE)."
+
+msgid "Names may appear transliterated — try a variant spelling."
+msgstr "Les noms peuvent être translittérés : essayez une variante orthographique."
+
+msgid "Next"
+msgstr "Suivant"
+
+msgid "No item sets match the current filters."
+msgstr "Aucune collection ne correspond aux filtres actuels."
+
+msgid "No items in this grouping match."
+msgstr "Aucun contenu de ce regroupement ne correspond."
+
+msgid "No items match the current filters."
+msgstr "Aucun contenu ne correspond aux filtres actuels."
+
+msgid "No linked records match these filters."
+msgstr "Aucune notice liée ne correspond à ces filtres."
+
+msgid "No pages found"
+msgstr "Aucune page trouvée"
+
+msgid "No pages match this search."
+msgstr "Aucune page ne correspond à cette recherche."
+
+msgid "No reply?"
+msgstr "Pas de réponse ?"
+
+msgid "No saved records yet."
+msgstr "Aucune notice enregistrée pour le moment."
+
+msgid "no. %s"
+msgstr "n° %s"
+
+msgid "None linked to this record."
+msgstr "Aucune copie liée à cette notice."
+
+msgid "Not %s: it keeps the material but does not handle access requests."
+msgstr "Ne pas s’adresser à : %s, qui conserve les documents mais ne traite pas les demandes d’accès."
+
+msgid "Nothing in the collections matched this search."
+msgstr "Rien dans les collections ne correspond à cette recherche."
+
+msgid "of %s"
+msgstr "sur %s"
+
+msgid "Offset"
+msgstr "Décalage horaire"
+
+msgid "On records that link to no project but carry an access statement (dcterms:accessRights), show “Access to this material” with the online copies, the statement and the contact below. For a catalogue of works the site does not publish, such as the ICDL bibliography. Leave off on AMIRA."
+msgstr "Sur les notices qui ne sont liées à aucun projet mais portent une mention d’accès (dcterms:accessRights), afficher « Accès à ce document » avec les copies en ligne, la mention et le contact ci-dessous. Pour un catalogue d’œuvres que le site ne publie pas, comme la bibliographie ICDL. Laisser désactivé sur AMIRA."
+
+msgid "On this page, possibly in part"
+msgstr "Sur cette page, peut-être en partie"
+
+msgid "Online copy"
+msgstr "Copie en ligne"
+
+msgid "Open media record"
+msgstr "Ouvrir la notice du média"
+
+msgid "Open menu"
+msgstr "Ouvrir le menu"
+
+msgid "Open results as a page"
+msgstr "Ouvrir les résultats dans une page"
+
+msgid "or the project’s researchers, listed on this page"
+msgstr "ou les chercheurs et chercheuses du projet, dont la liste figure sur cette page"
+
+msgid "or the research team of %s"
+msgstr "ou l’équipe de recherche de : %s"
+
+msgid "Organisations"
+msgstr "Organisations"
+
+msgid "Origins & context"
+msgstr "Origine et contexte"
+
+msgid "Orishas — Gregório de Mattos Foundation"
+msgstr "Orishas — Fondation Gregório de Mattos"
+
+msgid "Page"
+msgstr "Page"
+
+msgid "Page %1$s of %2$s"
+msgstr "Page %1$s sur %2$s"
+
+msgid "Page not found"
+msgstr "Page introuvable"
+
+msgid "Pages"
+msgstr "Pages"
+
+msgid "Pagination"
+msgstr "Pagination"
+
+msgid "Pagination, bottom"
+msgstr "Pagination, bas de page"
+
+msgid "Pagination, top"
+msgstr "Pagination, haut de page"
+
+msgid "Part of %s"
+msgstr "Fait partie de %s"
+
+msgid "People"
+msgstr "Personnes"
+
+msgid "People & roles"
+msgstr "Personnes et rôles"
+
+msgid "Peripheral memories of Capoeira Angola in Salvador"
+msgstr "Mémoires périphériques de la capoeira angola à Salvador"
+
+msgid "Permanent link"
+msgstr "Lien permanent"
+
+msgid "Placeholder text inside the home masthead's search field on narrow screens. Leave blank for the default “Search records, people, places, subjects…”."
+msgstr "Texte indicatif du champ de recherche de la bannière d’accueil sur les écrans étroits. Laisser vide pour le texte par défaut « Rechercher notices, personnes, lieux, sujets… »."
+
+msgid "Places & georeferences"
+msgstr "Lieux et géoréférences"
+
+msgid "Places mapped & georeferenced"
+msgstr "Lieux cartographiés et géoréférencés"
+
+msgid "Podcasts"
+msgstr "Podcasts"
+
+msgid "Previous"
+msgstr "Précédent"
+
+msgid "Primary navigation"
+msgstr "Navigation principale"
+
+msgid "principal investigator"
+msgid_plural "principal investigators"
+msgstr[0] "responsable scientifique"
+msgstr[1] "responsables scientifiques"
+msgstr[2] "responsables scientifiques"
+
+msgid "Private"
+msgstr "Privé"
+
+msgid "Projects"
+msgstr "Projets"
+
+msgid "Projects across the AMRCs"
+msgstr "Les projets des différents AMRC"
+
+msgid "Projects side by side"
+msgstr "Projets côte à côte"
+
+msgid "Projects, sections and the primary materials they produce."
+msgstr "Les projets, les sections et les sources primaires qu’ils produisent."
+
+msgid "Public-facing media from the Cluster."
+msgstr "Les médias du Cluster destinés au grand public."
+
+msgid "Publication trends & networks"
+msgstr "Tendances et réseaux des publications"
+
+msgid "Publications"
+msgstr "Publications"
+
+msgid "Publisher’s page (DOI)"
+msgstr "Page de l’éditeur (DOI)"
+
+msgid "Query"
+msgstr "Requête"
+
+msgid "RDF, dump & CC0 metadata"
+msgstr "RDF, export complet et métadonnées CC0"
+
+msgid "RDSpace, University of Bayreuth"
+msgstr "RDSpace, Université de Bayreuth"
+
+msgid "Read the full text"
+msgstr "Lire le texte intégral"
+
+msgid "Read the metadata at a glance."
+msgstr "Les métadonnées en un coup d’œil."
+
+msgid "Reason: %s"
+msgstr "Raison : %s"
+
+msgid "Record: %s"
+msgstr "Notice : %s"
+
+msgid "Records"
+msgstr "Notices"
+
+msgid "Records grouped by meaning"
+msgstr "Notices regroupées par sens"
+
+msgid "Relationship"
+msgstr "Relation"
+
+msgid "Relevance"
+msgstr "Pertinence"
+
+msgid "Reload page"
+msgstr "Recharger la page"
+
+msgid "Remove"
+msgstr "Retirer"
+
+msgid "Report an error in this record"
+msgstr "Signaler une erreur dans cette notice"
+
+msgid "Requesting material & who to ask"
+msgstr "Demander un document et savoir à qui s’adresser"
+
+msgid "Research items"
+msgstr "Documents de recherche"
+
+msgid "Research shortlist"
+msgstr "Sélection de recherche"
+
+msgid "Rights & access"
+msgstr "Droits et accès"
+
+msgid "Same as"
+msgstr "Identique à"
+
+msgid "Save record"
+msgstr "Enregistrer la notice"
+
+msgid "Save record: %s"
+msgstr "Enregistrer la notice : %s"
+
+msgid "Saved in this browser only. Export your list to keep or share it."
+msgstr "Enregistré dans ce navigateur uniquement. Exportez votre liste pour la conserver ou la partager."
+
+msgid "Search"
+msgstr "Rechercher"
+
+msgid "Search is temporarily unavailable."
+msgstr "La recherche est temporairement indisponible."
+
+msgid "Search its %s record"
+msgid_plural "Search its %s records"
+msgstr[0] "Rechercher dans sa notice (%s)"
+msgstr[1] "Rechercher dans ses %s notices"
+msgstr[2] "Rechercher dans ses %s notices"
+
+msgid "Search linked records by title"
+msgstr "Rechercher les notices liées par titre"
+
+msgid "Search records, people, places, subjects…"
+msgstr "Rechercher notices, personnes, lieux, sujets…"
+
+msgid "Search results for “%s”"
+msgstr "Résultats de la recherche pour « %s »"
+
+msgid "Search the collection"
+msgstr "Rechercher dans la collection"
+
+msgid "Search these records"
+msgstr "Rechercher dans ces notices"
+
+msgid "Search with filters"
+msgstr "Rechercher avec des filtres"
+
+msgid "Second"
+msgstr "Seconde"
+
+msgid "Seconds"
+msgstr "Secondes"
+
+msgid "Selected kind of record"
+msgstr "Type de notice sélectionné"
+
+msgid "Selected relationship"
+msgstr "Relation sélectionnée"
+
+msgid "Show institutional marks"
+msgstr "Afficher les logos institutionnels"
+
+msgid "Show submenu for “%s”"
+msgstr "Afficher le sous-menu de « %s »"
+
+msgid "Show the University of Bayreuth and Africa Multiple marks in the footer. Untick for partner sites that should not carry those marks."
+msgstr "Afficher les logos de l’Université de Bayreuth et d’Africa Multiple dans le pied de page. Décocher pour les sites partenaires qui ne doivent pas porter ces logos."
+
+msgid "Showing %1$s–%2$s of %3$s"
+msgstr "%1$s–%2$s sur %3$s"
+
+msgid "Showing %1$s–%2$s of %3$s matching records"
+msgstr "%1$s–%2$s sur %3$s notices correspondantes"
+
+msgid "Shown as an Access row in “Cite this record” on every record page of this site, e.g. “This media content is not freely available. Please contact us to request access.” Leave empty to show nothing."
+msgstr "Affichée comme ligne Accès dans « Citer cette notice » sur chaque page de notice de ce site, par exemple « Ce média n’est pas librement accessible. Veuillez nous contacter pour en demander l’accès. » Laisser vide pour ne rien afficher."
+
+msgid "Site pages"
+msgstr "Pages du site"
+
+msgid "Skip to main content"
+msgstr "Aller au contenu principal"
+
+msgid "Social media"
+msgstr "Réseaux sociaux"
+
+msgid "Something went wrong"
+msgstr "Une erreur s’est produite"
+
+msgid "Sort by"
+msgstr "Trier par"
+
+msgid "Sources, media & datasets"
+msgstr "Sources, médias et jeux de données"
+
+msgid "staff page"
+msgstr "page professionnelle"
+
+msgid "Staff page of %s"
+msgstr "Page professionnelle de %s"
+
+msgid "Subjects"
+msgstr "Sujets"
+
+msgid "Subjects & tags"
+msgstr "Sujets et mots-clés"
+
+msgid "Submit"
+msgstr "Soumettre"
+
+msgid "Switch to dark mode"
+msgstr "Passer en mode sombre"
+
+msgid "Switch to light mode"
+msgstr "Passer en mode clair"
+
+msgid "Talks & recordings"
+msgstr "Conférences et enregistrements"
+
+msgid "The Cluster's thematic areas"
+msgstr "Les domaines thématiques du Cluster"
+
+msgid "The collection %s"
+msgid_plural "The collections %s"
+msgstr[0] "La collection %s"
+msgstr[1] "Les collections %s"
+msgstr[2] "Les collections %s"
+
+msgid "The Digital Research Environment (DRE): %s"
+msgstr "L’Environnement de recherche numérique (DRE) : %s"
+
+msgid "The full text could not be loaded. Try again"
+msgstr "Le texte intégral n’a pas pu être chargé. Réessayer"
+
+msgid "The named entities that link every record together."
+msgstr "Les entités nommées qui relient toutes les notices entre elles."
+
+msgid "The project team described its material following the curation guidelines of the Digital Research Environment (DRE) and answers for the descriptions. %s holds the descriptions only, not the material."
+msgstr "L’équipe du projet a décrit ses documents selon les directives de curation de l’Environnement de recherche numérique (DRE) et répond de ces descriptions. %s ne conserve que les descriptions, pas les documents eux-mêmes."
+
+msgid "The project team described its material following the curation guidelines of the Digital Research Environment (DRE) and answers for the descriptions. AMIRA holds the descriptions only, not the material."
+msgstr "L’équipe du projet a décrit ses documents selon les directives de curation de l’Environnement de recherche numérique (DRE) et répond de ces descriptions. AMIRA ne conserve que les descriptions, pas les documents eux-mêmes."
+
+msgid "The project’s researchers, listed on this page"
+msgstr "Les chercheurs et chercheuses du projet, dont la liste figure sur cette page"
+
+msgid "The research team of %s"
+msgstr "L’équipe de recherche de : %s"
+
+msgid "The shortlist is full (200 records). Export or remove records before saving more."
+msgstr "La sélection est pleine (200 notices). Exportez ou retirez des notices avant d’en enregistrer d’autres."
+
+msgid "The shortlist is full. Export or remove records, then choose Undo clear again to restore the remaining records."
+msgstr "La sélection est pleine. Exportez ou retirez des notices, puis choisissez de nouveau Annuler le vidage pour restaurer les notices restantes."
+
+msgid "The site could not complete this request. Please try again in a moment; if it keeps happening, let us know which page you were on."
+msgstr "Le site n’a pas pu traiter cette demande. Veuillez réessayer dans un instant ; si le problème persiste, indiquez-nous la page sur laquelle vous étiez."
+
+msgid "The viewer is unavailable. Please try reloading the page."
+msgstr "La visionneuse est indisponible. Essayez de recharger la page."
+
+msgid "These records come from %s. The project’s page presents them with its description, its team and their visualisations."
+msgstr "Ces notices proviennent de : %s. La page du projet les présente avec sa description, son équipe et leurs visualisations."
+
+msgid "This page does not exist, or it has moved. The record you were looking for may still be in the collection: try searching for it."
+msgstr "Cette page n’existe pas ou a été déplacée. La notice que vous cherchiez se trouve peut-être encore dans la collection : essayez de la rechercher."
+
+msgid "This page is a catalogue record."
+msgstr "Cette page est une notice de catalogue."
+
+msgid "This page or record is not public. If you have an account with access to it, log in and try again."
+msgstr "Cette page ou cette notice n’est pas publique. Si vous disposez d’un compte y donnant accès, connectez-vous et réessayez."
+
+msgid "This record"
+msgstr "Cette notice"
+
+msgid "Time"
+msgstr "Heure"
+
+msgid "Title (A–Z)"
+msgstr "Titre (A–Z)"
+
+msgid "Title (Z–A)"
+msgstr "Titre (Z–A)"
+
+msgid "To install this app, tap the Share button, then “Add to Home Screen”."
+msgstr "Pour installer cette application, touchez le bouton Partager, puis « Sur l’écran d’accueil »."
+
+msgid "Toggle dark mode"
+msgstr "Activer ou désactiver le mode sombre"
+
+msgid "Topics & keywords"
+msgstr "Thèmes et mots-clés"
+
+msgid "Try again"
+msgstr "Réessayer"
+
+msgid "Unclassified"
+msgstr "Non classé"
+
+msgid "Undo clear"
+msgstr "Annuler le vidage"
+
+msgid "University of Bayreuth"
+msgstr "Université de Bayreuth"
+
+msgid "Value"
+msgstr "Valeur"
+
+msgid "Value Annotations"
+msgstr "Annotations de valeur"
+
+msgid "Value must be a datetime"
+msgstr "La valeur doit être une date et heure"
+
+msgid "Value must be a duration"
+msgstr "La valeur doit être une durée"
+
+msgid "Value must be an integer"
+msgstr "La valeur doit être un nombre entier"
+
+msgid "Video trends & playlists"
+msgstr "Tendances et playlists des vidéos"
+
+msgid "View all"
+msgstr "Tout afficher"
+
+msgid "View all results (%s total)"
+msgstr "Voir tous les résultats (%s au total)"
+
+msgid "View as"
+msgstr "Afficher en"
+
+msgid "What should be corrected or improved?"
+msgstr "Que faudrait-il corriger ou améliorer ?"
+
+msgid "What would you like to access, and for what purpose?"
+msgstr "À quoi souhaitez-vous accéder, et dans quel but ?"
+
+msgid "Who to ask"
+msgstr "À qui s’adresser"
+
+msgid "Wikidata entity"
+msgstr "Entité Wikidata"
+
+msgid "Workers in/from Bahia"
+msgstr "Travailleurs et travailleuses de Bahia"
+
+msgid "Write to %1$s: %2$s"
+msgstr "Écrire à %1$s : %2$s"
+
+msgid "Write to the DRE: %s"
+msgstr "Écrire au DRE : %s"
+
+msgid "Writers in residence"
+msgstr "Écrivains et écrivaines en résidence"
+
+msgid "Year"
+msgstr "Année"
+
+msgid "Years"
+msgstr "Années"
+
+msgid "YouTube videos"
+msgstr "Vidéos YouTube"

@@ -2,7 +2,7 @@
 # Translation template. Regenerate with: npm run i18n:extract
 #
 # To add a language, copy this file to <locale>.po (e.g. de.po), fill in the
-# msgstr values, compile it to <locale>.mo, and place both in language/.
+# msgstr values, and compile it to <locale>.mo with: npm run build:mo
 #
 msgid ""
 msgstr ""
@@ -112,15 +112,15 @@ msgstr ""
 msgid "Access and contact"
 msgstr ""
 
-#: config/theme.ini:172
+#: config/theme.ini:174
 msgid "Access card on records with an access statement"
 msgstr ""
 
-#: config/theme.ini:182
+#: config/theme.ini:184
 msgid "Access contact (person item id)"
 msgstr ""
 
-#: config/theme.ini:138
+#: config/theme.ini:140
 msgid "Access contact name"
 msgstr ""
 
@@ -129,7 +129,7 @@ msgstr ""
 msgid "Access denied"
 msgstr ""
 
-#: config/theme.ini:159
+#: config/theme.ini:161
 msgid "Access notice on record pages"
 msgstr ""
 
@@ -157,7 +157,7 @@ msgstr ""
 msgid "Africa Multiple Cluster of Excellence"
 msgstr ""
 
-#: config/amira-pages.php:66
+#: config/amira-pages.php:67
 msgid "Africa's foremost music archive"
 msgstr ""
 
@@ -185,19 +185,23 @@ msgstr ""
 msgid "Apply"
 msgstr ""
 
-#: config/amira-pages.php:53
+#: config/amira-pages.php:54
 msgid "Audio series"
 msgstr ""
 
-#: config/amira-pages.php:46
+#: config/amira-pages.php:47
 msgid "Authors & named persons"
+msgstr ""
+
+#: view/common/language-switcher.phtml:37
+msgid "Available languages"
 msgstr ""
 
 #: view/layout/layout.phtml:241
 msgid "Back to top"
 msgstr ""
 
-#: config/theme.ini:339
+#: config/theme.ini:341
 msgid "Banner search placeholder"
 msgstr ""
 
@@ -221,7 +225,7 @@ msgstr ""
 msgid "Browse all pages"
 msgstr ""
 
-#: config/amira-pages.php:57
+#: config/amira-pages.php:58
 msgid "Browse projects interactively"
 msgstr ""
 
@@ -267,7 +271,7 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: view/common/header.phtml:120
+#: view/common/header.phtml:123
 msgid "Close menu"
 msgstr ""
 
@@ -351,7 +355,7 @@ msgstr ""
 msgid "Digital collections and research data of the Africa Multiple Cluster of Excellence, University of Bayreuth."
 msgstr ""
 
-#: helper/SiteChrome.php:149
+#: helper/SiteChrome.php:179
 #: view/common/footer/footer-masthead.phtml:11
 msgid "Digital Research Environment"
 msgstr ""
@@ -364,7 +368,7 @@ msgstr ""
 msgid "Dismiss"
 msgstr ""
 
-#: config/amira-pages.php:48
+#: config/amira-pages.php:49
 msgid "Document & media types"
 msgstr ""
 
@@ -384,7 +388,7 @@ msgstr ""
 msgid "DRE Search"
 msgstr ""
 
-#: config/amira-pages.php:61
+#: config/amira-pages.php:62
 msgid "Episode trends & transcripts"
 msgstr ""
 
@@ -396,11 +400,11 @@ msgstr ""
 msgid "Error %s"
 msgstr ""
 
-#: config/amira-pages.php:35
+#: config/amira-pages.php:36
 msgid "Explore the Cluster's featured collections through timelines, image galleries and maps."
 msgstr ""
 
-#: helper/SiteChrome.php:168
+#: helper/SiteChrome.php:198
 msgid "Explore the collection"
 msgstr ""
 
@@ -464,11 +468,11 @@ msgstr ""
 msgid "Hours"
 msgstr ""
 
-#: config/amira-pages.php:36
+#: config/amira-pages.php:37
 msgid "How to reach the material, and how to reuse what AMIRA publishes."
 msgstr ""
 
-#: config/theme.ini:184
+#: config/theme.ini:186
 msgid "Id of the Person item named under “Who to ask” on those cards, linked to their record and staff page. Empty: the address above answers."
 msgstr ""
 
@@ -480,7 +484,7 @@ msgstr ""
 msgid "Image viewer"
 msgstr ""
 
-#: helper/SiteChrome.php:197
+#: helper/SiteChrome.php:227
 msgid "In the collection"
 msgstr ""
 
@@ -488,7 +492,7 @@ msgstr ""
 msgid "Install app"
 msgstr ""
 
-#: config/amira-pages.php:47
+#: config/amira-pages.php:48
 msgid "Institutions & bodies"
 msgstr ""
 
@@ -541,15 +545,19 @@ msgstr ""
 msgid "Kind of record"
 msgstr ""
 
-#: config/amira-pages.php:63
+#: config/amira-pages.php:64
 msgid "Knowledge-graph links"
+msgstr ""
+
+#: view/common/language-switcher.phtml:34
+msgid "Language"
 msgstr ""
 
 #: helper/CollectionStats.php:103
 msgid "Languages"
 msgstr ""
 
-#: config/amira-pages.php:49
+#: config/amira-pages.php:50
 msgid "Languages represented"
 msgstr ""
 
@@ -636,7 +644,7 @@ msgstr ""
 msgid "More about access"
 msgstr ""
 
-#: config/theme.ini:140
+#: config/theme.ini:142
 msgid "Name of the team or office answering the fallback email above (e.g. “the ICDL team”). Leave blank to name the Digital Research Environment (DRE)."
 msgstr ""
 
@@ -706,7 +714,7 @@ msgstr ""
 msgid "Offset"
 msgstr ""
 
-#: config/theme.ini:174
+#: config/theme.ini:176
 msgid "On records that link to no project but carry an access statement (dcterms:accessRights), show “Access to this material” with the online copies, the statement and the contact below. For a catalogue of works the site does not publish, such as the ICDL bibliography. Leave off on AMIRA."
 msgstr ""
 
@@ -722,8 +730,8 @@ msgstr ""
 msgid "Open media record"
 msgstr ""
 
-#: view/common/header.phtml:119
 #: view/common/header.phtml:122
+#: view/common/header.phtml:125
 msgid "Open menu"
 msgstr ""
 
@@ -747,7 +755,7 @@ msgstr ""
 msgid "Origins & context"
 msgstr ""
 
-#: config/amira-pages.php:68
+#: config/amira-pages.php:69
 msgid "Orishas — Gregório de Mattos Foundation"
 msgstr ""
 
@@ -793,7 +801,7 @@ msgstr ""
 msgid "People & roles"
 msgstr ""
 
-#: config/amira-pages.php:67
+#: config/amira-pages.php:68
 msgid "Peripheral memories of Capoeira Angola in Salvador"
 msgstr ""
 
@@ -802,15 +810,15 @@ msgstr ""
 msgid "Permanent link"
 msgstr ""
 
-#: config/theme.ini:341
+#: config/theme.ini:343
 msgid "Placeholder text inside the home masthead's search field on narrow screens. Leave blank for the default “Search records, people, places, subjects…”."
 msgstr ""
 
-#: config/amira-pages.php:50
+#: config/amira-pages.php:51
 msgid "Places & georeferences"
 msgstr ""
 
-#: config/amira-pages.php:59
+#: config/amira-pages.php:60
 msgid "Places mapped & georeferenced"
 msgstr ""
 
@@ -824,7 +832,7 @@ msgstr ""
 msgid "Previous"
 msgstr ""
 
-#: view/common/header.phtml:140
+#: view/common/header.phtml:143
 msgid "Primary navigation"
 msgstr ""
 
@@ -843,23 +851,23 @@ msgstr ""
 msgid "Projects"
 msgstr ""
 
-#: config/amira-pages.php:43
+#: config/amira-pages.php:44
 msgid "Projects across the AMRCs"
 msgstr ""
 
-#: config/amira-pages.php:58
+#: config/amira-pages.php:59
 msgid "Projects side by side"
 msgstr ""
 
-#: config/amira-pages.php:31
+#: config/amira-pages.php:32
 msgid "Projects, sections and the primary materials they produce."
 msgstr ""
 
-#: config/amira-pages.php:33
+#: config/amira-pages.php:34
 msgid "Public-facing media from the Cluster."
 msgstr ""
 
-#: config/amira-pages.php:60
+#: config/amira-pages.php:61
 msgid "Publication trends & networks"
 msgstr ""
 
@@ -875,7 +883,7 @@ msgstr ""
 msgid "Query"
 msgstr ""
 
-#: config/amira-pages.php:72
+#: config/amira-pages.php:73
 msgid "RDF, dump & CC0 metadata"
 msgstr ""
 
@@ -887,7 +895,7 @@ msgstr ""
 msgid "Read the full text"
 msgstr ""
 
-#: config/amira-pages.php:34
+#: config/amira-pages.php:35
 msgid "Read the metadata at a glance."
 msgstr ""
 
@@ -903,7 +911,7 @@ msgstr ""
 msgid "Records"
 msgstr ""
 
-#: config/amira-pages.php:64
+#: config/amira-pages.php:65
 msgid "Records grouped by meaning"
 msgstr ""
 
@@ -928,7 +936,7 @@ msgstr ""
 msgid "Report an error in this record"
 msgstr ""
 
-#: config/amira-pages.php:71
+#: config/amira-pages.php:72
 msgid "Requesting material & who to ask"
 msgstr ""
 
@@ -985,7 +993,7 @@ msgstr[1] ""
 msgid "Search linked records by title"
 msgstr ""
 
-#: helper/SiteChrome.php:202
+#: helper/SiteChrome.php:232
 msgid "Search records, people, places, subjects…"
 msgstr ""
 
@@ -1030,15 +1038,15 @@ msgstr ""
 msgid "Selected relationship"
 msgstr ""
 
-#: config/theme.ini:365
+#: config/theme.ini:367
 msgid "Show institutional marks"
 msgstr ""
 
-#: view/common/header.phtml:141
+#: view/common/header.phtml:144
 msgid "Show submenu for “%s”"
 msgstr ""
 
-#: config/theme.ini:367
+#: config/theme.ini:369
 msgid "Show the University of Bayreuth and Africa Multiple marks in the footer. Untick for partner sites that should not carry those marks."
 msgstr ""
 
@@ -1050,7 +1058,7 @@ msgstr ""
 msgid "Showing %1$s–%2$s of %3$s matching records"
 msgstr ""
 
-#: config/theme.ini:161
+#: config/theme.ini:163
 msgid "Shown as an Access row in “Cite this record” on every record page of this site, e.g. “This media content is not freely available. Please contact us to request access.” Leave empty to show nothing."
 msgstr ""
 
@@ -1075,7 +1083,7 @@ msgstr ""
 msgid "Sort by"
 msgstr ""
 
-#: config/amira-pages.php:44
+#: config/amira-pages.php:45
 msgid "Sources, media & datasets"
 msgstr ""
 
@@ -1099,19 +1107,19 @@ msgstr ""
 msgid "Submit"
 msgstr ""
 
-#: view/common/header.phtml:101
+#: view/common/header.phtml:104
 msgid "Switch to dark mode"
 msgstr ""
 
-#: view/common/header.phtml:100
+#: view/common/header.phtml:103
 msgid "Switch to light mode"
 msgstr ""
 
-#: config/amira-pages.php:54
+#: config/amira-pages.php:55
 msgid "Talks & recordings"
 msgstr ""
 
-#: config/amira-pages.php:42
+#: config/amira-pages.php:43
 msgid "The Cluster's thematic areas"
 msgstr ""
 
@@ -1129,7 +1137,7 @@ msgstr ""
 msgid "The full text could not be loaded. Try again"
 msgstr ""
 
-#: config/amira-pages.php:32
+#: config/amira-pages.php:33
 msgid "The named entities that link every record together."
 msgstr ""
 
@@ -1202,11 +1210,11 @@ msgstr ""
 msgid "To install this app, tap the Share button, then “Add to Home Screen”."
 msgstr ""
 
-#: view/common/header.phtml:99
+#: view/common/header.phtml:102
 msgid "Toggle dark mode"
 msgstr ""
 
-#: config/amira-pages.php:51
+#: config/amira-pages.php:52
 msgid "Topics & keywords"
 msgstr ""
 
@@ -1247,7 +1255,7 @@ msgstr ""
 msgid "Value must be an integer"
 msgstr ""
 
-#: config/amira-pages.php:62
+#: config/amira-pages.php:63
 msgid "Video trends & playlists"
 msgstr ""
 
@@ -1283,7 +1291,7 @@ msgstr ""
 msgid "Wikidata entity"
 msgstr ""
 
-#: config/amira-pages.php:69
+#: config/amira-pages.php:70
 msgid "Workers in/from Bahia"
 msgstr ""
 
@@ -1295,7 +1303,7 @@ msgstr ""
 msgid "Write to the DRE: %s"
 msgstr ""
 
-#: config/amira-pages.php:55
+#: config/amira-pages.php:56
 msgid "Writers in residence"
 msgstr ""
 

@@ -349,7 +349,7 @@ final class RecordAccess extends AbstractHelper
 
     /**
      * Catalogue name used in access prose and mail subjects: keeps the concise
-     * "AMIRA" on AMIRA (or when no site is present) and uses the site's own
+     * "AMIRA" on AMIRA, in any language (or when no site is present) and uses the site's own
      * title on every other site.
      */
     private function catalogueName(): string
@@ -359,7 +359,7 @@ final class RecordAccess extends AbstractHelper
             if (!$site) {
                 return 'AMIRA';
             }
-            if (method_exists($site, 'slug') && (string) $site->slug() === SiteChrome::PAGES_SITE_SLUG) {
+            if (method_exists($site, 'slug') && SiteChrome::describes($site, $this->getView())) {
                 return 'AMIRA';
             }
             $title = trim((string) $site->title());

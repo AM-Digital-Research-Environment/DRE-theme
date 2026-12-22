@@ -411,7 +411,7 @@ final class CollectionStats extends AbstractHelper
     }
 
     /**
-     * Whether the current site is AMIRA (or has no slug, as in minimal unit
+     * Whether the current site is AMIRA, in any language (or has no slug, as in minimal unit
      * test doubles). Sub-sites such as ICDL do not carry AMIRA's templates and
      * item sets, so zero counts there are expected rather than an error.
      */
@@ -422,7 +422,7 @@ final class CollectionStats extends AbstractHelper
             if (!$site || !method_exists($site, 'slug')) {
                 return true;
             }
-            return (string) $site->slug() === SiteChrome::PAGES_SITE_SLUG;
+            return SiteChrome::describes($site, $this->getView());
         } catch (\Throwable $e) {
             return true;
         }

@@ -148,6 +148,7 @@ jobs:
             config/theme.ini \
             asset/css/style.css \
             view/layout/layout.phtml \
+            language/fr.mo \
             theme.jpg \
             README.md \
             CHANGELOG.md \

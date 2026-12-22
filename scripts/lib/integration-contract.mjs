@@ -32,6 +32,9 @@
  *   registers   every identity authority in the table (`label`,
  *               `canonical`) has the same label in the theme's REGISTERS for
  *               its canonical host
+ *   catalogues  a string the theme and a module both translate reads the
+ *               same in both `file`s; a module that is not checked out, or
+ *               has no such file yet, is passed over
  */
 
 /** Where the human-readable contract lives; it must name every entry. */
@@ -151,6 +154,33 @@ export const CONTRACT = [
       { type: 'includes', repo: 'theme', file: 'helper/CollectionStats.php', text: ["'DRESearch\\Search\\CorpusCounts'", '->forSite($siteId)'] },
       { type: 'reads', repo: 'theme', files: ['helper/CollectionStats.php', 'view/common/banner.phtml'], keys: ['k', 'l', 'n', 's'] },
       { type: 'includes', repo: 'visualizations', file: 'src/Job/PrecomputeDashboards.php', text: ["'DRESearch\\Search\\CorpusCounts'", '->forSite($siteId)'] },
+    ],
+  },
+
+  // --- Languages (the Internationalisation module, by Daniel Berthereau) -------
+  {
+    id: 'languageList',
+    kind: 'view helper',
+    owner: 'internationalisation',
+    checks: [
+      { type: 'includes', repo: 'theme', file: 'helper/SiteLanguages.php', text: ["has('languageList')", "languageList('site_groups')", "languageList('locale_sites')", "languageList('current_page')"] },
+      { type: 'includes', repo: 'theme', file: 'view/common/header.phtml', text: ["partial('common/language-switcher'"] },
+    ],
+  },
+  {
+    id: 'internationalisation_site_groups',
+    kind: 'global setting',
+    owner: 'internationalisation',
+    checks: [
+      { type: 'includes', repo: 'theme', file: 'helper/SiteChrome.php', text: ["GROUPS_SETTING = 'internationalisation_site_groups'"] },
+    ],
+  },
+  {
+    id: 'language/fr.po',
+    kind: 'shared strings',
+    owner: 'theme',
+    checks: [
+      { type: 'catalogues', file: 'language/fr.po', modules: ['search', 'visualizations', 'linkedData', 'seo'] },
     ],
   },
 

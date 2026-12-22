@@ -15,14 +15,16 @@ use Laminas\View\Helper\AbstractHelper;
  * how a home page gets two <h1>s, or none. heading() and homeHeading() are
  * that rule, once.
  *
- * The page table describes one site, AMIRA (slug `amira`). Other sites on the
+ * The page table describes AMIRA: the site `amira` and its translations, the
+ * sites the Internationalisation module groups with it. Other sites on the
  * same installation and theme, such as the ICDL bibliography, build their
  * menu in Omeka's navigation and set their masthead and footer in their own
  * theme settings; they get an empty table, so none of AMIRA's menu copy or
  * count links attaches to a page of theirs that happens to share a slug.
  *
  *   $chrome = $this->plugin('SiteChrome');
- *   $chrome->pages($site)   config/amira-pages.php on the AMIRA site, empty lists elsewhere
+ *   $chrome->pages($site)   config/amira-pages.php on AMIRA's sites, empty lists elsewhere
+ *   SiteChrome::describes($site, $view)   whether a site is AMIRA, in any language
  *   $chrome->homeHeading()  the <h1> the home masthead renders, '' elsewhere
  *   $chrome->banner($site, $isHome)
  *   $chrome->slugOf($page) / navLink($page, …)   for the main menu
@@ -31,10 +33,17 @@ final class SiteChrome extends AbstractHelper
 {
     /**
      * The slug of the site config/amira-pages.php describes. A slug, not an id:
-     * it is what the page table's own links are built under (/s/amira/page/…),
-     * and the theme pins no Omeka ids.
+     * the theme pins no Omeka ids. Its translations are found through the
+     * language group (describes()), never by a slug of their own; their pages
+     * keep the English slugs, so the one table serves every language.
      */
     public const PAGES_SITE_SLUG = 'amira';
+
+    /**
+     * The Internationalisation module's global setting: site slug => the slugs
+     * of its translations, itself included.
+     */
+    private const GROUPS_SETTING = 'internationalisation_site_groups';
 
     /** What a site without a page table reads: no intros, descriptions or count links. */
     private const NO_PAGES = ['intros' => [], 'descriptions' => [], 'statPages' => []];
@@ -65,24 +74,45 @@ final class SiteChrome extends AbstractHelper
                 $site = null;
             }
         }
-        if (!$site || !self::describes($site)) {
+        if (!$site || !self::describes($site, $this->getView())) {
             return self::NO_PAGES;
         }
         return self::$pages ??= require dirname(__DIR__) . '/config/amira-pages.php';
     }
 
     /**
-     * Whether config/amira-pages.php describes this site.
+     * Whether this site is AMIRA: `amira` itself, or a site in its language
+     * group. Without the Internationalisation module there is no group, and
+     * only `amira` is.
      *
      * @param \Omeka\Api\Representation\SiteRepresentation $site
+     * @param mixed $view the renderer, whose `setting` helper reads the groups
      */
-    public static function describes($site): bool
+    public static function describes($site, $view): bool
     {
         try {
-            return (string) $site->slug() === self::PAGES_SITE_SLUG;
+            $slug = (string) $site->slug();
+            if ($slug === self::PAGES_SITE_SLUG) {
+                return true;
+            }
+            $groups = $view ? $view->setting(self::GROUPS_SETTING, []) : [];
+            return is_array($groups) && in_array(self::PAGES_SITE_SLUG, self::groupOf($slug, $groups), true);
         } catch (\Throwable $e) {
             return false;
         }
+    }
+
+    /**
+     * The slugs of the sites grouped with $slug. The module maps each slug to
+     * its group, either a list of slugs or an array keyed by them.
+     *
+     * @param array<mixed> $groups
+     * @return list<string>
+     */
+    public static function groupOf(string $slug, array $groups): array
+    {
+        $group = (array) ($groups[$slug] ?? []);
+        return array_map('strval', is_array(reset($group)) ? array_keys($group) : array_values($group));
     }
 
     /**

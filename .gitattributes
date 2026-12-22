@@ -4,6 +4,7 @@
 *.webp binary
 *.woff2 binary
 *.jpg binary
+*.mo binary
 
 # ==========================================================================
 # Release packaging

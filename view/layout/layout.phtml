@@ -252,6 +252,9 @@ if ($userBar) {
 		if ($this->themeSetting('research_shortlist') ?? true) {
 			$this->inlineScript()->prependFile($this->assetUrl('js/dist/shortlist.min.js'));
 		}
+		if ($this->SiteLanguages($site)) {
+			$this->inlineScript()->prependFile($this->assetUrl('js/dist/language-switcher.min.js'));
+		}
 		$this->inlineScript()
             ->prependFile($this->assetUrl('js/dist/theme-toggle.min.js'))
 			->prependFile($this->assetUrl('js/dist/navigation.min.js'))

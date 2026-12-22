@@ -93,6 +93,9 @@ $pwaEnabled = isset($pwaEnabled) ? (bool) $pwaEnabled : false;
 					<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
 				</button>
 				<?php endif; ?>
+			<?php // The other languages of this page; nothing on a site without translations.
+			      // Below $md the drawer carries them instead (common/menu-drawer). ?>
+			<?php echo $this->partial('common/language-switcher', ['site' => $site]); ?>
 			<?php // Both icons render; CSS reveals the active one based on body[data-theme],
 			      // which the head-script sets before first paint (no flash of wrong icon). ?>
 			<button class="theme-toggle" data-theme-toggle type="button"
@@ -126,7 +129,7 @@ $pwaEnabled = isset($pwaEnabled) ? (bool) $pwaEnabled : false;
 			</button>
 		</div>
 
-		<?php echo $this->partial('common/menu-drawer'); ?>
+		<?php echo $this->partial('common/menu-drawer', ['site' => $site]); ?>
 
 	</div>
 

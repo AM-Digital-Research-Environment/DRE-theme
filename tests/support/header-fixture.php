@@ -25,6 +25,16 @@ if (in_array('--dre-search-bar', $argv ?? [], true)) {
             . '<script type="application/json" id="dre-search-bar-state-' . $id . '">' . $bootstrap . '</script>';
     };
 }
+// `--languages`: the header on a site that Internationalisation pairs with a
+// French one (helper/SiteLanguages.php).
+if (in_array('--languages', $argv ?? [], true)) {
+    $site = new class extends ThemeNavSite { public function slug() { return 'a'; } };
+    $v->callbacks['languageList'] = fn(string $type) => [
+        'site_groups' => ['a' => ['a', 'a-fr'], 'a-fr' => ['a', 'a-fr']],
+        'locale_sites' => ['a' => 'en_US', 'a-fr' => 'fr'],
+        'current_page' => [['site' => 'a', 'url' => '/s/a/page/research'], ['site' => 'a-fr', 'url' => '/s/a-fr/page/research']],
+    ][$type];
+}
 echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Header fixture</title></head><body><a id="skipnav" href="#content">Skip to main content</a>';
 echo $v->render('common/header', ['site' => $site, 'userBar' => '', 'pwaEnabled' => true]);
 echo '<main id="content" class="container"><h1>Research archive</h1><p>Read and explore this collection.</p>';

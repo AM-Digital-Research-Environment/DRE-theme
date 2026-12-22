@@ -25,6 +25,10 @@ $escHtml = $this->plugin('escapeHtml');
 			><?php echo $escHtml($closeText); ?></button>
 		</div><!-- .navigation-controls -->
 
+		<?php // Above the menu, not below it: a slid-in submenu is positioned from the
+		      // top of the menu and may be longer, so it would cover what follows. ?>
+		<?php echo $this->partial('common/language-switcher', ['site' => $site ?? null, 'variant' => 'list']); ?>
+
 		<div id="menu-clones" class="menu-container">
 
 			<?php

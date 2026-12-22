@@ -1,0 +1,51 @@
+<?php
+/**
+ * The language switcher: this page in the site's other languages.
+ *
+ * The same path as the Internationalisation module's own template, so the
+ * module's switcher block renders like the header's. What it lists comes from
+ * helper/SiteLanguages.php, not from the module's `$locales`: that helper also
+ * answers on error pages and for pages without a translation.
+ *
+ * @var \Omeka\Api\Representation\SiteRepresentation|null $site
+ * @var string $variant 'menu' (a disclosure, in the header) or 'list' (links in a row, in the drawer)
+ */
+$languages = $this->SiteLanguages($site ?? null);
+if (!$languages) {
+    return;
+}
+$isList = ($variant ?? 'menu') === 'list';
+$translate = $this->plugin('translate');
+$escape = $this->plugin('escapeHtml');
+$escapeAttr = $this->plugin('escapeHtmlAttr');
+$currentCode = '';
+foreach ($languages as $language) {
+    if ($language['current']) {
+        $currentCode = $language['code'];
+    }
+}
+?>
+<div class="language-switcher<?php echo $isList ? ' language-switcher--list' : ''; ?>" data-language-switcher>
+    <?php if (!$isList): ?>
+    <?php // Named by its text ("Language EN"), so the visible code is part of the name.
+          // A disclosure of links, not a menu: Tab moves through them. ?>
+    <button class="language-switcher__toggle" type="button" aria-expanded="false" data-language-toggle>
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+        <span class="sr-only"><?php echo $escape($translate('Language')); ?> </span><span><?php echo $escape($currentCode); ?></span>
+    </button>
+    <?php endif; ?>
+    <ul class="language-switcher__list" aria-label="<?php echo $escapeAttr($translate('Available languages')); ?>">
+        <?php foreach ($languages as $language): ?>
+        <li>
+            <?php if ($language['current']): ?>
+            <span class="language-switcher__link is-current" aria-current="true" lang="<?php echo $escapeAttr($language['lang']); ?>"><?php echo $escape($language['name']); ?></span>
+            <?php else: ?>
+            <?php // data-language-keep: language-switcher.js gives the link the search and
+                  // filters now in the address, which DRE Search changes without a reload. ?>
+            <a class="language-switcher__link" href="<?php echo $escapeAttr($language['url']); ?>"
+                hreflang="<?php echo $escapeAttr($language['lang']); ?>" lang="<?php echo $escapeAttr($language['lang']); ?>"<?php echo $language['counterpart'] ? ' data-language-keep' : ''; ?>><?php echo $escape($language['name']); ?></a>
+            <?php endif; ?>
+        </li>
+        <?php endforeach; ?>
+    </ul>
+</div>

@@ -52,7 +52,7 @@
 
     function getFocusableElements(container) {
         return Array.from(container.querySelectorAll(
-            '.main-navigation__toggle, #menu-backer, .in-viewport > li > a'
+            '.main-navigation__toggle, #menu-backer, .language-switcher a, .in-viewport > li > a'
         )).filter(el => el.tabIndex >= 0 && !el.inert && el.getAttribute('aria-hidden') !== 'true');
     }
 
@@ -170,9 +170,11 @@
         drawer.removeAttribute('inert');
         toggle.classList.add('open');
 
-        const focusable = getFocusableElements(drawer);
-        if (focusable.length) {
-            focusable[0].focus();
+        // Not onto a language link: that would put the drawer's first stop on
+        // leaving the page rather than on its menu.
+        const first = getFocusableElements(drawer).find((el) => !el.closest('.language-switcher'));
+        if (first) {
+            first.focus();
         }
 
         navigationInDrawer = drawer.querySelector('.navigation');

@@ -4,9 +4,10 @@
   "description": "Africa Multiple — Digital Research Environment. An Omeka S theme for the Africa Multiple Cluster of Excellence (University of Bayreuth), built on a modern OKLCH design-token system with light/dark modes.",
   "scripts": {
     "start": "npm run watch",
-    "build": "npm run build:css && npm run build:js && npm run lint:css",
+    "build": "npm run build:css && npm run build:js && npm run build:mo && npm run lint:css",
     "build:css": "node scripts/build-css.mjs",
     "build:js": "node scripts/build-js.mjs",
+    "build:mo": "node scripts/build-mo.mjs",
     "watch": "node scripts/watch.mjs",
     "verify": "npm run lint:source && npm run build && npm run i18n:check && npm run test:unit && npm run audit:deps && node scripts/check-stale-css.mjs",
     "lint": "npm run lint:source && npm run lint:css",
