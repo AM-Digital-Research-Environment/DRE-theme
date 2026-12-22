@@ -19,6 +19,8 @@ $checks = 0;
 class LayoutStack implements Countable
 {
     public array $files = [];
+    /** Stylesheet URL → media, with Laminas' default for one that names none. */
+    public array $stylesheets = [];
     public array $attributes = [];
     public function __construct(private string $kind = 'stack') {}
     public function count(): int { return count($this->files); }
@@ -26,6 +28,7 @@ class LayoutStack implements Countable
     {
         if ($name === 'prependFile') array_unshift($this->files, $args[0]);
         elseif ($name === 'appendFile') $this->files[] = $args[0];
+        elseif ($name === 'prependStylesheet' || $name === 'appendStylesheet') $this->stylesheets[$args[0]] = $args[1] ?? 'screen';
         elseif ($name === 'setAttribute') $this->attributes[$args[0]] = (string) $args[1];
         elseif ($name === 'appendAttribute') $this->attributes[$args[0]] = trim(($this->attributes[$args[0]] ?? '') . ' ' . $args[1]);
         return $this;
@@ -72,6 +75,7 @@ class LayoutTestView extends ThemeTestView
     public array $elements = [];
     public ?LayoutStack $inline = null;
     public ?LayoutStack $head = null;
+    public ?LayoutStack $links = null;
     public function inlineScript(): LayoutStack { return $this->inline ??= new LayoutStack('script'); }
     public function headScript(): LayoutStack { return $this->head ??= new LayoutStack('script'); }
     public function htmlElement(string $tag): LayoutStack { return $this->elements[$tag] ??= new LayoutStack($tag); }
@@ -101,6 +105,7 @@ $render = function (array $themeSettings = [], string $requestUrl = 'https://the
     $view->themeSettings = $themeSettings;
     $view->settings = $settingsValues;
     $chain = new LayoutStack();
+    $view->links = $chain;
     foreach (['headMeta', 'headLink', 'headStyle'] as $helper) $view->callbacks[$helper] = fn() => $chain;
     // The content template has already prepended its title (pageTitle() does),
     // as it would have when Omeka renders the layout.
@@ -130,6 +135,9 @@ try {
     dre_check($failures, $checks, 'an unsaved masthead setting serves the bold brand (tracks theme.ini)',
         ($view->elements['body']->attributes['data-brand'] ?? null) === 'bold');
     dre_check($failures, $checks, 'the default brand seed is Uni-Grün', str_contains($html, '--primary-base: #009260;'));
+    $sheets = array_filter($view->links->stylesheets, fn($url) => str_contains($url, 'css/style.css'), ARRAY_FILTER_USE_KEY);
+    dre_check($failures, $checks, 'the stylesheet applies to every medium, or its print rules never do',
+        array_values($sheets) === ['all'], json_encode($sheets));
     $skipTarget = ltrim((string) $xpath->query('//a[@id="skipnav"]/@href')->item(0)?->nodeValue, '#');
     dre_check($failures, $checks, 'the skip link precedes the header and targets main',
         strpos($html, 'id="skipnav"') < strpos($html, 'class="main-header"')

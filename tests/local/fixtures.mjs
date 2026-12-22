@@ -32,7 +32,7 @@ export async function routeFixture(page, html, handle = () => false) {
         // utils.js is on every real page before any theme script (layout.phtml);
         // the specs then add the scripts under test.
         return route.fulfill({contentType: 'text/html', body: html.replace('</head>',
-            '<link rel="stylesheet" href="/themes/dre/asset/css/style.css">'
+            '<link rel="stylesheet" media="all" href="/themes/dre/asset/css/style.css">'
             + `<script src="/themes/dre/${themeScript('utils')}"></script></head>`)});
     });
 }

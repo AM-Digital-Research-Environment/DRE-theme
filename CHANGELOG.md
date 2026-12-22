@@ -25,6 +25,7 @@ to create.
 - **A media without a title is no longer headed by a web address.** Omeka falls back to the source, so most of AMIRA's media pages, lists and breadcrumbs showed a long URL. They now show the media's alt text, or its item's title with the media's number when there are several. Video players get the same name, which a screen reader announces.
 - **A card headed by a linked property shows the linked record's title**, not its URL, when a site's browse heading or description setting names such a property.
 - **A long title no longer pushes a phone's page sideways.**
+- **The print styles apply.** The stylesheet was linked for screens only, so a printed record or PDF kept the menu, buttons and dark colours. A record now prints as designed: linked records in full, browse cards one under the other, long abstracts across pages, and each outside address once.
 
 ## [2.67.1] - 2026-12-22
 

@@ -65,7 +65,9 @@ $this->headTitle()->setSeparator(' · ');
 if ($this->themeSetting('title_installation')) {
     $this->headTitle()->append($this->setting('installation_title', 'Omeka S'));
 }
-$this->headLink()->prependStylesheet($this->assetUrl('css/style.css'));
+// 'all', not Laminas' default of 'screen', which would keep the print rules at
+// the end of the sheet (utilities/_print.scss) from ever applying.
+$this->headLink()->prependStylesheet($this->assetUrl('css/style.css'), 'all');
 // NOTE: Omeka core's FontAwesome webfont (css/iconfonts.css + fa-solid-900.woff2,
 // ~91 KiB/page) is intentionally NOT loaded. The theme draws all of its icons as
 // inline Lucide-style SVG and the svg-icon mask mixin in _mixins.scss; the few

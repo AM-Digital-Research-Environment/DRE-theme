@@ -3,7 +3,7 @@
 //
 // $recordChrome (a displayValues() option, default true) sets the heading
 // level: h2 group titles on a record page. Blocks that embed a record's values
-// under their own heading (item-with-metadata) pass false for h4 titles.
+// under their own heading (item-with-metadata) pass false for h3 titles.
 
 $translate = $this->plugin('translate');
 $format = $this->plugin('TranslateFormat');
@@ -166,9 +166,11 @@ $fullTextWhole = '1' === $this->params()->fromQuery('full-text');
                             <span class="record-fulltext__size"><?php echo $escape($format->translate('about %s words', $fullText['words'])); ?></span>
                         </span>
                         <?php else:
+                            // Labelled with its own address: print need not repeat it.
+                            $isBareAddress = 'uri' === $valueType && $this->ValueReader()->isBareAddress($value);
                             $withSeriesNumber = $term === 'dcterms:isPartOf' && $seriesNumber !== ''
                                 && $isResource && $value->valueResource(); ?>
-                        <span class="value-content<?php echo $withSeriesNumber ? ' value-content--series' : ''; ?>"><?php
+                        <span class="value-content<?php echo $withSeriesNumber ? ' value-content--series' : ''; ?><?php echo $isBareAddress ? ' value-content--address' : ''; ?>"><?php
                             // Resource values: render the link ourselves with an aspect-
                             // preserving ('medium') thumbnail. The core resource data type
                             // hard-codes linkPretty('square'), which centre-crops wide

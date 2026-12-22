@@ -62,6 +62,12 @@
         break-inside: avoid;
     }
 
+    // An abstract or a transcript runs on: kept whole, it left most of the
+    // page before it blank.
+    .record__group--prose .property {
+        break-inside: auto;
+    }
+
     // ----------------------------------------------------------------------
     // Chrome off. Navigation, theme toggle, search, footer band, pagination,
     // drawer, back-to-top, admin bar — interaction has no meaning on paper.
@@ -81,7 +87,8 @@
     .site-banner__search,
     .site-banner__column,
     .site-banner__flag,
-    .block-mirador {
+    .block-mirador,
+    .viewer-media-links {
         display: none !important;
     }
 
@@ -129,9 +136,40 @@
 
     // Cards flatten to hairline-ruled entries; masonry's absolute positioning
     // cannot paginate, so the grid falls back to flow.
+    // !important: Masonry writes the container's height and each card's place
+    // as inline styles, and moves the cards by transform when the page takes
+    // the width of the paper.
+    .resource-grid {
+        display: block;
+        height: auto !important;
+    }
+
     .resource-grid .resource {
-        position: static;
+        position: static !important;
+        width: 100% !important;
+        margin-bottom: var(--space-4);
+        transform: none !important;
+        transition: none !important;
         box-shadow: none;
+    }
+
+    // On screen the linked records scroll in a box of their own; on paper that
+    // box would cut the list. The filters, sort and pager around it only work
+    // on screen: what remains is the count and the page of records.
+    .connections {
+        max-height: none;
+        overflow: visible;
+    }
+
+    .connection {
+        break-inside: avoid;
+    }
+
+    .resources-linked__overview,
+    .resources-linked__filter,
+    .resources-linked__status a,
+    .resources-linked__chevron {
+        display: none;
     }
 
     // Entrance motion starts from opacity 0: reveal-on-scroll hides cards until
@@ -188,8 +226,12 @@
         word-break: break-all;
     }
 
-    // A formatted citation already spells its DOI / URL out as the link text.
-    #content .record-apparatus__citation a::after {
+    // Already spelled out, as the link's own text (a formatted citation's DOI,
+    // a permanent link, a URI without a label), or a step up this site.
+    #content .record-apparatus__citation a::after,
+    #content .record-apparatus__value--address a::after,
+    #content .value-content--address a::after,
+    #content a.breadcrumb-trail__link::after {
         content: none;
     }
 

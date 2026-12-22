@@ -36,8 +36,10 @@ $icons = $this->plugin('RecordIdentifiers');
         <div class="record-apparatus__row<?php echo $layout !== 'token' ? ' record-apparatus__row--' . $escAttr($layout) : ''; ?>">
             <dt><?php echo $escHtml($row['label']); ?></dt>
             <dd>
-                <?php foreach ($row['values'] as $value): ?>
-                    <span class="record-apparatus__value"><?php
+                <?php foreach ($row['values'] as $value):
+                    // The text spells the address out, whole or as a DOI: print adds no second copy.
+                    $spelledOut = ($value['href'] ?? '') !== '' && str_ends_with($value['href'], $value['label']); ?>
+                    <span class="record-apparatus__value<?php echo $spelledOut ? ' record-apparatus__value--address' : ''; ?>"><?php
                         $detail = ($value['detail'] ?? '') !== ''
                             ? ' <span class="record-apparatus__detail">' . $escHtml($value['detail']) . '</span>'
                             : '';
