@@ -34,6 +34,7 @@ to create.
 - **Sorting on a phone.** The two sort lists were too narrow to read what was chosen. They now have room for it, with the button below them.
 - **Number, date and duration fields** follow the installed Numeric Data Types module again. The theme's older copies of its three templates turned away the decimals that version 1.14 and later accept, and are removed.
 - **Contact bar.** Placing contact details above the header without entering any no longer leaves an empty strip there.
+- **Core's advanced search** (shown when DRE Search is not installed) lays each condition out in a row again on Omeka S 4.3, instead of stacking its lists and field.
 
 ## [2.67.1] - 2026-12-22
 

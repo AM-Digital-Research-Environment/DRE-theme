@@ -166,3 +166,12 @@ form#advanced-search .multi-value .field-meta {
     min-height: var(--size-control-md);
     padding-right: calc(var(--size-control-md) + var(--space-2));
 }
+
+// One condition of that form is a row of lists and a field. This theme's fields
+// are full width, which broke every row into a stack: they share it instead,
+// and wrap on a phone.
+form#advanced-search .inputs .value > :is(select, input[type="text"]) {
+    flex: 1 1 9.5rem;
+    width: auto;
+    min-width: 0;
+}
