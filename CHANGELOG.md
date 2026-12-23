@@ -11,6 +11,8 @@ to create.
 
 ## [Unreleased]
 
+## [2.70.0] - 2026-12-23
+
 ### Added
 
 - **The live tests cover the French site**: its home page and a record, their language, headings and field names, and that a French record shows the blocks of the English one.
@@ -1065,7 +1067,8 @@ were also checked in local compiled fixtures at mobile and desktop widths.
 Versions before 2.30.2 are documented in
 [GitHub Releases](https://github.com/AM-Digital-Research-Environment/DRE-theme/releases).
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.69.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.70.0...HEAD
+[2.70.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.69.0...v2.70.0
 [2.69.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.68.0...v2.69.0
 [2.68.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.67.1...v2.68.0
 [2.67.1]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.67.0...v2.67.1
