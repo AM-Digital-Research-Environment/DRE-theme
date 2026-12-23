@@ -25,7 +25,7 @@ require_once __DIR__ . '/SiteChrome.php';
  *
  * DRE Visualizations is deliberately not a source. Its Collection Overview
  * figures are DRESearch's CorpusCounts copied into a snapshot, which the module
- * keeps in private storage (2.29+) and withdraws on every Omeka write. Reading
+ * keeps in private storage (2.29+) and refreshes after edits. Reading
  * it would couple the theme to the module's internals for a staler copy of
  * step 2. Theme ≤2.35 read the pre-2.29 public asset/data tree, which no
  * longer exists, so that branch had silently stopped matching.

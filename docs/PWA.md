@@ -65,10 +65,11 @@ readable.
 A theme **cannot usefully register a service worker** on an Omeka S site:
 
 - Omeka serves theme files from `/themes/<theme>/asset/…`.
-- The site lives at `/s/<slug>/…`.
+- The site lives at its own address, `/s/<slug>/…` or, with DRE Site URLs,
+  another such as AMIRA's `/amira/…`.
 - A service worker’s default scope is its own directory, and a worker can only
   control pages **at or below** its own path. `/themes/<theme>/asset/` is **not** a
-  parent of `/s/<slug>/`, so a theme-shipped worker could only claim
+  parent of either, so a theme-shipped worker could only claim
   `/themes/<theme>/asset/…` — which contains no navigable pages. Useless.
 - Widening the scope to `/` requires the server to send a
   **`Service-Worker-Allowed`** response header for the worker file — that’s web-server

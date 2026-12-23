@@ -149,6 +149,10 @@ To add a locale, copy the template to `<locale>.po`, translate the `msgstr` valu
 
 Each language is an Omeka site, paired with the others by the [Internationalisation](https://gitlab.com/Daniel-KM/Omeka-S-module-Internationalisation) module. The header (and, on small screens, the menu drawer) then offers the current page in the other languages. Give **every** site its own locale: the module leaves out a site that inherits the global one. A site grouped with `amira` is treated as AMIRA throughout, so its pages keep AMIRA's English slugs.
 
+Omeka keeps the blocks of record pages per site, and a new site starts from the theme's defaults, without the image viewer (`mirador`) or the similar records (`dreSimilarItems`). So copy them from the first site: open **Theme → Configure resource pages** on both sites and give the new one the same blocks in the same order.
+
+The field names on record pages come from the resource templates. The theme translates those listed in `config/field-labels.php`; a label added to a template shows in English until it is added there and to the catalogue.
+
 ## Theme settings
 
 Theme settings are per site, so several Omeka sites can share the theme. The main menu is always the site's own Omeka navigation. The menu's section intros and page descriptions, and the pages the masthead counts link to, are AMIRA's (`config/amira-pages.php`) and apply only to the site with the slug `amira` and the sites the Internationalisation module groups with it. On any other site, such as the ICDL bibliography, the menu panels carry no intros or descriptions, and the masthead counts are plain rows that list only the corpora the site holds. That site sets its own masthead, footer description and social links below.

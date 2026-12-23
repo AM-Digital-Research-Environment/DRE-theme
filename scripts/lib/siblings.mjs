@@ -2,8 +2,8 @@
  * Where the sibling module checkouts live, relative to this repository.
  *
  * The local checkouts are named after their GitHub repositories (DRESearch,
- * DREVisualizations, DRE-LinkedData, DRE-SEO). CI's workflows check DRE Search out
- * under the older alias `DRE-Search`, so that name stays a fallback: the first
+ * DREVisualizations, DRE-LinkedData, DRE-SEO, DRE-SiteUrls). CI's workflows check
+ * DRE Search out under the older alias `DRE-Search`, so that name stays a fallback: the first
  * candidate that exists wins, and when none does the canonical name is
  * returned so a "not found" message names the folder a contributor should
  * create. Every script and test that reaches into a sibling resolves it here,
@@ -20,6 +20,7 @@ export const SIBLINGS = {
   visualizations: ['DREVisualizations'],
   linkedData: ['DRE-LinkedData'],
   seo: ['DRE-SEO'],
+  siteUrls: ['DRE-SiteUrls'],
 };
 
 /**

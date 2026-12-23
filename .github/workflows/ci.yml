@@ -126,7 +126,7 @@ jobs:
   # this theme's chrome (DESIGN.md: "tested together with theme chrome"). It
   # skips when the siblings are absent, as in the job above, so this job lays
   # the repositories out side by side, as on a contributor's machine. It also
-  # checks the PHP and DOM contract with all four modules
+  # checks the PHP and DOM contract with all five modules
   # (docs/INTEGRATION-CONTRACT.md): every helper, service, route, facet,
   # custom property, event and global the theme and a module share must still
   # exist on both sides; under CI=true a module that is not checked out fails.
@@ -155,6 +155,10 @@ jobs:
         with:
           repository: AM-Digital-Research-Environment/DRE-LinkedData
           path: DRE-LinkedData
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: AM-Digital-Research-Environment/DRE-SiteUrls
+          path: DRE-SiteUrls
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: DRE-theme/.nvmrc

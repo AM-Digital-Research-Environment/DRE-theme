@@ -111,16 +111,6 @@
         }
     };
 
-    /** Resolve a custom property to its raw computed string (lengths, numbers). */
-    ns.cssValue = (name, fallback) => {
-        try {
-            const value = window.getComputedStyle(getProbe()).getPropertyValue(name);
-            return (value && value.trim()) || fallback || '';
-        } catch {
-            return fallback || '';
-        }
-    };
-
     /**
      * Whether the active theme is dark.
      *

@@ -85,7 +85,6 @@ custom properties or OKLCH values cannot always be passed directly.
 | --- | --- |
 | `DRETokens.cssColor('--primary')` | Resolve the live CSS color to `rgb()` or `rgba()`. |
 | `DRETokens.cssFont('--font-body')` | Resolve the active font stack. |
-| `DRETokens.cssValue('--space-4')` | Read an arbitrary computed token. |
 | `DRETokens.toRGB(value)` | Convert a browser-parseable color to sRGB. |
 | `DRETokens.isDark()` | Read the resolved theme mode. |
 | `DRETokens.onThemeChange(callback)` | Subscribe to mode changes and receive an unsubscribe function. |

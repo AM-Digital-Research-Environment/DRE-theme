@@ -157,6 +157,28 @@ export const CONTRACT = [
     ],
   },
 
+  {
+    id: 'DRESiteUrls\\SiteUrls',
+    kind: 'service',
+    owner: 'siteUrls',
+    checks: [
+      { type: 'includes', repo: 'siteUrls', file: 'config/module.config.php', text: ['namespace DRESiteUrls;', 'SiteUrls::class => SiteUrls::class'] },
+      {
+        type: 'includes', repo: 'siteUrls', file: 'src/SiteUrls.php',
+        text: ['namespace DRESiteUrls;', re(String.raw`public function isActive\(\)\s*:\s*bool`), re(String.raw`public function siteUrl\(string \$slug, bool \$absolute = true\)\s*:\s*string`)],
+      },
+      {
+        type: 'members', provider: { repo: 'siteUrls', file: 'src/SiteUrls.php', pattern: String.raw`public function (\w+)\(` },
+        consumers: [
+          { repo: 'seo', file: 'src/Service/SiteHosts.php', pattern: String.raw`\$this->call\('(\w+)'` },
+          { repo: 'linkedData', file: 'src/Service/Factory.php', pattern: String.raw`\$siteUrls->(\w+)\(` },
+        ],
+      },
+      { type: 'includes', repo: 'seo', file: 'src/Service/SiteHosts.php', text: ["'DRESiteUrls\\SiteUrls'"] },
+      { type: 'includes', repo: 'linkedData', file: 'src/Service/Factory.php', text: ["->has('DRESiteUrls\\SiteUrls')"] },
+    ],
+  },
+
   // --- Languages (the Internationalisation module, by Daniel Berthereau) -------
   {
     id: 'languageList',
@@ -180,7 +202,7 @@ export const CONTRACT = [
     kind: 'shared strings',
     owner: 'theme',
     checks: [
-      { type: 'catalogues', file: 'language/fr.po', modules: ['search', 'visualizations', 'linkedData', 'seo'] },
+      { type: 'catalogues', file: 'language/fr.po', modules: ['search', 'visualizations', 'linkedData', 'seo', 'siteUrls'] },
     ],
   },
 
@@ -223,6 +245,17 @@ export const CONTRACT = [
     ],
   },
 
+  // --- The theme's own URL parameters, read elsewhere ------------------------
+  {
+    id: 'lr_page',
+    kind: 'URL parameters',
+    owner: 'theme',
+    checks: [
+      { type: 'includes', repo: 'theme', file: 'helper/ConnectionQuery.php', text: ["$query['lr_page']", "$query['lr_property']"] },
+      { type: 'includes', repo: 'seo', file: 'src/Service/HeadMetadata.php', text: [re(String.raw`RECORD_PAGING_PARAMS = \[[^\]]*'lr_page'[^\]]*'lr_property'`)] },
+    ],
+  },
+
   // --- The search bar's public styling surface -------------------------------
   {
     id: '--dre-search-bar-*',
@@ -257,6 +290,7 @@ export const CONTRACT = [
     owner: 'theme',
     checks: [
       { type: 'includes', repo: 'theme', file: 'view/omeka/site/item/show.phtml', text: ["$this->trigger('view.show.before')"] },
+      { type: 'includes', repo: 'theme', file: 'view/omeka/site/media/show.phtml', text: ["$this->trigger('view.show.before')"] },
       { type: 'includes', repo: 'visualizations', file: 'Module.php', text: ["'view.show.before'"] },
     ],
   },
@@ -277,7 +311,9 @@ export const CONTRACT = [
     owner: 'theme',
     checks: [
       { type: 'includes', repo: 'theme', file: 'view/omeka/site/item/browse.phtml', text: ["$this->trigger('view.browse.after')"] },
-      { type: 'includes', repo: 'seo', file: 'Module.php', text: ["'view.browse.after'"] },
+      { type: 'includes', repo: 'theme', file: 'view/omeka/site/item-set/browse.phtml', text: ["$this->trigger('view.browse.after')"] },
+      { type: 'includes', repo: 'theme', file: 'view/hierarchy/site/index/hierarchy.phtml', text: ["$this->trigger('view.browse.after')"] },
+      { type: 'includes', repo: 'seo', file: 'Module.php', text: ["'Omeka\\Controller\\Site\\Item', 'view.browse.after'", "'Omeka\\Controller\\Site\\ItemSet', 'view.browse.after'"] },
       { type: 'includes', repo: 'linkedData', file: 'Module.php', text: ["'view.browse.after'"] },
     ],
   },

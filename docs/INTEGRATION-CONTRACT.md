@@ -1,7 +1,7 @@
 # Integration contract: the theme and its modules
 
-The theme and the four DRE modules (DRE Search, DRE Visualizations, DRE SEO and
-DRE Linked Data) are separate repositories, released separately, and installed
+The theme and the five DRE modules (DRE Search, DRE Visualizations, DRE SEO,
+DRE Linked Data and DRE Site URLs) are separate repositories, released separately, and installed
 into one Omeka site independently. Beyond the design tokens, which
 [`DESIGN-INTEGRATION.md`](DESIGN-INTEGRATION.md) owns, they depend on each other
 through names: view helpers, a service, a route and its parameters, a search
@@ -29,7 +29,7 @@ npm run check:contract   # with the modules checked out beside this repository
 
 `scripts/check-integration-contract.mjs` asserts, against the sibling checkouts
 (`../DRESearch` or CI's `../DRE-Search`, `../DREVisualizations`, `../DRE-SEO`,
-`../DRE-LinkedData`; `scripts/lib/siblings.mjs` finds them), that every helper
+`../DRE-LinkedData`, `../DRE-SiteUrls`; `scripts/lib/siblings.mjs` finds them), that every helper
 is still registered under its exact name in the module's `config/module.config.php`,
 that the service is registered and keeps the method and keys the theme reads,
 that the profile, facet, route and URL parameters exist in DRE Search, that DRE
@@ -57,6 +57,7 @@ red run can also mean that a module changed first: fix whichever side drifted.
 | `dreBreadcrumb` | view helper | DRE SEO | `view/common/breadcrumb.phtml` | *Home › record* |
 | `dreLinkedData` | view helper | DRE Linked Data | `helper/RecordLinkedData.php`; DRE SEO | page URL as permanent link, no RDF or *Same as* rows |
 | `DRESearch\Search\CorpusCounts` | service | DRE Search | `helper/CollectionStats.php`; DRE Visualizations | counts from the Omeka API |
+| `DRESiteUrls\SiteUrls` | service | DRE Site URLs | DRE SEO; DRE Linked Data | every site at Omeka's `/s/{slug}` |
 | `languageList` | view helper | Internationalisation | `helper/SiteLanguages.php` | no language switcher |
 | `internationalisation_site_groups` | global setting | Internationalisation | `helper/SiteChrome.php` | only the site `amira` is AMIRA |
 | `language/fr.po` | shared strings | theme | every module's `language/fr.po` | — |
@@ -64,6 +65,7 @@ red run can also mean that a module changed first: fix whichever side drifted.
 | `research_items` | search profile | DRE Search | `helper/ProjectCollections.php` | (with Search installed) a search that fails |
 | `project_id_s` | search facet | DRE Search | `helper/ProjectCollections.php` | (with Search installed) a search that fails |
 | `dreSearchProjectRecords` | resource-page block | DRE Search | `view/omeka/site/item/show.phtml` | the linked-resources list stays |
+| `lr_page`, `lr_property` | URL parameters | theme, `helper/ConnectionQuery.php` | DRE SEO | (renamed) paged record pages leave the index |
 | `--dre-search-bar-*` | CSS custom properties | DRE Search | `asset/sass/components/header/_search.scss` | the bar's own defaults |
 | `view.show.before` | page event | theme templates | DRE Visualizations | dashboards without their scripts |
 | `view.show.after` | page event | theme templates | DRE SEO, DRE Linked Data | no meta, JSON-LD or alternate links |
@@ -251,6 +253,18 @@ helper first.
   logs); a throw is reported through `IntegrationWarning`. Visualizations
   stores no corpus statistics.
 
+### `DRESiteUrls\SiteUrls`
+
+- **Provider:** DRE Site URLs, `config/module.config.php`
+  (`service_manager.invokables`) and `src/SiteUrls.php`; its
+  `docs/INTEGRATION.md` describes every method.
+- **Consumers:** DRE SEO, `src/Service/SiteHosts.php` (which host's robots.txt,
+  sitemap and absolute URLs a site has), and DRE Linked Data,
+  `src/Service/Factory.php` (the record page an RDF description names). Both ask
+  `isActive()` first and hold the service untyped. The theme needs no call: it
+  builds links through Omeka's router, which the module already changes.
+- **Absent, or its rules switched off:** every site is at `/s/{slug}`.
+
 ## Languages
 
 Each language is an Omeka site of its own, and Daniel Berthereau's
@@ -324,6 +338,16 @@ DRE Search's resource-page block (`resource_page_block_layouts`, placed in
 in the item's main blocks: when it rendered something, the generic
 `linkedResources` list is dropped (on a project it lists the same records), and
 it is moved to the head of the context blocks.
+
+## The theme's own URL parameters
+
+### `lr_page`, `lr_property`
+
+- **Provider:** the theme, `helper/ConnectionQuery.php`: the page and the
+  relationship filter of a record's Linked resources.
+- **Consumer:** DRE SEO, `src/Service/HeadMetadata.php`
+  (`RECORD_PAGING_PARAMS`): the only parameters a record page keeps indexable.
+- **Renamed on one side:** those pages turn `noindex`, silently.
 
 ## The search bar's styling surface
 
@@ -419,7 +443,7 @@ site-wide head output.
 ### `window.DRETokens`
 
 - **Provider:** the theme, `asset/js/dre-token-bridge.js`, on every page:
-  `cssColor`, `cssFont`, `cssValue`, `toRGB`, `isDark`, `onThemeChange`
+  `cssColor`, `cssFont`, `toRGB`, `isDark`, `onThemeChange`
   ([`DESIGN-INTEGRATION.md`](DESIGN-INTEGRATION.md), "JavaScript token bridge").
 - **Consumers:** DRE Search, `src/svelte/lib/tokenBridge.ts` (`toRGB`,
   `cssColor`, `cssFont`, `isDark`, `onThemeChange`); DRE Visualizations,

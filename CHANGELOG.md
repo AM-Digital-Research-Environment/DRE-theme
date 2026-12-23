@@ -11,6 +11,30 @@ to create.
 
 ## [Unreleased]
 
+### Added
+
+- **The live tests cover the French site**: its home page and a record, their language, headings and field names, and that a French record shows the blocks of the English one.
+- **The integration contract lists DRE Site URLs**, which DRE SEO and DRE Linked Data call, and the `lr_page` and `lr_property` parameters DRE SEO reads. The check covers the three other templates that trigger the page events DRE SEO listens to.
+
+### Changed
+
+- **An annotation closes on a click outside it.** It stayed open over the text until its own button was pressed again.
+- *Clear filters* on the Linked resources block is now **Clear all filters**, as in DRE Search and DRE Visualizations.
+- **The release checks also stop on an unexpected folder** in the package, and CI on a translation that was edited but not compiled.
+- **The deployment guide describes the visualisation snapshot as it works now**: ordinary edits refresh it by themselves, and only making something private withdraws it. The README says how to give a translated site the record-page blocks of the first one.
+
+### Fixed
+
+- **Field names on French records are in French.** Labels set in a resource template (*Parent project*, *Place of Origin*, *Photographer*) stayed in English, as did the relationship names in Linked resources. In French, an editor is now *Responsable d’édition* and a publisher *Éditeur*.
+- **Keyboard focus shows on the green masthead.** Its outline was the page's green on green; it now takes the masthead's own ink. The search field there keeps its own outline and spacing.
+- **Keyboard focus shows on the Linked resources filters and the bookmark of a card**, which had an outline without a colour.
+- **The focus halo follows the light and dark toggle.** It kept the light colours when a visitor chose dark on a light system, and the reverse.
+- **Mirador's toolbar buttons highlight under the pointer again.** A rule written against the theme's old global button style removed it.
+
+### Removed
+
+- `DRETokens.cssValue()`, which nothing used.
+
 ## [2.69.0] - 2026-12-22
 
 ### Changed
