@@ -11,7 +11,7 @@ import { getSurface, smokeSurfaces } from './surfaces.mjs';
 test('the published visualization snapshot contains its required datasets', async ({ request }) => {
     const root = SNAPSHOT_ROOT;
     const response = await request.get(`${root}current.json`);
-    expect(response.status(), 'The visualization snapshot is withdrawn or missing (any Omeka write withdraws it): run DRE Visualizations → Regenerate now')
+    expect(response.status(), 'The visualization snapshot is withdrawn or missing (making a record private withdraws it until the automatic refresh): check its job log, or run DRE Visualizations → Regenerate now')
         .toBe(200);
     const manifest = await response.json();
     expect(manifest.generationId).toMatch(/^[0-9]{8}T[0-9]{6}Z-[a-f0-9]{12}$/);

@@ -180,14 +180,14 @@ jobs:
             done
           done < "$RUNNER_TEMP/paths.txt"
 
-          # The root is allowlisted: a new top-level file must be classified,
+          # The root is allowlisted: a new top-level file or folder must be classified,
           # either shipped (add it here) or export-ignored in .gitattributes.
-          ROOT_ALLOWED='CHANGELOG.md CITATION.cff DESIGN.md LICENSE PRODUCT.md README.md composer.json theme.jpg'
+          ROOT_ALLOWED='CHANGELOG.md CITATION.cff DESIGN.md LICENSE PRODUCT.md README.md composer.json theme.jpg asset/ config/ docs/ helper/ language/ view/'
           unexpected="$(comm -23 \
-            <(sed -n 's|^DRE-theme/\([^/][^/]*\)$|\1|p' "$RUNNER_TEMP/paths.txt" | sort -u) \
+            <(sed -n 's|^DRE-theme/\([^/][^/]*/\{0,1\}\).*$|\1|p' "$RUNNER_TEMP/paths.txt" | sort -u) \
             <(printf '%s\n' $ROOT_ALLOWED | sort))"
           if [ -n "$unexpected" ]; then
-            echo "::error::unclassified file(s) at the package root: $(echo $unexpected)"
+            echo "::error::unclassified file(s) or folder(s) at the package root: $(echo $unexpected)"
             echo "::error::export-ignore them in .gitattributes or add them to ROOT_ALLOWED in release.yml"
             fail=1
           fi

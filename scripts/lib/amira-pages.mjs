@@ -78,6 +78,13 @@ export function statPage(metric) {
  */
 export const AMIRA_BASE = '/amira';
 
+/**
+ * The French AMIRA site, a translation grouped with the first by the
+ * Internationalisation module. For the live tests only: the theme itself never
+ * names a translation's slug (SiteChrome::describes()).
+ */
+export const AMIRA_FR_BASE = '/s/amira-fr';
+
 /** `/amira/page/<slug>` for a slug the data file knows; throws for one it does not. */
 export function amiraPagePath(slug) {
     if (!amiraSlugs().has(slug)) throw new Error(`config/amira-pages.php has no page ${slug}`);

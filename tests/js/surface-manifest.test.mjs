@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { AMIRA_BASE } from '../../scripts/lib/amira-pages.mjs';
+import { AMIRA_BASE, AMIRA_FR_BASE } from '../../scripts/lib/amira-pages.mjs';
 import { surfaceGroups, surfaces } from '../browser/surfaces.mjs';
 
 test('surface manifest has unique ids and stable ownership metadata', () => {
@@ -11,7 +11,7 @@ test('surface manifest has unique ids and stable ownership metadata', () => {
     for (const surface of surfaces) {
         assert.match(surface.id, /^[a-z0-9-]+$/);
         assert.ok(surfaceGroups.includes(surface.group), `${surface.id} has an unknown group`);
-        assert.ok(surface.path.startsWith(`${AMIRA_BASE}/`), `${surface.id} is not on AMIRA`);
+        assert.ok([AMIRA_BASE, AMIRA_FR_BASE].some((base) => surface.path.startsWith(`${base}/`)), `${surface.id} is not on AMIRA`);
         assert.ok(surface.owners.length > 0, `${surface.id} needs an owner`);
         assert.ok(surface.selectors.includes('h1'), `${surface.id} needs a document-heading contract`);
         assert.ok(surface.states.length > 0, `${surface.id} needs at least one state`);

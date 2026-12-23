@@ -5,7 +5,7 @@
  * marks the deliberately small production-monitoring sample; the remaining
  * entries are available for focused audit runs and manual evidence gathering.
  */
-import { AMIRA_BASE, amiraPagePath } from '../../scripts/lib/amira-pages.mjs';
+import { AMIRA_BASE, AMIRA_FR_BASE, amiraPagePath } from '../../scripts/lib/amira-pages.mjs';
 
 // AMIRA page paths come from config/amira-pages.php, the slugs the theme's
 // menu and banner link to, so the inventory cannot name a page the theme
@@ -75,6 +75,30 @@ export const surfaces = [
         selectors: ['h1', 'main', '.block-mirador', '[aria-label="Workspace"]'],
         states: ['Mirador ready', 'rich metadata', 'linked resources', 'visualizations'],
         smoke: true,
+    },
+    // The French site: tests/browser/french.spec.mjs, which compares it with
+    // the English one. Not in the Lighthouse sample: the templates are the same.
+    {
+        id: 'home-fr',
+        label: 'French home',
+        group: 'core',
+        path: `${AMIRA_FR_BASE}/page/home`,
+        mode: 'stable',
+        owners: ['DRE-theme', 'DRESearch', 'DRE-Visualizations'],
+        selectors: ['h1', 'header', 'main', 'footer'],
+        states: ['French'],
+        smoke: false,
+    },
+    {
+        id: 'item-record-fr',
+        label: 'French item record',
+        group: 'core',
+        path: `${AMIRA_FR_BASE}/item/32328`,
+        mode: 'stable-sample',
+        owners: ['DRE-theme', 'DRE-Visualizations', 'Mirador'],
+        selectors: ['h1', 'main', '.block-mirador'],
+        states: ['French', 'translated field names', 'the English record\'s blocks'],
+        smoke: false,
     },
     {
         id: 'item-set-browse',

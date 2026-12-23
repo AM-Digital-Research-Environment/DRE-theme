@@ -4,9 +4,9 @@
  *
  *   node scripts/check-stale-css.mjs
  *
- * asset/css/style.css and asset/js/dist/ are committed, because they are what
- * Omeka serves and the release zip carries no toolchain. So a Sass or script
- * change that was never rebuilt ships the old output. In CI the checkout is
+ * asset/css/style.css, asset/js/dist/ and language/*.mo are committed, because
+ * they are what Omeka serves and the release zip carries no toolchain. So a
+ * Sass, script or translation change that was never rebuilt ships the old output. In CI the checkout is
  * clean, so if the fresh build changed a committed output, the committed copy
  * was stale: that fails.
  *
@@ -39,6 +39,14 @@ const GROUPS = [
         outputs: ['asset/js/dist'],
         // `:(glob)` so `*` stops at the slash: dist/ is an output, not an input.
         inputs: [':(glob)asset/js/*.js', 'scripts/build-js.mjs', ...TOOLING],
+    },
+    {
+        // `verify` builds before i18n:check, which therefore always finds the
+        // .mo current: only this comparison sees one that was not committed.
+        label: 'Compiled translations freshness',
+        noun: 'the recompiled language/*.mo',
+        outputs: [':(glob)language/*.mo'],
+        inputs: [':(glob)language/*.po', 'scripts/build-mo.mjs', 'scripts/lib/po.mjs'],
     },
 ];
 
