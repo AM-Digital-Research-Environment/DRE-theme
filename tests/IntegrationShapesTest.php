@@ -24,6 +24,13 @@ $row = fn($id, $label, $resource) => ['property_id' => $id, 'property_label' => 
 $result = $v->LinkedConnections([[$row(7, 'Author', $a), $row(8, 'Author', $a), $row(7, 'Editor', $a), $row(7, 'Author', $b), $row(7, 'Author', $a)]]);
 dre_check($failures, $checks, 'same label across properties and alternate labels on one property remain distinct', count($result['facets']) === 3 && count($result['connections'][1]['rels']) === 3);
 dre_check($failures, $checks, 'duplicate values count distinct records', $result['facets'][0]['count'] === 2);
+$v->translations = ['Author' => 'Auteur'];
+$french = $v->LinkedConnections([[$row(7, 'Author', $a)]])['facets'][0];
+$filters = $v->helper('LinkedConnections')->relationshipFilters('/item/1', ['property' => 'items:', 'class' => null, 'search' => '', 'sort' => 'title'], 1,
+    ['items' => [['compound_id' => 'items:7-0', 'label' => 'Author', 'property_id' => 7, 'count' => 1, 'matched' => 1]]], ['items' => 1], ['items' => 'Items']);
+dre_check($failures, $checks, 'a template label is translated on the card and in the filters, and keeps its identity',
+    $french['label'] === 'Auteur' && $french['id'] === $result['facets'][0]['id'] && $filters[0]['links'][1]['label'] === 'Auteur', json_encode([$french, $filters]));
+$v->translations = [];
 $v->callbacks['url'] = fn($route, $params = []) => '/s/a/' . ($params['controller'] ?? 'cross-site-search') . '/' . ($params['action'] ?? '');
 $site = new ThemeNavSite();
 foreach ([0 => true, 1 => false, 2 => false, 3 => true] as $depth => $hasGrandchild) {
@@ -97,8 +104,8 @@ $v->callbacks['thumbnail'] = fn() => '';
 $compound = 'items:7-0,234';
 $data = ['subjectValues' => [[$row(7, 'Author', $a)]], 'totalCount' => 2, 'setTotal' => 40, 'typeTotals' => ['items' => 2, 'media' => 0], 'page' => 1, 'perPage' => 1,
     'resourceType' => 'items', 'resourceProperty' => $compound, 'resourcePropertiesAll' => ['items' => [
-        ['compound_id' => $compound, 'label' => 'Author', 'label_is_translatable' => false, 'property_id' => 7, 'count' => 30, 'matched' => 2],
-        ['compound_id' => 'items:8-0', 'label' => 'Editor', 'label_is_translatable' => false, 'property_id' => 8, 'count' => 10, 'matched' => 0]], 'media' => []],
+        ['compound_id' => $compound, 'label' => 'Author', 'property_id' => 7, 'count' => 30, 'matched' => 2],
+        ['compound_id' => 'items:8-0', 'label' => 'Editor', 'property_id' => 8, 'count' => 10, 'matched' => 0]], 'media' => []],
     'resourceClasses' => [['id' => 5, 'label' => 'person', 'count' => 1], ['id' => 0, 'label' => '', 'count' => 1]], 'resourceClass' => null, 'sort' => 'title-desc',
     'objectResource' => $a, 'connectionSearch' => 'A'];
 $v->callbacks['ConnectionPage'] = fn() => $data;
@@ -108,7 +115,7 @@ $text = fn($node) => trim(preg_replace('/\s+/u', ' ', $node->textContent));
 dre_check($failures, $checks, 'the head leads with the whole linked set, not the page',
     $text($xp->query('//*[contains(@class,"resources-linked__summary")]')->item(0)) === '40 linked records');
 dre_check($failures, $checks, 'the status line places the page within the matching records',
-    str_contains($text($xp->query('//*[@data-lr-status]')->item(0)), 'Showing 1–1 of 2 matching records') && $xp->query('//*[@data-lr-status]//a[@data-connection-link][.="Clear filters"]')->length === 1);
+    str_contains($text($xp->query('//*[@data-lr-status]')->item(0)), 'Showing 1–1 of 2 matching records') && $xp->query('//*[@data-lr-status]//a[@data-connection-link][.="Clear all filters"]')->length === 1);
 dre_check($failures, $checks, 'the selected relationship is the current filter link, with its whole-set count',
     $xp->query('//a[@aria-current="true"][contains(@class,"lr-facet")][contains(.,"Author")][contains(.,"2")]')->length === 1);
 dre_check($failures, $checks, 'a relationship the search empties is listed but not linked',
@@ -131,7 +138,7 @@ $doc = new DOMDocument(); @$doc->loadHTML('<?xml encoding="utf-8"?>' . $html); $
 dre_check($failures, $checks, 'an unknown relationship or kind in the URL stays current and undoable',
     $xp->query('//a[@aria-current="true"][contains(.,"Selected relationship")]')->length === 1
     && $xp->query('//a[@aria-current="true"][contains(.,"Selected kind of record")]')->length === 1
-    && $xp->query('//p[contains(@class,"connections__empty")]//a[.="Clear filters"]')->length === 1);
+    && $xp->query('//p[contains(@class,"connections__empty")]//a[.="Clear all filters"]')->length === 1);
 $v->callbacks['ConnectionPage'] = fn() => ['page' => 2, 'totalCount' => 3] + $data;
 $html = $v->render('omeka/site/index/linked-resources', ['resource' => $a]);
 dre_check($failures, $checks, 'a middle page links both ways, neither followed by crawlers',

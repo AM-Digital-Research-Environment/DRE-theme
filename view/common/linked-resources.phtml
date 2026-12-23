@@ -164,7 +164,7 @@ $renderFilters = function (array $links, string $labelledBy) use ($escape, $esca
         <p class="resources-linked__status" data-lr-status>
             <span><?php echo $escape($status); ?></span>
             <?php if ($narrowed): ?>
-            <a data-connection-link rel="nofollow" href="<?php echo $escapeAttr($clearUrl); ?>"><?php echo $escape($translate('Clear filters')); ?></a>
+            <a data-connection-link rel="nofollow" href="<?php echo $escapeAttr($clearUrl); ?>"><?php echo $escape($translate('Clear all filters')); ?></a>
             <?php endif; ?>
         </p>
         <?php endif; ?>
@@ -208,7 +208,7 @@ $renderFilters = function (array $links, string $labelledBy) use ($escape, $esca
         <p class="connections__empty" data-lr-status>
             <span><?php echo $escape($translate('No linked records match these filters.')); ?></span>
             <?php if ($narrowed): ?>
-            <a data-connection-link rel="nofollow" href="<?php echo $escapeAttr($clearUrl); ?>"><?php echo $escape($translate('Clear filters')); ?></a>
+            <a data-connection-link rel="nofollow" href="<?php echo $escapeAttr($clearUrl); ?>"><?php echo $escape($translate('Clear all filters')); ?></a>
             <?php endif; ?>
         </p>
         <?php endif; ?>

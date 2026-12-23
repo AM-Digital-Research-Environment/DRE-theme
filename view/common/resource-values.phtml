@@ -77,7 +77,9 @@ $fullTextWhole = '1' === $this->params()->fromQuery('full-text');
         <dl class="record__list">
         <?php foreach ($rendered as $term => [$propertyData, $propertyValues]):
             $property = $propertyData['property'];
-            $propertyLabel = $propertyData['alternate_label'] ?: $translate($property->label());
+            // A template's own label is translated like the vocabulary's: the ones
+            // AMIRA's templates use are listed in config/field-labels.php.
+            $propertyLabel = $translate($propertyData['alternate_label'] ?: $property->label());
             if ('term' === $labelInfo) {
                 $propertyTerm = $property->term();
             } elseif ('vocab' === $labelInfo) {

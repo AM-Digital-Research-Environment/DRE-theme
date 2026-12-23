@@ -88,7 +88,7 @@ msgstr ""
 msgid "A project’s collection."
 msgstr ""
 
-#: view/common/resource-values.phtml:166
+#: view/common/resource-values.phtml:168
 msgid "about %s words"
 msgstr ""
 
@@ -145,6 +145,14 @@ msgstr ""
 msgid "Access to this material"
 msgstr ""
 
+#: config/field-labels.php:76
+msgid "Actor"
+msgstr ""
+
+#: config/field-labels.php:77
+msgid "Addressee"
+msgstr ""
+
 #: view/common/dre-search-redirect.phtml:22
 msgid "Advanced item search"
 msgstr ""
@@ -185,8 +193,32 @@ msgstr ""
 msgid "Apply"
 msgstr ""
 
+#: config/field-labels.php:78
+msgid "Arranger"
+msgstr ""
+
+#: config/field-labels.php:79
+msgid "Artist"
+msgstr ""
+
+#: config/field-labels.php:80
+msgid "Artistic director"
+msgstr ""
+
+#: config/field-labels.php:81
+msgid "Associated name"
+msgstr ""
+
 #: config/amira-pages.php:54
 msgid "Audio series"
+msgstr ""
+
+#: config/field-labels.php:19
+msgid "Author(s)"
+msgstr ""
+
+#: config/field-labels.php:20
+msgid "Authors"
 msgstr ""
 
 #: config/amira-pages.php:47
@@ -241,12 +273,20 @@ msgstr ""
 msgid "Browser storage is unavailable. This list will last for this page only. Export it to keep a copy."
 msgstr ""
 
-#: view/common/resource-values.phtml:203
+#: view/common/resource-values.phtml:205
 msgid "by %s"
+msgstr ""
+
+#: config/field-labels.php:47
+msgid "Captured Date"
 msgstr ""
 
 #: view/common/search-empty.phtml:32
 msgid "Check the spelling, or try another form of the word."
+msgstr ""
+
+#: config/field-labels.php:82
+msgid "Cinematographer"
 msgstr ""
 
 #: view/common/record-apparatus.phtml:58
@@ -259,7 +299,7 @@ msgstr ""
 
 #: view/common/linked-resources.phtml:167
 #: view/common/linked-resources.phtml:211
-msgid "Clear filters"
+msgid "Clear all filters"
 msgstr ""
 
 #: view/common/shortlist.phtml:23
@@ -283,6 +323,22 @@ msgstr ""
 msgid "Collections@UBT, University of Bayreuth"
 msgstr ""
 
+#: config/field-labels.php:83
+msgid "Collector"
+msgstr ""
+
+#: config/field-labels.php:84
+msgid "Compiler"
+msgstr ""
+
+#: config/field-labels.php:85
+msgid "Composer"
+msgstr ""
+
+#: config/field-labels.php:25
+msgid "Conference / Proceedings"
+msgstr ""
+
 #: view/common/linked-resources.phtml:217
 msgid "Connection pages"
 msgstr ""
@@ -293,6 +349,10 @@ msgstr ""
 
 #: view/common/resource-page-block-layout/linked-resources.phtml:30
 msgid "Connections could not be loaded. Your previous results are still shown."
+msgstr ""
+
+#: config/field-labels.php:62
+msgid "Constituent"
 msgstr ""
 
 #: view/hierarchy/site/index/hierarchy.phtml:46
@@ -327,12 +387,52 @@ msgstr ""
 msgid "Copy permanent link"
 msgstr ""
 
+#: config/field-labels.php:48
+msgid "Copyright Date"
+msgstr ""
+
+#: config/field-labels.php:86
+msgid "Copyright holder"
+msgstr ""
+
+#: config/field-labels.php:57
+msgid "Country of origin"
+msgstr ""
+
+#: config/field-labels.php:49
+msgid "Created Date"
+msgstr ""
+
+#: config/field-labels.php:87
+msgid "Curator"
+msgstr ""
+
+#: config/field-labels.php:58
+msgid "Current Location"
+msgstr ""
+
+#: config/field-labels.php:88
+msgid "Data contributor"
+msgstr ""
+
 #: helper/BrowseSort.php:119
 msgid "Date added"
 msgstr ""
 
 #: helper/BrowseSort.php:76
 msgid "Default order"
+msgstr ""
+
+#: config/field-labels.php:36
+msgid "Defense date"
+msgstr ""
+
+#: config/field-labels.php:129
+msgid "degree granting institution"
+msgstr ""
+
+#: config/field-labels.php:63
+msgid "Depicts"
 msgstr ""
 
 #: helper/ResourceGroups.php:70
@@ -360,8 +460,16 @@ msgstr ""
 msgid "Digital Research Environment (DRE)"
 msgstr ""
 
+#: config/field-labels.php:89
+msgid "Director"
+msgstr ""
+
 #: view/common/header.phtml:92
 msgid "Dismiss"
+msgstr ""
+
+#: config/field-labels.php:50
+msgid "Display Date"
 msgstr ""
 
 #: config/amira-pages.php:49
@@ -382,6 +490,18 @@ msgstr ""
 
 #: view/common/dre-search-redirect.phtml:60
 msgid "DRE Search"
+msgstr ""
+
+#: config/field-labels.php:21
+msgid "Editor"
+msgstr ""
+
+#: config/field-labels.php:22
+msgid "Editors"
+msgstr ""
+
+#: config/field-labels.php:72
+msgid "Episode number"
 msgstr ""
 
 #: config/amira-pages.php:62
@@ -416,8 +536,20 @@ msgstr ""
 msgid "Fewer, broader terms cast a wider net."
 msgstr ""
 
+#: config/field-labels.php:90
+msgid "Film director"
+msgstr ""
+
+#: config/field-labels.php:91
+msgid "Filmmaker"
+msgstr ""
+
 #: view/common/record-linked-data.phtml:27
 msgid "Formats"
+msgstr ""
+
+#: config/field-labels.php:92
+msgid "Former owner"
 msgstr ""
 
 #: view/common/record-access.phtml:169
@@ -432,8 +564,12 @@ msgstr ""
 msgid "Full text"
 msgstr ""
 
-#: view/common/resource-values.phtml:164
+#: view/common/resource-values.phtml:166
 msgid "Full text loaded"
+msgstr ""
+
+#: config/field-labels.php:61
+msgid "Funded by"
 msgstr ""
 
 #: helper/ResourceGroups.php:176
@@ -452,8 +588,36 @@ msgstr ""
 msgid "Grid"
 msgstr ""
 
+#: config/field-labels.php:93
+msgid "Guest(s)"
+msgstr ""
+
+#: config/field-labels.php:130
+msgid "has subtitle"
+msgstr ""
+
+#: config/field-labels.php:131
+msgid "has translated title"
+msgstr ""
+
+#: config/field-labels.php:132
+msgid "has URL"
+msgstr ""
+
 #: view/common/breadcrumb.phtml:57
 msgid "Home"
+msgstr ""
+
+#: config/field-labels.php:94
+msgid "Host"
+msgstr ""
+
+#: config/field-labels.php:38
+msgid "Host institution"
+msgstr ""
+
+#: config/field-labels.php:64
+msgid "Host item"
 msgstr ""
 
 #: config/amira-pages.php:37
@@ -462,6 +626,10 @@ msgstr ""
 
 #: config/theme.ini:199
 msgid "Id of the Person item named under “Who to ask” on those cards, linked to their record and staff page. Empty: the address above answers."
+msgstr ""
+
+#: config/field-labels.php:43
+msgid "Identifier (ERef/EPub, Wikidata)"
 msgstr ""
 
 #: helper/ResourceGroups.php:150
@@ -482,6 +650,30 @@ msgstr ""
 
 #: config/amira-pages.php:48
 msgid "Institutions & bodies"
+msgstr ""
+
+#: config/field-labels.php:95
+msgid "Interviewee"
+msgstr ""
+
+#: config/field-labels.php:96
+msgid "Interviewer"
+msgstr ""
+
+#: config/field-labels.php:133
+msgid "is funded by"
+msgstr ""
+
+#: config/field-labels.php:40
+msgid "ISBN"
+msgstr ""
+
+#: config/field-labels.php:41
+msgid "ISSN"
+msgstr ""
+
+#: config/field-labels.php:51
+msgid "Issued Date"
 msgstr ""
 
 #: view/common/record-notice.phtml:51
@@ -519,6 +711,10 @@ msgstr ""
 msgid "Items"
 msgstr ""
 
+#: config/field-labels.php:35
+msgid "Keywords"
+msgstr ""
+
 #: view/common/linked-resources.phtml:134
 msgid "Kind of record"
 msgstr ""
@@ -537,6 +733,10 @@ msgstr ""
 
 #: config/amira-pages.php:50
 msgid "Languages represented"
+msgstr ""
+
+#: config/field-labels.php:134
+msgid "latitude"
 msgstr ""
 
 #: helper/RecordApparatus.php:147
@@ -567,7 +767,7 @@ msgstr ""
 msgid "Loading connections…"
 msgstr ""
 
-#: view/common/resource-values.phtml:163
+#: view/common/resource-values.phtml:165
 msgid "Loading the full text…"
 msgstr ""
 
@@ -575,7 +775,11 @@ msgstr ""
 msgid "Locations"
 msgstr ""
 
-#: view/common/resource-values.phtml:202
+#: config/field-labels.php:135
+msgid "longitude"
+msgstr ""
+
+#: view/common/resource-values.phtml:204
 msgid "Machine-generated"
 msgstr ""
 
@@ -594,12 +798,28 @@ msgstr ""
 msgid "Media records"
 msgstr ""
 
+#: config/field-labels.php:97
+msgid "Member(s)"
+msgstr ""
+
 #: view/common/menu-drawer.phtml:7
 msgid "Mobile navigation"
 msgstr ""
 
+#: config/field-labels.php:98
+msgid "Moderator"
+msgstr ""
+
+#: config/field-labels.php:52
+msgid "Modified Date"
+msgstr ""
+
 #: view/common/record-access.phtml:176
 msgid "More about access"
+msgstr ""
+
+#: config/field-labels.php:99
+msgid "Musician"
 msgstr ""
 
 #: config/theme.ini:155
@@ -608,6 +828,10 @@ msgstr ""
 
 #: view/common/search-empty.phtml:34
 msgid "Names may appear transliterated — try a variant spelling."
+msgstr ""
+
+#: config/field-labels.php:100
+msgid "Narrator"
 msgstr ""
 
 #: view/common/linked-resources.phtml:220
@@ -648,7 +872,7 @@ msgstr ""
 msgid "No saved records yet."
 msgstr ""
 
-#: view/common/resource-values.phtml:183
+#: view/common/resource-values.phtml:185
 msgid "no. %s"
 msgstr ""
 
@@ -662,6 +886,14 @@ msgstr ""
 
 #: view/common/search-empty.phtml:30
 msgid "Nothing in the collections matched this search."
+msgstr ""
+
+#: config/field-labels.php:28
+msgid "Number in series"
+msgstr ""
+
+#: config/field-labels.php:29
+msgid "Number of pages"
 msgstr ""
 
 #: view/common/pagination.phtml:53
@@ -705,12 +937,28 @@ msgstr ""
 msgid "Organisations"
 msgstr ""
 
+#: config/field-labels.php:101
+msgid "Organizer"
+msgstr ""
+
 #: helper/ResourceGroups.php:104
 msgid "Origins & context"
 msgstr ""
 
 #: config/amira-pages.php:69
 msgid "Orishas — Gregório de Mattos Foundation"
+msgstr ""
+
+#: config/field-labels.php:102
+msgid "Other"
+msgstr ""
+
+#: config/field-labels.php:65
+msgid "Other format of"
+msgstr ""
+
+#: config/field-labels.php:66
+msgid "Other version of"
 msgstr ""
 
 #: view/common/pagination.phtml:50
@@ -722,9 +970,21 @@ msgstr ""
 msgid "Page %1$s of %2$s"
 msgstr ""
 
+#: config/field-labels.php:30
+msgid "Page count"
+msgstr ""
+
+#: config/field-labels.php:32
+msgid "Page end"
+msgstr ""
+
 #: view/error/404.phtml:15
 #: view/error/404.phtml:4
 msgid "Page not found"
+msgstr ""
+
+#: config/field-labels.php:31
+msgid "Page start"
 msgstr ""
 
 #: view/omeka/site/page/browse.phtml:10
@@ -743,8 +1003,20 @@ msgstr ""
 msgid "Pagination, top"
 msgstr ""
 
+#: config/field-labels.php:103
+msgid "Panelist"
+msgstr ""
+
+#: config/field-labels.php:60
+msgid "Parent project"
+msgstr ""
+
 #: view/omeka/site/media/show.phtml:21
 msgid "Part of %s"
+msgstr ""
+
+#: config/field-labels.php:104
+msgid "Patron"
 msgstr ""
 
 #: helper/CollectionStats.php:91
@@ -764,6 +1036,22 @@ msgstr ""
 msgid "Permanent link"
 msgstr ""
 
+#: config/field-labels.php:105
+msgid "Photographer"
+msgstr ""
+
+#: config/field-labels.php:55
+msgid "Place"
+msgstr ""
+
+#: config/field-labels.php:56
+msgid "Place of Origin"
+msgstr ""
+
+#: config/field-labels.php:27
+msgid "Place of publication"
+msgstr ""
+
 #: config/theme.ini:356
 msgid "Placeholder text inside the home masthead's search field on narrow screens. Leave blank for the default “Search records, people, places, subjects…”."
 msgstr ""
@@ -776,8 +1064,20 @@ msgstr ""
 msgid "Places mapped & georeferenced"
 msgstr ""
 
+#: config/field-labels.php:71
+msgid "Podcast series"
+msgstr ""
+
 #: helper/CollectionStats.php:115
 msgid "Podcasts"
+msgstr ""
+
+#: config/field-labels.php:67
+msgid "Preceding item"
+msgstr ""
+
+#: config/field-labels.php:26
+msgid "Presented at"
 msgstr ""
 
 #: view/common/linked-resources.phtml:218
@@ -790,15 +1090,27 @@ msgstr ""
 msgid "Primary navigation"
 msgstr ""
 
+#: config/field-labels.php:106
+msgid "Principal Investigator(s)"
+msgstr ""
+
 #: view/common/record-access.phtml:128
 msgid "principal investigator"
 msgid_plural "principal investigators"
 msgstr[0] ""
 msgstr[1] ""
 
-#: view/common/resource-values.phtml:216
+#: view/common/resource-values.phtml:218
 #: view/common/value-annotation-resource-values.phtml:42
 msgid "Private"
+msgstr ""
+
+#: config/field-labels.php:107
+msgid "Producer"
+msgstr ""
+
+#: config/field-labels.php:108
+msgid "Production company"
 msgstr ""
 
 #: helper/CollectionStats.php:87
@@ -817,20 +1129,44 @@ msgstr ""
 msgid "Projects, sections and the primary materials they produce."
 msgstr ""
 
+#: config/field-labels.php:109
+msgid "Provider"
+msgstr ""
+
 #: config/amira-pages.php:34
 msgid "Public-facing media from the Cluster."
+msgstr ""
+
+#: config/field-labels.php:136
+msgid "publication place"
 msgstr ""
 
 #: config/amira-pages.php:61
 msgid "Publication trends & networks"
 msgstr ""
 
+#: config/field-labels.php:24
+msgid "Publication type"
+msgstr ""
+
 #: helper/CollectionStats.php:111
 msgid "Publications"
 msgstr ""
 
+#: config/field-labels.php:33
+msgid "Published at"
+msgstr ""
+
+#: config/field-labels.php:23
+msgid "Publisher"
+msgstr ""
+
 #: helper/RecordAccess.php:90
 msgid "Publisher’s page (DOI)"
+msgstr ""
+
+#: config/field-labels.php:110
+msgid "Publishing director"
 msgstr ""
 
 #: view/common/main-header-search.phtml:17
@@ -841,11 +1177,15 @@ msgstr ""
 msgid "RDF, dump & CC0 metadata"
 msgstr ""
 
+#: config/field-labels.php:139
+msgid "RDSpace Handle"
+msgstr ""
+
 #: helper/RecordAccess.php:89
 msgid "RDSpace, University of Bayreuth"
 msgstr ""
 
-#: view/common/resource-values.phtml:165
+#: view/common/resource-values.phtml:167
 msgid "Read the full text"
 msgstr ""
 
@@ -861,12 +1201,20 @@ msgstr ""
 msgid "Record: %s"
 msgstr ""
 
+#: config/field-labels.php:111
+msgid "Recordist"
+msgstr ""
+
 #: view/common/record-access.phtml:85
 msgid "Records"
 msgstr ""
 
 #: config/amira-pages.php:65
 msgid "Records grouped by meaning"
+msgstr ""
+
+#: config/field-labels.php:69
+msgid "Related"
 msgstr ""
 
 #: view/common/linked-resources.phtml:122
@@ -890,6 +1238,14 @@ msgstr ""
 msgid "Report an error in this record"
 msgstr ""
 
+#: config/field-labels.php:112
+msgid "Reporter"
+msgstr ""
+
+#: config/field-labels.php:59
+msgid "Repository"
+msgstr ""
+
 #: config/amira-pages.php:72
 msgid "Requesting material & who to ask"
 msgstr ""
@@ -901,6 +1257,14 @@ msgstr ""
 #: view/common/header.phtml:77
 #: view/common/shortlist.phtml:9
 msgid "Research shortlist"
+msgstr ""
+
+#: config/field-labels.php:113
+msgid "Research team head"
+msgstr ""
+
+#: config/field-labels.php:114
+msgid "Research team member"
 msgstr ""
 
 #: helper/ResourceGroups.php:138
@@ -921,6 +1285,10 @@ msgstr ""
 
 #: view/common/shortlist.phtml:12
 msgid "Saved in this browser only. Export your list to keep or share it."
+msgstr ""
+
+#: config/field-labels.php:115
+msgid "Screenwriter"
 msgstr ""
 
 #: helper/PwaManifest.php:63
@@ -976,6 +1344,10 @@ msgstr ""
 msgid "Search with filters"
 msgstr ""
 
+#: config/field-labels.php:116
+msgid "Secretary"
+msgstr ""
+
 #: helper/LinkedConnections.php:198
 msgid "Selected kind of record"
 msgstr ""
@@ -1008,6 +1380,18 @@ msgstr ""
 msgid "Shown as an Access row in “Cite this record” on every record page of this site, e.g. “This media content is not freely available. Please contact us to request access.” Leave empty to show nothing."
 msgstr ""
 
+#: config/field-labels.php:117
+msgid "Signer"
+msgstr ""
+
+#: config/field-labels.php:118
+msgid "Singer"
+msgstr ""
+
+#: config/field-labels.php:39
+msgid "Site / blog"
+msgstr ""
+
 #: view/omeka/site/index/search.phtml:17
 msgid "Site pages"
 msgstr ""
@@ -1029,8 +1413,28 @@ msgstr ""
 msgid "Sort by"
 msgstr ""
 
+#: config/field-labels.php:119
+msgid "Sound engineer"
+msgstr ""
+
 #: config/amira-pages.php:45
 msgid "Sources, media & datasets"
+msgstr ""
+
+#: config/field-labels.php:137
+msgid "speaker"
+msgstr ""
+
+#: config/field-labels.php:120
+msgid "Speaker"
+msgstr ""
+
+#: config/field-labels.php:121
+msgid "Spokesperson"
+msgstr ""
+
+#: config/field-labels.php:122
+msgid "Sponsor"
 msgstr ""
 
 #: helper/RecordAccess.php:488
@@ -1053,6 +1457,10 @@ msgstr ""
 msgid "Submit"
 msgstr ""
 
+#: config/field-labels.php:68
+msgid "Succeeding item"
+msgstr ""
+
 #: view/common/header.phtml:104
 msgid "Switch to dark mode"
 msgstr ""
@@ -1063,6 +1471,14 @@ msgstr ""
 
 #: config/amira-pages.php:55
 msgid "Talks & recordings"
+msgstr ""
+
+#: config/field-labels.php:70
+msgid "Target audience"
+msgstr ""
+
+#: config/field-labels.php:123
+msgid "Television director"
 msgstr ""
 
 #: config/amira-pages.php:43
@@ -1079,7 +1495,7 @@ msgstr[1] ""
 msgid "The Digital Research Environment (DRE): %s"
 msgstr ""
 
-#: view/common/resource-values.phtml:165
+#: view/common/resource-values.phtml:167
 msgid "The full text could not be loaded. Try again"
 msgstr ""
 
@@ -1123,6 +1539,10 @@ msgstr ""
 msgid "These records come from %s. The project’s page presents them with its description, its team and their visualisations."
 msgstr ""
 
+#: config/field-labels.php:138
+msgid "thesis advisor"
+msgstr ""
+
 #: view/error/404.phtml:16
 msgid "This page does not exist, or it has moved. The record you were looking for may still be in the collection: try searching for it."
 msgstr ""
@@ -1159,6 +1579,22 @@ msgstr ""
 msgid "Topics & keywords"
 msgstr ""
 
+#: config/field-labels.php:124
+msgid "Transcriber"
+msgstr ""
+
+#: config/field-labels.php:74
+msgid "Transcript"
+msgstr ""
+
+#: config/field-labels.php:34
+msgid "Translated title"
+msgstr ""
+
+#: config/field-labels.php:125
+msgid "Translator"
+msgstr ""
+
 #: view/common/resource-page-block-layout/linked-resources.phtml:33
 msgid "Try again"
 msgstr ""
@@ -1171,8 +1607,20 @@ msgstr ""
 msgid "Undo clear"
 msgstr ""
 
+#: config/field-labels.php:37
+msgid "University"
+msgstr ""
+
 #: view/common/footer/footer-institutions.phtml:16
 msgid "University of Bayreuth"
+msgstr ""
+
+#: config/field-labels.php:42
+msgid "URN"
+msgstr ""
+
+#: config/field-labels.php:53
+msgid "Valid Date"
 msgstr ""
 
 #: view/common/value-annotation.phtml:11
@@ -1182,6 +1630,10 @@ msgstr ""
 
 #: config/amira-pages.php:63
 msgid "Video trends & playlists"
+msgstr ""
+
+#: config/field-labels.php:126
+msgid "Videographer"
 msgstr ""
 
 #: view/common/nav-menu.phtml:73
@@ -1194,6 +1646,10 @@ msgstr ""
 
 #: view/common/browse-layout-toggle.phtml:23
 msgid "View as"
+msgstr ""
+
+#: config/field-labels.php:127
+msgid "Vocalist"
 msgstr ""
 
 #: helper/RecordAccess.php:151
@@ -1212,7 +1668,11 @@ msgstr ""
 msgid "Who to ask"
 msgstr ""
 
-#: view/common/resource-values.phtml:195
+#: config/field-labels.php:44
+msgid "Wikidata"
+msgstr ""
+
+#: view/common/resource-values.phtml:197
 msgid "Wikidata entity"
 msgstr ""
 
@@ -1230,6 +1690,14 @@ msgstr ""
 
 #: config/amira-pages.php:56
 msgid "Writers in residence"
+msgstr ""
+
+#: config/field-labels.php:46
+msgid "Year"
+msgstr ""
+
+#: config/field-labels.php:73
+msgid "YouTube playlist"
 msgstr ""
 
 #: helper/CollectionStats.php:119

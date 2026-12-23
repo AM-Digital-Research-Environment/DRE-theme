@@ -39,7 +39,7 @@ final class LinkedConnections extends AbstractHelper
                 }
                 $propertyId = (int) $value['property_id'];
                 $rawLabel = ($value['property_alternate_label'] ?? '') ?: $value['property_label'];
-                $propertyLabel = ($value['property_alternate_label'] ?? '') ?: $translate($rawLabel);
+                $propertyLabel = $translate($rawLabel);
                 // Identity uses the untranslated label and vocabulary property,
                 // independently of Omeka's outer (label-only) grouping.
                 $key = 'p' . $propertyId . '-' . hash('sha256', $rawLabel);
@@ -136,7 +136,7 @@ final class LinkedConnections extends AbstractHelper
      * both link here. A relationship the URL names but no longer offers is
      * shown as the current one, so the block never silently switches filter.
      *
-     * @param array<string, list<array{compound_id: string, label: string, label_is_translatable?: bool, matched: int}>> $propertiesByType
+     * @param array<string, list<array{compound_id: string, label: string, matched: int}>> $propertiesByType
      * @param array<string, int> $typeTotals
      * @param array<string, string> $typeLabels translated, keyed by type
      * @param array{property: string, class: int|null, search: string, sort: string} $state
@@ -153,12 +153,12 @@ final class LinkedConnections extends AbstractHelper
             $links = [];
             // Literal msgids, so the extractor finds them.
             $all = ['compound_id' => $type . ':', 'label' => (string) ($grouped ? $translate('All') : $translate('All relationships')),
-                'label_is_translatable' => false, 'matched' => $typeTotals[$type] ?? 0];
+                'matched' => $typeTotals[$type] ?? 0];
             foreach (array_merge([$all], $propertiesByType[$type]) as $option) {
                 $current = $state['property'] === $option['compound_id'];
                 $known = $known || $current;
                 $links[] = [
-                    'label' => !empty($option['label_is_translatable']) ? (string) $translate($option['label']) : $option['label'],
+                    'label' => (string) $translate($option['label']),
                     'count' => $option['matched'],
                     'url' => self::stateUrl($baseUrl, ['property' => $option['compound_id']] + $state),
                     'current' => $current,

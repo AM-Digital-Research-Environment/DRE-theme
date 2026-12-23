@@ -93,7 +93,7 @@ test('whole-set filter links carry kind and sort, announce the result and keep f
         <ul class="lr-facets"><li><a data-connection-link href="${link}"${current ? ' aria-current="true"' : ''}>Person</a></li></ul>
         <form data-connection-form><input type="hidden" name="lr_property" value="items:7-0"><input name="lr_q" id="linked-resources-query" value="">
         <select name="lr_sort" id="linked-resources-sort"><option value="title" selected>A–Z</option></select><button>Apply</button></form>
-        ${current ? '<p data-lr-status><span>Showing 1–25 of 40 matching records</span> <a data-connection-link href="?">Clear filters</a></p>' : ''}</details>`;
+        ${current ? '<p data-lr-status><span>Showing 1–25 of 40 matching records</span> <a data-connection-link href="?">Clear all filters</a></p>' : ''}</details>`;
     const d = dom(`<div data-connection-endpoint="/index/linked-resources/1" data-loading="Loading" data-failed="Failed">
         <p data-connection-status role="status"></p>${block(false)}</div>`);
     const w = d.window, requests = [];

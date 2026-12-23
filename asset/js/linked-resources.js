@@ -90,7 +90,7 @@
             try {
                 if (push && stateKey(new URL(location.href)) !== state.key) history.pushState(null, '', destination);
             } catch { /* see above */ }
-            // The sentence alone: its line also holds the Clear filters link.
+            // The sentence alone: its line also holds the Clear all filters link.
             const result = replacement.querySelector('[data-lr-status] > span') || replacement.querySelector('.resources-linked__summary');
             say(result ? window.DREUtils.normaliseSpace(result.textContent) : '', true);
             if (active || focusLost()) (sameControl || replacement.querySelector('summary'))?.focus();

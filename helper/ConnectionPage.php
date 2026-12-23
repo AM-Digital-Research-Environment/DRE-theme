@@ -31,7 +31,7 @@ use Laminas\View\Helper\AbstractHelper;
  * and these are different queries (grouped counts, a title search, id paging),
  * on which a listener written for core's query could break.
  *
- * @phpstan-type PropertyGroup array{label: string, property_id: int, label_is_translatable: bool, compound_id: string, count: int, matched: int}
+ * @phpstan-type PropertyGroup array{label: string, property_id: int, compound_id: string, count: int, matched: int}
  * @phpstan-type ClassGroup array{id: int, label: string, count: int}
  */
 final class ConnectionPage extends AbstractHelper
@@ -148,16 +148,14 @@ final class ConnectionPage extends AbstractHelper
             $key = $row['property_id'] . ':' . $label;
             if (!isset($groups[$key])) {
                 $groups[$key] = ['label' => $label, 'property_id' => (int) $row['property_id'],
-                    'label_is_translatable' => false, 'ids' => [], 'count' => 0];
+                    'ids' => [], 'count' => 0];
             }
-            $groups[$key]['label_is_translatable'] = $groups[$key]['label_is_translatable'] || !$row['property_alternate_label'];
             $groups[$key]['ids'][] = $row['resource_template_property_id'] ?: 0;
             $groups[$key]['count'] += (int) ($row['total'] ?? 0);
         }
         $result = [];
         foreach ($groups as $group) {
             $result[] = ['label' => $group['label'], 'property_id' => $group['property_id'],
-                'label_is_translatable' => $group['label_is_translatable'],
                 'compound_id' => $type . ':' . $group['property_id'] . '-' . implode(',', array_unique($group['ids'])),
                 'count' => $group['count'], 'matched' => $group['count']];
         }

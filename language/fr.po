@@ -112,6 +112,12 @@ msgstr "L’accès peut y être restreint."
 msgid "Access to this material"
 msgstr "Accès à ce document"
 
+msgid "Actor"
+msgstr "Acteur ou actrice"
+
+msgid "Addressee"
+msgstr "Destinataire"
+
 msgid "Advanced item search"
 msgstr "Recherche de contenus avancée"
 
@@ -142,8 +148,26 @@ msgstr "AMIRA ne conserve que les descriptions de cette collection, pas les docu
 msgid "Apply"
 msgstr "Appliquer"
 
+msgid "Arranger"
+msgstr "Arrangement"
+
+msgid "Artist"
+msgstr "Artiste"
+
+msgid "Artistic director"
+msgstr "Direction artistique"
+
+msgid "Associated name"
+msgstr "Nom associé"
+
 msgid "Audio series"
 msgstr "Séries audio"
+
+msgid "Author(s)"
+msgstr "Auteur(s)"
+
+msgid "Authors"
+msgstr "Auteurs"
 
 msgid "Authors & named persons"
 msgstr "Auteurs, autrices et personnes citées"
@@ -187,8 +211,14 @@ msgstr "Le stockage du navigateur est indisponible. Cette liste ne sera conserv�
 msgid "by %s"
 msgstr "par %s"
 
+msgid "Captured Date"
+msgstr "Date de captation"
+
 msgid "Check the spelling, or try another form of the word."
 msgstr "Vérifiez l’orthographe ou essayez une autre forme du mot."
+
+msgid "Cinematographer"
+msgstr "Direction de la photographie"
 
 msgid "Citation style"
 msgstr "Style de citation"
@@ -196,8 +226,8 @@ msgstr "Style de citation"
 msgid "Cite this record"
 msgstr "Citer cette notice"
 
-msgid "Clear filters"
-msgstr "Effacer les filtres"
+msgid "Clear all filters"
+msgstr "Effacer tous les filtres"
 
 msgid "Clear list"
 msgstr "Vider la liste"
@@ -214,6 +244,18 @@ msgstr "Chroniques du Cluster"
 msgid "Collections@UBT, University of Bayreuth"
 msgstr "Collections@UBT, Université de Bayreuth"
 
+msgid "Collector"
+msgstr "Collecte"
+
+msgid "Compiler"
+msgstr "Compilation"
+
+msgid "Composer"
+msgstr "Composition"
+
+msgid "Conference / Proceedings"
+msgstr "Colloque / Actes"
+
 msgid "Connection pages"
 msgstr "Pages de ressources liées"
 
@@ -222,6 +264,9 @@ msgstr "Les ressources liées n’ont pas pu être chargées."
 
 msgid "Connections could not be loaded. Your previous results are still shown."
 msgstr "Les ressources liées n’ont pas pu être chargées. Vos résultats précédents restent affichés."
+
+msgid "Constituent"
+msgstr "Élément constitutif"
 
 msgid "Contains resources from:"
 msgstr "Contient des ressources de :"
@@ -244,11 +289,41 @@ msgstr "Copier le lien"
 msgid "Copy permanent link"
 msgstr "Copier le lien permanent"
 
+msgid "Copyright Date"
+msgstr "Date de copyright"
+
+msgid "Copyright holder"
+msgstr "Titulaire des droits"
+
+msgid "Country of origin"
+msgstr "Pays d’origine"
+
+msgid "Created Date"
+msgstr "Date de création"
+
+msgid "Curator"
+msgstr "Commissariat"
+
+msgid "Current Location"
+msgstr "Localisation actuelle"
+
+msgid "Data contributor"
+msgstr "Contribution aux données"
+
 msgid "Date added"
 msgstr "Date d’ajout"
 
 msgid "Default order"
 msgstr "Ordre par défaut"
+
+msgid "Defense date"
+msgstr "Date de soutenance"
+
+msgid "degree granting institution"
+msgstr "établissement de soutenance"
+
+msgid "Depicts"
+msgstr "Représente"
 
 msgid "Description"
 msgstr "Description"
@@ -268,8 +343,14 @@ msgstr "Environnement de recherche numérique"
 msgid "Digital Research Environment (DRE)"
 msgstr "Environnement de recherche numérique (DRE)"
 
+msgid "Director"
+msgstr "Réalisation"
+
 msgid "Dismiss"
 msgstr "Fermer"
+
+msgid "Display Date"
+msgstr "Date affichée"
 
 msgid "Document & media types"
 msgstr "Types de documents et de médias"
@@ -285,6 +366,15 @@ msgstr "Identifiant DRE"
 
 msgid "DRE Search"
 msgstr "DRE Search"
+
+msgid "Editor"
+msgstr "Responsable d’édition"
+
+msgid "Editors"
+msgstr "Responsables d’édition"
+
+msgid "Episode number"
+msgstr "Numéro d’épisode"
 
 msgid "Episode trends & transcripts"
 msgstr "Tendances et transcriptions des épisodes"
@@ -310,8 +400,17 @@ msgstr "Exporter la liste"
 msgid "Fewer, broader terms cast a wider net."
 msgstr "Des termes moins nombreux et plus généraux élargissent la recherche."
 
+msgid "Film director"
+msgstr "Réalisation du film"
+
+msgid "Filmmaker"
+msgstr "Cinéaste"
+
 msgid "Formats"
 msgstr "Formats"
+
+msgid "Former owner"
+msgstr "Ancien propriétaire"
 
 msgid "Found a mistake in this record? Tell %s."
 msgstr "Vous avez repéré une erreur dans cette notice ? Signalez-la à %s."
@@ -325,6 +424,9 @@ msgstr "Texte intégral"
 msgid "Full text loaded"
 msgstr "Texte intégral chargé"
 
+msgid "Funded by"
+msgstr "Financé par"
+
 msgid "Further details"
 msgstr "Autres informations"
 
@@ -337,14 +439,38 @@ msgstr "Aller à la page d’accueil"
 msgid "Grid"
 msgstr "Grille"
 
+msgid "Guest(s)"
+msgstr "Personne(s) invitée(s)"
+
+msgid "has subtitle"
+msgstr "sous-titre"
+
+msgid "has translated title"
+msgstr "titre traduit"
+
+msgid "has URL"
+msgstr "adresse web"
+
 msgid "Home"
 msgstr "Accueil"
+
+msgid "Host"
+msgstr "Hôte"
+
+msgid "Host institution"
+msgstr "Institution d’accueil"
+
+msgid "Host item"
+msgstr "Document hôte"
 
 msgid "How to reach the material, and how to reuse what AMIRA publishes."
 msgstr "Comment accéder aux documents et réutiliser ce que publie AMIRA."
 
 msgid "Id of the Person item named under “Who to ask” on those cards, linked to their record and staff page. Empty: the address above answers."
 msgstr "Identifiant du contenu Personne indiqué sous « À qui s’adresser » dans ces encadrés, avec un lien vers sa notice et sa page professionnelle. Vide : l’adresse ci-dessus répond."
+
+msgid "Identifier (ERef/EPub, Wikidata)"
+msgstr "Identifiant (ERef/EPub, Wikidata)"
 
 msgid "Identifiers & sources"
 msgstr "Identifiants et sources"
@@ -360,6 +486,24 @@ msgstr "Installer l’application"
 
 msgid "Institutions & bodies"
 msgstr "Institutions et organismes"
+
+msgid "Interviewee"
+msgstr "Personne interviewée"
+
+msgid "Interviewer"
+msgstr "Entretien mené par"
+
+msgid "is funded by"
+msgstr "financé par"
+
+msgid "ISBN"
+msgstr "ISBN"
+
+msgid "ISSN"
+msgstr "ISSN"
+
+msgid "Issued Date"
+msgstr "Date de publication"
 
 msgid "It comes from %1$s and describes material kept elsewhere: %2$s holds only this description and cannot supply the material itself."
 msgstr "Elle provient de : %1$s, et décrit un document conservé ailleurs : %2$s ne détient que cette description et ne peut pas fournir le document lui-même."
@@ -382,6 +526,9 @@ msgstr "Collections"
 msgid "Items"
 msgstr "Contenus"
 
+msgid "Keywords"
+msgstr "Mots-clés"
+
 msgid "Kind of record"
 msgstr "Type de notice"
 
@@ -396,6 +543,9 @@ msgstr "Langues"
 
 msgid "Languages represented"
 msgstr "Langues représentées"
+
+msgid "latitude"
+msgstr "latitude"
 
 msgid "Licence of the material"
 msgstr "Licence du document"
@@ -424,6 +574,9 @@ msgstr "Chargement du texte intégral…"
 msgid "Locations"
 msgstr "Lieux"
 
+msgid "longitude"
+msgstr "longitude"
+
 msgid "Machine-generated"
 msgstr "Généré automatiquement"
 
@@ -436,17 +589,32 @@ msgstr "Le média est indisponible."
 msgid "Media records"
 msgstr "Notices de médias"
 
+msgid "Member(s)"
+msgstr "Membre(s)"
+
 msgid "Mobile navigation"
 msgstr "Navigation mobile"
 
+msgid "Moderator"
+msgstr "Modération"
+
+msgid "Modified Date"
+msgstr "Date de modification"
+
 msgid "More about access"
 msgstr "En savoir plus sur l’accès"
+
+msgid "Musician"
+msgstr "Musicien ou musicienne"
 
 msgid "Name of the team or office answering the fallback email above (e.g. “the ICDL team”). Leave blank to name the Digital Research Environment (DRE)."
 msgstr "Nom de l’équipe ou du service qui répond à l’adresse électronique de secours ci-dessus (par exemple « l’équipe ICDL »). Laisser vide pour nommer l’Environnement de recherche numérique (DRE)."
 
 msgid "Names may appear transliterated — try a variant spelling."
 msgstr "Les noms peuvent être translittérés : essayez une variante orthographique."
+
+msgid "Narrator"
+msgstr "Narration"
 
 msgid "Next"
 msgstr "Suivant"
@@ -487,6 +655,12 @@ msgstr "Ne pas s’adresser à : %s, qui conserve les documents mais ne traite 
 msgid "Nothing in the collections matched this search."
 msgstr "Rien dans les collections ne correspond à cette recherche."
 
+msgid "Number in series"
+msgstr "Numéro dans la série"
+
+msgid "Number of pages"
+msgstr "Nombre de pages"
+
 msgid "of %s"
 msgstr "sur %s"
 
@@ -517,11 +691,23 @@ msgstr "ou l’équipe de recherche de : %s"
 msgid "Organisations"
 msgstr "Organisations"
 
+msgid "Organizer"
+msgstr "Organisation"
+
 msgid "Origins & context"
 msgstr "Origine et contexte"
 
 msgid "Orishas — Gregório de Mattos Foundation"
 msgstr "Orishas — Fondation Gregório de Mattos"
+
+msgid "Other"
+msgstr "Autre"
+
+msgid "Other format of"
+msgstr "Autre format de"
+
+msgid "Other version of"
+msgstr "Autre version de"
 
 msgid "Page"
 msgstr "Page"
@@ -529,8 +715,17 @@ msgstr "Page"
 msgid "Page %1$s of %2$s"
 msgstr "Page %1$s sur %2$s"
 
+msgid "Page count"
+msgstr "Nombre de pages"
+
+msgid "Page end"
+msgstr "Dernière page"
+
 msgid "Page not found"
 msgstr "Page introuvable"
+
+msgid "Page start"
+msgstr "Première page"
 
 msgid "Pages"
 msgstr "Pages"
@@ -544,8 +739,17 @@ msgstr "Pagination, bas de page"
 msgid "Pagination, top"
 msgstr "Pagination, haut de page"
 
+msgid "Panelist"
+msgstr "Intervention en table ronde"
+
+msgid "Parent project"
+msgstr "Projet parent"
+
 msgid "Part of %s"
 msgstr "Fait partie de %s"
+
+msgid "Patron"
+msgstr "Mécénat"
 
 msgid "People"
 msgstr "Personnes"
@@ -559,6 +763,18 @@ msgstr "Mémoires périphériques de la capoeira angola à Salvador"
 msgid "Permanent link"
 msgstr "Lien permanent"
 
+msgid "Photographer"
+msgstr "Photographe"
+
+msgid "Place"
+msgstr "Lieu"
+
+msgid "Place of Origin"
+msgstr "Lieu d’origine"
+
+msgid "Place of publication"
+msgstr "Lieu de publication"
+
 msgid "Placeholder text inside the home masthead's search field on narrow screens. Leave blank for the default “Search records, people, places, subjects…”."
 msgstr "Texte indicatif du champ de recherche de la bannière d’accueil sur les écrans étroits. Laisser vide pour le texte par défaut « Rechercher notices, personnes, lieux, sujets… »."
 
@@ -568,14 +784,26 @@ msgstr "Lieux et géoréférences"
 msgid "Places mapped & georeferenced"
 msgstr "Lieux cartographiés et géoréférencés"
 
+msgid "Podcast series"
+msgstr "Série de podcasts"
+
 msgid "Podcasts"
 msgstr "Podcasts"
+
+msgid "Preceding item"
+msgstr "Document précédent"
+
+msgid "Presented at"
+msgstr "Présenté à"
 
 msgid "Previous"
 msgstr "Précédent"
 
 msgid "Primary navigation"
 msgstr "Navigation principale"
+
+msgid "Principal Investigator(s)"
+msgstr "Responsable(s) scientifique(s)"
 
 msgid "principal investigator"
 msgid_plural "principal investigators"
@@ -585,6 +813,12 @@ msgstr[2] "responsables scientifiques"
 
 msgid "Private"
 msgstr "Privé"
+
+msgid "Producer"
+msgstr "Production"
+
+msgid "Production company"
+msgstr "Société de production"
 
 msgid "Projects"
 msgstr "Projets"
@@ -598,23 +832,44 @@ msgstr "Projets côte à côte"
 msgid "Projects, sections and the primary materials they produce."
 msgstr "Les projets, les sections et les sources primaires qu’ils produisent."
 
+msgid "Provider"
+msgstr "Fournisseur"
+
 msgid "Public-facing media from the Cluster."
 msgstr "Les médias du Cluster destinés au grand public."
+
+msgid "publication place"
+msgstr "lieu de publication"
 
 msgid "Publication trends & networks"
 msgstr "Tendances et réseaux des publications"
 
+msgid "Publication type"
+msgstr "Type de publication"
+
 msgid "Publications"
 msgstr "Publications"
 
+msgid "Published at"
+msgstr "Adresse de publication"
+
+msgid "Publisher"
+msgstr "Éditeur"
+
 msgid "Publisher’s page (DOI)"
 msgstr "Page de l’éditeur (DOI)"
+
+msgid "Publishing director"
+msgstr "Direction de la publication"
 
 msgid "Query"
 msgstr "Requête"
 
 msgid "RDF, dump & CC0 metadata"
 msgstr "RDF, export complet et métadonnées CC0"
+
+msgid "RDSpace Handle"
+msgstr "Handle RDSpace"
 
 msgid "RDSpace, University of Bayreuth"
 msgstr "RDSpace, Université de Bayreuth"
@@ -631,11 +886,17 @@ msgstr "Raison : %s"
 msgid "Record: %s"
 msgstr "Notice : %s"
 
+msgid "Recordist"
+msgstr "Prise de son"
+
 msgid "Records"
 msgstr "Notices"
 
 msgid "Records grouped by meaning"
 msgstr "Notices regroupées par sens"
+
+msgid "Related"
+msgstr "Ressource associée"
 
 msgid "Relationship"
 msgstr "Relation"
@@ -652,6 +913,12 @@ msgstr "Retirer"
 msgid "Report an error in this record"
 msgstr "Signaler une erreur dans cette notice"
 
+msgid "Reporter"
+msgstr "Reportage"
+
+msgid "Repository"
+msgstr "Dépôt"
+
 msgid "Requesting material & who to ask"
 msgstr "Demander un document et savoir à qui s’adresser"
 
@@ -660,6 +927,12 @@ msgstr "Documents de recherche"
 
 msgid "Research shortlist"
 msgstr "Sélection de recherche"
+
+msgid "Research team head"
+msgstr "Direction de l’équipe de recherche"
+
+msgid "Research team member"
+msgstr "Membre de l’équipe de recherche"
 
 msgid "Rights & access"
 msgstr "Droits et accès"
@@ -675,6 +948,9 @@ msgstr "Enregistrer la notice : %s"
 
 msgid "Saved in this browser only. Export your list to keep or share it."
 msgstr "Enregistré dans ce navigateur uniquement. Exportez votre liste pour la conserver ou la partager."
+
+msgid "Screenwriter"
+msgstr "Scénario"
 
 msgid "Search"
 msgstr "Rechercher"
@@ -706,6 +982,9 @@ msgstr "Rechercher dans ces notices"
 msgid "Search with filters"
 msgstr "Rechercher avec des filtres"
 
+msgid "Secretary"
+msgstr "Secrétariat"
+
 msgid "Selected kind of record"
 msgstr "Type de notice sélectionné"
 
@@ -730,6 +1009,15 @@ msgstr "%1$s–%2$s sur %3$s notices correspondantes"
 msgid "Shown as an Access row in “Cite this record” on every record page of this site, e.g. “This media content is not freely available. Please contact us to request access.” Leave empty to show nothing."
 msgstr "Affichée comme ligne Accès dans « Citer cette notice » sur chaque page de notice de ce site, par exemple « Ce média n’est pas librement accessible. Veuillez nous contacter pour en demander l’accès. » Laisser vide pour ne rien afficher."
 
+msgid "Signer"
+msgstr "Signataire"
+
+msgid "Singer"
+msgstr "Chant"
+
+msgid "Site / blog"
+msgstr "Site / blog"
+
 msgid "Site pages"
 msgstr "Pages du site"
 
@@ -745,8 +1033,23 @@ msgstr "Une erreur s’est produite"
 msgid "Sort by"
 msgstr "Trier par"
 
+msgid "Sound engineer"
+msgstr "Ingénierie du son"
+
 msgid "Sources, media & datasets"
 msgstr "Sources, médias et jeux de données"
+
+msgid "speaker"
+msgstr "intervention"
+
+msgid "Speaker"
+msgstr "Intervention"
+
+msgid "Spokesperson"
+msgstr "Porte-parole"
+
+msgid "Sponsor"
+msgstr "Parrainage"
 
 msgid "staff page"
 msgstr "page professionnelle"
@@ -763,6 +1066,9 @@ msgstr "Sujets et mots-clés"
 msgid "Submit"
 msgstr "Soumettre"
 
+msgid "Succeeding item"
+msgstr "Document suivant"
+
 msgid "Switch to dark mode"
 msgstr "Passer en mode sombre"
 
@@ -771,6 +1077,12 @@ msgstr "Passer en mode clair"
 
 msgid "Talks & recordings"
 msgstr "Conférences et enregistrements"
+
+msgid "Target audience"
+msgstr "Public cible"
+
+msgid "Television director"
+msgstr "Réalisation télévisuelle"
 
 msgid "The Cluster's thematic areas"
 msgstr "Les domaines thématiques du Cluster"
@@ -817,6 +1129,9 @@ msgstr "La visionneuse est indisponible. Essayez de recharger la page."
 msgid "These records come from %s. The project’s page presents them with its description, its team and their visualisations."
 msgstr "Ces notices proviennent de : %s. La page du projet les présente avec sa description, son équipe et leurs visualisations."
 
+msgid "thesis advisor"
+msgstr "direction de thèse"
+
 msgid "This page does not exist, or it has moved. The record you were looking for may still be in the collection: try searching for it."
 msgstr "Cette page n’existe pas ou a été déplacée. La notice que vous cherchiez se trouve peut-être encore dans la collection : essayez de la rechercher."
 
@@ -844,6 +1159,18 @@ msgstr "Activer ou désactiver le mode sombre"
 msgid "Topics & keywords"
 msgstr "Thèmes et mots-clés"
 
+msgid "Transcriber"
+msgstr "Transcription"
+
+msgid "Transcript"
+msgstr "Transcription"
+
+msgid "Translated title"
+msgstr "Titre traduit"
+
+msgid "Translator"
+msgstr "Traduction"
+
 msgid "Try again"
 msgstr "Réessayer"
 
@@ -853,14 +1180,26 @@ msgstr "Non classé"
 msgid "Undo clear"
 msgstr "Annuler le vidage"
 
+msgid "University"
+msgstr "Université"
+
 msgid "University of Bayreuth"
 msgstr "Université de Bayreuth"
+
+msgid "URN"
+msgstr "URN"
+
+msgid "Valid Date"
+msgstr "Date de validité"
 
 msgid "Value Annotations"
 msgstr "Annotations de valeur"
 
 msgid "Video trends & playlists"
 msgstr "Tendances et playlists des vidéos"
+
+msgid "Videographer"
+msgstr "Captation vidéo"
 
 msgid "View all"
 msgstr "Tout afficher"
@@ -871,6 +1210,9 @@ msgstr "Voir tous les résultats (%s au total)"
 msgid "View as"
 msgstr "Afficher en"
 
+msgid "Vocalist"
+msgstr "Voix"
+
 msgid "What should be corrected or improved?"
 msgstr "Que faudrait-il corriger ou améliorer ?"
 
@@ -879,6 +1221,9 @@ msgstr "À quoi souhaitez-vous accéder, et dans quel but ?"
 
 msgid "Who to ask"
 msgstr "À qui s’adresser"
+
+msgid "Wikidata"
+msgstr "Wikidata"
 
 msgid "Wikidata entity"
 msgstr "Entité Wikidata"
@@ -894,6 +1239,12 @@ msgstr "Écrire au DRE : %s"
 
 msgid "Writers in residence"
 msgstr "Écrivains et écrivaines en résidence"
+
+msgid "Year"
+msgstr "Année"
+
+msgid "YouTube playlist"
+msgstr "Playlist YouTube"
 
 msgid "YouTube videos"
 msgstr "Vidéos YouTube"

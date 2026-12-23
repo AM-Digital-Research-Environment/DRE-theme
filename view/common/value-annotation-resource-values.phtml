@@ -21,7 +21,7 @@ $lang = $this->ValueReader()->valueLang()[0] ?? null;
         $propertyValues = array_filter($propertyValues, fn($value) => $value->lang() == '' || strcasecmp($value->lang(), $lang) === 0);
     }
     if (!$propertyValues) continue;
-    $label = $propertyData['alternate_label'] ?: $translate($propertyData['property']->label());
+    $label = $translate($propertyData['alternate_label'] ?: $propertyData['property']->label());
     ?>
     <div class="property <?php echo $escapeAttr(str_replace(':', '-', $term)); ?>">
         <dt><?php echo $escape($label); ?></dt>

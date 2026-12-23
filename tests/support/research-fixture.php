@@ -38,7 +38,7 @@ echo '</div></section>';
 $filtered = ($argv[1] ?? '') === 'filtered';
 $connectionRow = fn($n, $label) => ['resource_id' => $n, 'property_id' => $label === 'Creator' ? 2 : 3, 'property_label' => $label,
     'property_alternate_label' => null, 'resource' => new ThemeTestResource('Linked record ' . $n, 100 + $n)];
-$relationship = fn($id, $label, $count, $matched) => ['label' => $label, 'property_id' => $id, 'label_is_translatable' => true,
+$relationship = fn($id, $label, $count, $matched) => ['label' => $label, 'property_id' => $id,
     'compound_id' => 'items:' . $id . '-0', 'count' => $count, 'matched' => $matched];
 $v->callbacks['thumbnail'] = fn() => '';
 $v->callbacks['ConnectionPage'] = fn() => [

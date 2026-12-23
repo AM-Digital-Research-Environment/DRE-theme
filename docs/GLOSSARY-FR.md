@@ -61,6 +61,8 @@ in the admin interface.
 | English | Core | Here | Why |
 | --- | --- | --- | --- |
 | Search | Recherche | Rechercher | a button |
+| Editor | Éditeur | Responsable d’édition | the person; *Éditeur* is the publishing house |
+| Publisher | Editeur | Éditeur | spelling |
 | Go | Traiter | Aller | goes to a page number |
 | of %s | de %s | sur %s | *Page 3 sur 12* |
 | No pages found | Aucune page correspondante | Aucune page trouvée | also shown without a search |
@@ -74,10 +76,10 @@ For the modules' own catalogues, which must agree with each other.
 | English | French | In |
 | --- | --- | --- |
 | Affiliation | Affiliation | Visualizations, Search |
-| Clear all filters | Effacer tous les filtres | Visualizations, Search |
 | Close popup | Fermer la fenêtre | Visualizations, Search |
 | Current location | Localisation actuelle | Visualizations, Search |
 | Date | Date | Visualizations, Search |
+| Author / Editor | Auteur / Responsable d’édition | Search |
 | Download data (CSV) | Télécharger les données (CSV) | Visualizations, Linked Data |
 | Exit fullscreen | Quitter le plein écran | Visualizations, Search |
 | Filters | Filtres | Visualizations, Search |
