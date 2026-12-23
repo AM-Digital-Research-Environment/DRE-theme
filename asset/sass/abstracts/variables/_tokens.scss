@@ -120,16 +120,6 @@
   --line-height-relaxed: var(--leading-relaxed);
 
   // ========================================================================
-  // Focus rings
-  // ========================================================================
-  --ring-focus: 0 0 0 3px var(--focus-ring);
-
-  // ========================================================================
-  // Glow (primary-tinted) — derived from --primary
-  // ========================================================================
-  --glow-sm: 0 2px 6px -1px color-mix(in oklab, var(--primary) 24%, transparent);
-
-  // ========================================================================
   // Easing & transitions
   // ========================================================================
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
@@ -194,6 +184,13 @@
   --panel-shadow: var(--shadow-sm);
 }
 
+// The focus halo and the primary glow freeze the same way: declared on :root
+// alone, they kept the system's scheme when a visitor chose the other one.
+@mixin am-primary-tokens {
+  --ring-focus: 0 0 0 3px var(--focus-ring);
+  --glow-sm: 0 2px 6px -1px color-mix(in oklab, var(--primary) 24%, transparent);
+}
+
 // ==========================================================================
 // Light tokens — warm-tinted shadow ink (matches the stone palette, no cold
 // cast) and the light panel resolution.
@@ -210,11 +207,11 @@
   --shadow-xl: 0 20px 25px -5px var(--shadow-color), 0 10px 10px -5px var(--shadow-color-subtle);
 
   @include am-panel-tokens(var(--surface));
+  @include am-primary-tokens;
 }
 
 // ==========================================================================
 // Dark tokens — deeper shadows on a darker ground, panels ride --surface-raised.
-// (Glow derives from --primary, so it auto-updates.)
 // ==========================================================================
 @mixin am-dark-tokens {
   --shadow-color:        color-mix(in oklab, black 22%, transparent);
@@ -228,6 +225,7 @@
   --shadow-xl: 0 20px 40px -12px color-mix(in oklab, black 50%, transparent), 0 12px 24px -8px var(--shadow-color-strong);
 
   @include am-panel-tokens(var(--surface-raised));
+  @include am-primary-tokens;
 }
 
 // Applied exactly the way _colors.scss applies its theme mixins.

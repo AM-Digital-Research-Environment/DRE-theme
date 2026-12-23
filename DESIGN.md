@@ -393,7 +393,9 @@ header search collapses, the masthead supplies a full field.
 - **Shape:** controlled curve (`--radius-md`) and a 44px primary touch target.
 - **Primary:** `--primary` fill with `--primary-contrast` text.
 - **Hover / active:** derived primary roles plus a restrained lift.
-- **Focus:** the shared visible `--ring-focus`; never remove it.
+- **Focus:** the shared 2px `--focus-color` outline (`:focus-visible` in
+  `base/_theme.scss`); never remove it. `--ring-focus` is the translucent halo of
+  a focused text field, beside its coloured border, and too faint on its own.
 - **Secondary / ghost:** paper or transparent ground with semantic border and
   ink; state may introduce the primary-muted surface.
 - Theme rules must not globally overpower module buttons. Keep base specificity

@@ -1,4 +1,4 @@
-/** Native annotation disclosures: edge positioning and Escape focus return. */
+/** Native annotation disclosures: edge positioning, Escape focus return, and closing on a click outside. */
 (function () {
     'use strict';
     function position(details) {
@@ -23,6 +23,12 @@
             details.open = false;
             details.querySelector('summary').focus();
         }
+    });
+    // A click outside closes them, and leaves focus where the click put it.
+    document.addEventListener('click', event => {
+        document.querySelectorAll('details.annotation-btn[open]').forEach(details => {
+            if (!details.contains(event.target)) details.open = false;
+        });
     });
     // One reposition per frame, however many resize events the frame brings.
     let frame = 0;

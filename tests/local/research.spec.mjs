@@ -209,6 +209,39 @@ test('controls that need JavaScript are hidden without it and shown with it', as
     }
 });
 
+test('filters and card bookmarks take the theme focus outline', async ({page}) => {
+    await fixture(page);
+    await page.keyboard.press('Tab'); // keyboard modality, so focus() is :focus-visible
+    for (const selector of ['a.lr-facet', '.connection .shortlist-save']) {
+        const control = page.locator(selector).first();
+        await control.focus();
+        const {outline, expected} = await control.evaluate(node => {
+            const probe = document.body.appendChild(document.createElement('i'));
+            probe.style.color = 'var(--focus-color)';
+            const expected = getComputedStyle(probe).color;
+            probe.remove();
+            const s = getComputedStyle(node);
+            return {outline: `${s.outlineStyle} ${s.outlineWidth} ${s.outlineColor}`, expected};
+        });
+        expect(outline, selector).toBe(`solid 2px ${expected}`);
+    }
+});
+
+test('the focus halo follows the theme toggle, not the system setting', async ({page}) => {
+    await page.emulateMedia({colorScheme: 'light'});
+    const halo = () => page.evaluate(() => {
+        const field = document.body.appendChild(document.createElement('i'));
+        field.style.boxShadow = 'var(--ring-focus)';
+        const shadow = getComputedStyle(field).boxShadow;
+        field.remove();
+        return shadow;
+    });
+    await fixture(page, 1280, 'light');
+    const light = await halo();
+    await page.evaluate(() => { document.documentElement.dataset.theme = document.body.dataset.theme = 'dark'; });
+    expect(await halo()).not.toBe(light);
+});
+
 test('in forced colours the filter that is on differs from the others, and keeps a focus outline', async ({page}) => {
     await page.emulateMedia({forcedColors: 'active', reducedMotion: 'reduce'});
     await routeFixture(page, html);

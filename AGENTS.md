@@ -100,8 +100,8 @@ extensions missing it still runs `php -l`, but no PHP test), and fails under
   `DOMContentLoaded` lookups: module blocks render after the theme's scripts run.
   The Linked resources block is AJAX-loaded from
   `view/omeka/site/index/linked-resources.phtml`; control paging there.
-- **Mirador's chrome is light DOM.** Its MUI buttons inherit the global button
-  styles unless insulated; the insulation is scoped under `.block-mirador`.
+- **Mirador's chrome is light DOM.** A theme rule on a bare `button` reaches its
+  toolbar. The theme's buttons are opt-in (`.button`), so keep bare ones unstyled.
 - **Scripts are deferred.** `helper/DeferScripts.php` defers every external
   classic script in the head and body containers, module scripts included, in
   document order, and runs the inline snippets that depend on them as module

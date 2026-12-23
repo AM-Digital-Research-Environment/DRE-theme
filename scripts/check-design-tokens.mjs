@@ -337,7 +337,12 @@ const mastheads = {
   'brand=bold light': new Map([...modeTokens.light, ...tokensOf('body[data-brand="bold"]')]),
   'brand=bold dark': new Map([...modeTokens.dark, ...tokensOf('@mixin am-masthead-bold-dark')]),
 };
+const boldFocus = tokensOf('body[data-brand="bold"] .site-banner');
 for (const [modeName, tokens] of Object.entries(mastheads)) {
+  // Keyboard focus inside the band, on the band and on the catalogue panel: the
+  // page's green on the bold plate shipped at 2.1:1.
+  checkNonText(`${modeName} masthead`, modeName.startsWith('brand=bold') ? new Map([...tokens, ...boldFocus]) : tokens,
+    '--focus-color', ['--masthead-bg', '--masthead-sunken']);
   const lookup = (n) => (n === '--primary-base' ? seed : tokens.get(n)) ?? null;
   let fill;
   try {

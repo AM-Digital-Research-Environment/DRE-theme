@@ -328,6 +328,12 @@ body[data-theme="dark"][data-brand="bold"] { @include am-masthead-bold-dark; }
   body:not([data-theme="light"])[data-brand="bold"] { @include am-masthead-bold-dark; }
 }
 
+// The page's focus colour is the brand green, which on the green plate left
+// the outline at 2.1:1 (2.5:1 on the catalogue panel). Inside the bold
+// masthead focus takes the plate's own ink, in both schemes; lint:tokens holds
+// it to 3:1 on both grounds.
+body[data-brand="bold"] .site-banner { --focus-color: var(--masthead-ink); }
+
 // ==========================================================================
 // Brand accent family — the Cluster's canonical brand-book pigments (exact
 // values). Fixed reference tokens for tags, categories and decorative use; not

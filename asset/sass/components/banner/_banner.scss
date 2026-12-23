@@ -363,10 +363,13 @@ a.site-banner__entry {
     }
 }
 
-.site-banner__search-input {
+// Two classes: `input[type="search"]` (base/elements/_fields.scss) outranks one,
+// and took this field's padding, fill, border and focus outline with it.
+.site-banner .site-banner__search-input {
     flex: 1;
     min-width: 0;
     height: var(--size-control-xl);
+    margin-bottom: 0;
     padding: 0 var(--space-5);
     font-family: var(--font-body);
     font-size: var(--text-base);

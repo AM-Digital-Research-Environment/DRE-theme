@@ -98,6 +98,44 @@ test('a plain button takes the theme focus ring from the keyboard, in every engi
     });
     expect(ring).toEqual({style: 'solid', width: 2});
 });
+for (const mode of ['light', 'dark']) {
+    test(`focus inside the bold masthead is drawn in its own ink, the search field's included, in ${mode} mode`, async ({page}) => {
+        await fixture(page, 390, mode);
+        await page.evaluate(() => {
+            document.body.dataset.brand = 'bold';
+            document.body.insertAdjacentHTML('afterbegin', `<section class="site-banner"><div class="site-banner__inner">
+                <a class="site-banner__link" href="#a">Browse</a>
+                <form class="site-banner__search"><input type="search" class="site-banner__search-input" aria-label="Search"></form>
+                </div></section>`);
+        });
+        await page.keyboard.press('Tab');
+        for (const selector of ['.site-banner__link', '.site-banner__search-input']) {
+            const control = page.locator(selector);
+            await control.focus();
+            const {outline, ink} = await control.evaluate(node => {
+                const s = getComputedStyle(node);
+                const probe = node.closest('.site-banner').appendChild(document.createElement('i'));
+                probe.style.color = 'var(--masthead-ink)';
+                return {outline: `${s.outlineStyle} ${s.outlineColor}`, ink: getComputedStyle(probe).color};
+            });
+            expect(outline, selector).toBe(`solid ${ink}`);
+        }
+        // The masthead's own field rules, not the general input's.
+        await expect(page.locator('.site-banner__search-input')).toHaveCSS('margin-bottom', '0px');
+    });
+}
+
+test('an open annotation closes on a click outside it', async ({page}) => {
+    await fixture(page, 1280, 'light');
+    await page.addScriptTag({path: themeScript('annotations')});
+    await page.locator('summary.has-annotation').click();
+    await expect(page.locator('details.annotation-btn')).toHaveAttribute('open', '');
+    await page.getByText('Editorial note').click();
+    await expect(page.locator('details.annotation-btn')).toHaveAttribute('open', '');
+    await page.mouse.click(5, 5);
+    await expect(page.locator('details.annotation-btn')).not.toHaveAttribute('open', '');
+});
+
 test('failed Masonry leaves readable cards and view switching works', async ({page}) => {
     const errors = []; page.on('pageerror', e => errors.push(e.message));
     await fixture(page, 1280, 'light');
