@@ -104,6 +104,41 @@ unset($view->themeSettings['contact_info_location_link']);
 $x = dre_doc($view->render('common/footer', ['site' => $site]));
 dre_check($failures, $checks, 'without the link setting the location stays plain text',
     $x->query('//p[contains(@class,"contact_info_location")]')->item(0)?->textContent === 'Bayreuth <campus>' && $x->query('//p[contains(@class,"contact_info_location")]/a')->length === 0);
+$view->themeSettings = [
+    'contact_info_position' => ['footer', 'top_header'],
+    'contact_info_location' => 'Bayreuth',
+    'contact_info_location_link' => 'javascript:alert(1)',
+    'social_cluster_accounts' => '0',
+    'facebook_url' => 'javascript:alert(1)',
+    'twitter_url' => 'data:text/html,<svg>',
+    'footer_bottom_terms_link' => 'javascript:alert(1)',
+    'footer_bottom_privacy_link' => 'vbscript:msgbox(1)',
+];
+$x = dre_doc($view->render('common/footer', ['site' => $site]));
+dre_check($failures, $checks, 'footer drops javascript:, data: and vbscript: URLs from location, social and legal settings',
+    $x->query('//p[contains(@class,"contact_info_location")]/a')->length === 0
+    && $x->query('//ul[@class="main-footer__social"]')->length === 0
+    && $x->query('//ul[@class="main-footer__links"]')->length === 0);
+$xTop = dre_doc($view->render('common/top-header'));
+dre_check($failures, $checks, 'top bar renders a non-http location link as plain text, never an executable href',
+    $xTop->query('//a[contains(@class,"contact_info_location")]')->length === 0
+    && trim((string) $xTop->query('//div[contains(@class,"contact_info_location")]')->item(0)?->textContent) === 'Bayreuth');
+$view->themeSettings = [
+    'banner_heading' => 'AMIRA',
+    'banner_button_link' => 'javascript:alert(1)',
+    'banner_button_label' => 'Bad',
+    'banner_button2_link' => '/amira/page/about',
+    'banner_button2_label' => 'About',
+];
+$view->callbacks['CollectionStats'] = fn() => [];
+$view->helpers['DreSearchUrl'] = new class {
+    public function __invoke(): string { return '/s/a/dre-search'; }
+    public function queryParam(): string { return 'q'; }
+};
+$bannerData = $view->helper('SiteChrome')->banner(null, true);
+dre_check($failures, $checks, 'SiteChrome drops unsafe banner link schemes while keeping site-relative paths',
+    $bannerData !== null && $bannerData['heroLinks'] === [['href' => '/amira/page/about', 'label' => 'About']]);
+$view->themeSettings = [];
 // The footer renders on every page: a translation asking for a second argument
 // must fall back to the msgid, not throw ArgumentCountError site-wide.
 $view->translations = ['Designed & developed by %s' => 'Conçu par %1$s et %2$s'];

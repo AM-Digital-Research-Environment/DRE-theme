@@ -2,9 +2,10 @@
 $escHtml = $this->plugin('escapeHtml');
 $escAttr = $this->plugin('escapeHtmlAttr');
 
-$termsLink     = $this->themeSetting('footer_bottom_terms_link');
-$privacyLink   = $this->themeSetting('footer_bottom_privacy_link');
-$hasLegalLinks = ($termsLink || $privacyLink);
+$valueReader   = $this->ValueReader();
+$termsLink     = $valueReader->safeHref((string) ($this->themeSetting('footer_bottom_terms_link') ?? ''), true);
+$privacyLink   = $valueReader->safeHref((string) ($this->themeSetting('footer_bottom_privacy_link') ?? ''), true);
+$hasLegalLinks = ($termsLink !== '' || $privacyLink !== '');
 ?>
 
 <div class="main-footer__bottom">

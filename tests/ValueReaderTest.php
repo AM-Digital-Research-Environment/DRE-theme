@@ -59,6 +59,9 @@ dre_check($failures, $checks, 'a labelled URI shows its label and links to the U
     ValueReader::entry(new ReaderTestValue('ORCID', 'uri', null, 'https://orcid.org/1'))['label'] === 'ORCID');
 dre_check($failures, $checks, 'an unlabelled URI shows the URI itself',
     ValueReader::entry(new ReaderTestValue('', 'uri', null, 'https://example.org/x'))['label'] === 'https://example.org/x');
+dre_check($failures, $checks, 'a non-http URI value keeps its text without becoming a clickable href',
+    ValueReader::entry(new ReaderTestValue('Note', 'uri', null, 'data:text/html,<svg>')) === ['label' => 'Note', 'href' => '', 'resource' => null]
+    && ValueReader::entry(new ReaderTestValue('Click', 'uri', null, 'javascript:alert(1)')) === ['label' => 'Click', 'href' => '', 'resource' => null]);
 dre_check($failures, $checks, 'a literal shows its trimmed text without a link',
     ValueReader::entry(new ReaderTestValue('  Open access ')) === ['label' => 'Open access', 'href' => '', 'resource' => null]);
 dre_check($failures, $checks, 'an empty literal is nothing to show', ValueReader::entry(new ReaderTestValue('   ')) === null);
@@ -83,6 +86,18 @@ dre_check($failures, $checks, 'a URI value gives its URI', ValueReader::url(new 
 dre_check($failures, $checks, 'a literal URL gives itself', ValueReader::url(new ReaderTestValue(' http://example.org/a ')) === 'http://example.org/a');
 dre_check($failures, $checks, 'text that is not an http(s) URL gives nothing',
     ValueReader::url(new ReaderTestValue('ftp://x')) === '' && ValueReader::url(new ReaderTestValue('see http://x')) === '');
+dre_check($failures, $checks, 'safeHref() accepts http(s) and rejects executable, protocol-relative and bare URLs',
+    ValueReader::safeHref(' https://example.org/a?b=1 ') === 'https://example.org/a?b=1'
+    && ValueReader::safeHref('http://example.org') === 'http://example.org'
+    && ValueReader::safeHref('javascript:alert(1)', true) === ''
+    && ValueReader::safeHref('JAVASCRIPT:alert(1)', true) === ''
+    && ValueReader::safeHref('data:text/html,<svg/onload=alert(1)>', true) === ''
+    && ValueReader::safeHref('vbscript:msgbox(1)', true) === ''
+    && ValueReader::safeHref('//evil.example/x', true) === ''
+    && ValueReader::safeHref("https://example.org/\nfoo", true) === ''
+    && ValueReader::safeHref('Bayreuth', true) === ''
+    && ValueReader::safeHref('/amira/page/about') === ''
+    && ValueReader::safeHref('/amira/page/about', true) === '/amira/page/about');
 foreach (['10.1234/abc', 'doi:10.1234/abc', 'DOI: 10.1234/abc'] as $doi) {
     dre_check($failures, $checks, "a bare DOI ($doi) becomes its doi.org link",
         ValueReader::doiUrl($doi) === 'https://doi.org/10.1234/abc' && ValueReader::url(new ReaderTestValue($doi), true) === 'https://doi.org/10.1234/abc');

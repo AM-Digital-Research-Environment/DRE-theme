@@ -12,7 +12,7 @@
         && $contactInfoPhone . $contactInfoEmail . $contactInfoLocation !== '';
 
     if ($showTopBar) :
-        $contactInfoLocationLink = $this->themeSetting('contact_info_location_link') ?? '';
+        $contactInfoLocationLink = $this->ValueReader()->safeHref((string) ($this->themeSetting('contact_info_location_link') ?? ''), true);
 ?>
 
 <div class="main-header__top-bar">

@@ -3,6 +3,8 @@ namespace OmekaTheme\Helper;
 
 use Laminas\View\Helper\AbstractHelper;
 
+require_once __DIR__ . '/ValueReader.php';
+
 /**
  * What the site's chrome needs to know, without markup: the masthead's
  * settings and heading, and the AMIRA page table the masthead and the main
@@ -214,14 +216,14 @@ final class SiteChrome extends AbstractHelper
         // label fallback so existing installs are unchanged; link 2 only
         // renders when an admin sets both fields.
         $heroLinks = [];
-        $buttonLink = trim((string) $view->themeSetting('banner_button_link', ''));
+        $buttonLink = ValueReader::safeHref((string) $view->themeSetting('banner_button_link', ''), true);
         if ($buttonLink !== '') {
             $heroLinks[] = [
                 'href' => $buttonLink,
                 'label' => (string) ($view->themeSetting('banner_button_label') ?: $translate('Explore the collection')),
             ];
         }
-        $buttonLink2 = trim((string) $view->themeSetting('banner_button2_link', ''));
+        $buttonLink2 = ValueReader::safeHref((string) $view->themeSetting('banner_button2_link', ''), true);
         $buttonLabel2 = trim((string) $view->themeSetting('banner_button2_label', ''));
         if ($buttonLink2 !== '' && $buttonLabel2 !== '') {
             $heroLinks[] = ['href' => $buttonLink2, 'label' => $buttonLabel2];

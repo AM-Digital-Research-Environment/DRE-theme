@@ -91,8 +91,9 @@ final class ValueReader extends AbstractHelper
             } elseif ($linksOnly) {
                 return null;
             } elseif ('uri' === (string) $value->type()) {
-                $href = (string) $value->uri();
-                $label = trim((string) $value) ?: $href;
+                $rawUri = (string) $value->uri();
+                $href = self::safeHref($rawUri);
+                $label = trim((string) $value) ?: trim($rawUri);
             } else {
                 $label = trim((string) $value);
                 $href = '';
@@ -305,6 +306,27 @@ final class ValueReader extends AbstractHelper
     public static function isHttpUrl(string $text): bool
     {
         return (bool) preg_match('~^https?://\S+$~i', $text);
+    }
+
+    /**
+     * A web address safe to put in an HTML `href`: `http://` or `https://`, or
+     * (with $allowRelative) a single-slash site-relative path (`/page/…`).
+     * Rejects `javascript:`, `data:`, `vbscript:`, protocol-relative `//host`,
+     * control characters and bare non-URL text, returning ''.
+     */
+    public static function safeHref(string $url, bool $allowRelative = false): string
+    {
+        $trimmed = trim($url);
+        if ($trimmed === '' || preg_match('/[\x00-\x1F\x7F]/', $trimmed)) {
+            return '';
+        }
+        if (self::isHttpUrl($trimmed)) {
+            return $trimmed;
+        }
+        if ($allowRelative && preg_match('~^/(?!/)\S*$~', $trimmed)) {
+            return $trimmed;
+        }
+        return '';
     }
 
     /** `10.1234/x` or `doi:10.1234/x` → `https://doi.org/10.1234/x`; anything else ''. */

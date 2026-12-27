@@ -44,11 +44,13 @@ $socialLabels = [
 ];
 
 // Resolve each network to a destination (an explicit setting wins over the
-// Cluster default); keep only the networks that have one.
+// Cluster default); keep only networks with an http(s) URL.
+$valueReader = $this->ValueReader();
 $socialLinks = [];
 foreach ($socialNetworks as $network) {
-    $url = $this->themeSetting("{$network}_url") ?: ($socialDefaults[$network] ?? '');
-    if ($url) {
+    $custom = trim((string) ($this->themeSetting("{$network}_url") ?? ''));
+    $url = $custom !== '' ? $valueReader->safeHref($custom) : ($socialDefaults[$network] ?? '');
+    if ($url !== '') {
         $socialLinks[$network] = $url;
     }
 }
