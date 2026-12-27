@@ -88,8 +88,24 @@ msgstr ""
 msgid "0 results"
 msgstr ""
 
+#: config/theme.ini:308
+msgid "A — Quiet"
+msgstr ""
+
 #: view/omeka/site/item/browse.phtml:43
 msgid "A project’s collection."
+msgstr ""
+
+#: config/theme.ini:367
+msgid "A second text link beside the first, e.g. 'Maps, timelines & networks'. Renders only when both this and its label are set."
+msgstr ""
+
+#: config/theme.ini:337
+msgid "A short sentence shown below the title on the home hero."
+msgstr ""
+
+#: config/theme.ini:448
+msgid "A short tagline shown under the site title in the footer. Leave blank to use the Cluster's default description."
 msgstr ""
 
 #: view/common/resource-values.phtml:168
@@ -116,15 +132,19 @@ msgstr ""
 msgid "Access and contact"
 msgstr ""
 
-#: config/theme.ini:187
+#: config/theme.ini:171
+msgid "Access and corrections email"
+msgstr ""
+
+#: config/theme.ini:217
 msgid "Access card on records with an access statement"
 msgstr ""
 
-#: config/theme.ini:197
+#: config/theme.ini:227
 msgid "Access contact (person item id)"
 msgstr ""
 
-#: config/theme.ini:153
+#: config/theme.ini:181
 msgid "Access contact name"
 msgstr ""
 
@@ -133,8 +153,16 @@ msgstr ""
 msgid "Access denied"
 msgstr ""
 
-#: config/theme.ini:174
+#: config/theme.ini:204
 msgid "Access notice on record pages"
+msgstr ""
+
+#: config/theme.ini:156
+msgid "Access notices"
+msgstr ""
+
+#: config/theme.ini:190
+msgid "Access page slug"
 msgstr ""
 
 #: helper/RecordApparatus.php:150
@@ -153,8 +181,16 @@ msgstr ""
 msgid "Actor"
 msgstr ""
 
+#: config/theme.ini:564
+msgid "Add decorative border to"
+msgstr ""
+
 #: config/field-labels.php:77
 msgid "Addressee"
+msgstr ""
+
+#: config/theme.ini:275
+msgid "Adds a web app manifest, a header install button (shown only when the browser can install) and the mobile web-app metadata. No service worker and no pop-up. Favicons and theme-color metadata are always present. Uncheck to remove the install features."
 msgstr ""
 
 #: view/common/dre-search-redirect.phtml:22
@@ -189,8 +225,16 @@ msgstr ""
 msgid "All sections"
 msgstr ""
 
+#: config/theme.ini:84
+msgid "AMIRA assistant"
+msgstr ""
+
 #: view/common/record-access.phtml:77
 msgid "AMIRA holds the descriptions of this collection only, not the material."
+msgstr ""
+
+#: config/theme.ini:73
+msgid "Append installation title to page titles"
 msgstr ""
 
 #: view/common/linked-resources.phtml:159
@@ -207,6 +251,10 @@ msgstr ""
 
 #: config/field-labels.php:80
 msgid "Artistic director"
+msgstr ""
+
+#: config/theme.ini:568
+msgid "Assets"
 msgstr ""
 
 #: config/field-labels.php:81
@@ -233,12 +281,52 @@ msgstr ""
 msgid "Available languages"
 msgstr ""
 
+#: config/theme.ini:310
+msgid "B — Balanced"
+msgstr ""
+
 #: view/layout/layout.phtml:244
 msgid "Back to top"
 msgstr ""
 
-#: config/theme.ini:354
+#: config/theme.ini:298
+msgid "Banner"
+msgstr ""
+
+#: config/theme.ini:319
+msgid "Banner eyebrow"
+msgstr ""
+
+#: config/theme.ini:349
+msgid "Banner link 1"
+msgstr ""
+
+#: config/theme.ini:343
+msgid "Banner link 1 label"
+msgstr ""
+
+#: config/theme.ini:365
+msgid "Banner link 2"
+msgstr ""
+
+#: config/theme.ini:357
+msgid "Banner link 2 label"
+msgstr ""
+
+#: config/theme.ini:425
 msgid "Banner search placeholder"
+msgstr ""
+
+#: config/theme.ini:335
+msgid "Banner tagline"
+msgstr ""
+
+#: config/theme.ini:327
+msgid "Banner title"
+msgstr ""
+
+#: config/theme.ini:64
+msgid "Brand colour"
 msgstr ""
 
 #: view/common/breadcrumb.phtml:54
@@ -269,6 +357,10 @@ msgstr ""
 msgid "Browse records"
 msgstr ""
 
+#: config/theme.ini:596
+msgid "Browse Settings"
+msgstr ""
+
 #: helper/PwaManifest.php:57
 msgid "Browse the collection"
 msgstr ""
@@ -281,8 +373,22 @@ msgstr ""
 msgid "by %s"
 msgstr ""
 
+#: config/theme.ini:312
+msgid "C — Bold (default)"
+msgstr ""
+
 #: config/field-labels.php:47
 msgid "Captured Date"
+msgstr ""
+
+#: config/theme.ini:373
+msgid "Catalogue column heading"
+msgstr ""
+
+#: config/theme.ini:640
+#: config/theme.ini:642
+#: config/theme.ini:644
+msgid "Center"
 msgstr ""
 
 #: view/common/search-empty.phtml:32
@@ -359,6 +465,10 @@ msgstr ""
 msgid "Constituent"
 msgstr ""
 
+#: config/theme.ini:100
+msgid "Contact Info"
+msgstr ""
+
 #: view/hierarchy/site/index/hierarchy.phtml:46
 msgid "Contains resources from:"
 msgstr ""
@@ -389,6 +499,10 @@ msgstr ""
 #: helper/RecordApparatus.php:136
 #: view/common/record-linked-data.phtml:26
 msgid "Copy permanent link"
+msgstr ""
+
+#: config/theme.ini:521
+msgid "Copyright"
 msgstr ""
 
 #: config/field-labels.php:48
@@ -476,6 +590,14 @@ msgstr ""
 msgid "Display Date"
 msgstr ""
 
+#: config/theme.ini:417
+msgid "Display the corpus counts as a catalogue column beside the masthead headline — research items, projects, people, organisations, locations, languages, subjects, publications, podcasts, videos, Cluster Chronicles — each a hairline row linking to its authority page. The figures are DRE Search's public source counts (the same ones the Visualizations 'Collection Overview' block shows), with an Omeka-API fallback when DRE Search is absent, cached hourly. Turning this off collapses the masthead to a single column."
+msgstr ""
+
+#: config/theme.ini:408
+msgid "Display the slim title masthead on pages other than the home page."
+msgstr ""
+
 #: config/amira-pages.php:49
 msgid "Document & media types"
 msgstr ""
@@ -504,6 +626,14 @@ msgstr ""
 msgid "Editors"
 msgstr ""
 
+#: config/theme.ini:131
+msgid "Email"
+msgstr ""
+
+#: config/theme.ini:273
+msgid "Enable app install"
+msgstr ""
+
 #: config/field-labels.php:72
 msgid "Episode number"
 msgstr ""
@@ -518,6 +648,10 @@ msgstr ""
 
 #: view/common/error-page.phtml:41
 msgid "Error %s"
+msgstr ""
+
+#: config/theme.ini:92
+msgid "Everyone"
 msgstr ""
 
 #: config/amira-pages.php:36
@@ -536,6 +670,10 @@ msgstr ""
 msgid "Export list"
 msgstr ""
 
+#: config/theme.ini:478
+msgid "Facebook URL"
+msgstr ""
+
 #: view/common/search-empty.phtml:33
 msgid "Fewer, broader terms cast a wider net."
 msgstr ""
@@ -546,6 +684,19 @@ msgstr ""
 
 #: config/field-labels.php:91
 msgid "Filmmaker"
+msgstr ""
+
+#: config/theme.ini:143
+#: config/theme.ini:434
+msgid "Footer"
+msgstr ""
+
+#: config/theme.ini:515
+msgid "Footer Bottom"
+msgstr ""
+
+#: config/theme.ini:446
+msgid "Footer site description"
 msgstr ""
 
 #: view/common/record-linked-data.phtml:27
@@ -580,6 +731,10 @@ msgstr ""
 msgid "Further details"
 msgstr ""
 
+#: config/theme.ini:50
+msgid "General Settings"
+msgstr ""
+
 #: view/common/pagination.phtml:54
 msgid "Go"
 msgstr ""
@@ -588,6 +743,7 @@ msgstr ""
 msgid "Go to the home page"
 msgstr ""
 
+#: config/theme.ini:604
 #: view/common/browse-layout-toggle.phtml:24
 msgid "Grid"
 msgstr ""
@@ -608,6 +764,14 @@ msgstr ""
 msgid "has URL"
 msgstr ""
 
+#: config/theme.ini:236
+msgid "Header"
+msgstr ""
+
+#: config/theme.ini:375
+msgid "Heading above the corpus counts in the masthead's right-hand column, e.g. 'In AMIRA'. Defaults to 'In the collection'."
+msgstr ""
+
 #: view/common/breadcrumb.phtml:57
 msgid "Home"
 msgstr ""
@@ -624,11 +788,23 @@ msgstr ""
 msgid "Host item"
 msgstr ""
 
+#: config/theme.ini:306
+msgid "How much Uni-Grün the masthead carries. Quiet: stone ground, green only on interactive elements. Balanced: the band follows the page surface, with green flag rules and search button (closest to releases before 2.24). Bold: a deep Uni-Grün plate with cream type and a gold rule, in both light and dark — the default, and the only treatment where the band does not inherit its contrast from the page. All three are the same component: only the masthead role tokens change, and all three are checked for AA contrast by the build."
+msgstr ""
+
+#: config/theme.ini:619
+msgid "How to handle long values for the body property of each resource on the browse page."
+msgstr ""
+
 #: config/amira-pages.php:37
 msgid "How to reach the material, and how to reuse what AMIRA publishes."
 msgstr ""
 
-#: config/theme.ini:199
+#: config/theme.ini:523
+msgid "HTML copyright to appear in the footer"
+msgstr ""
+
+#: config/theme.ini:229
 msgid "Id of the Person item named under “Who to ask” on those cards, linked to their record and staff page. Empty: the address above answers."
 msgstr ""
 
@@ -648,8 +824,16 @@ msgstr ""
 msgid "In the collection"
 msgstr ""
 
+#: config/theme.ini:496
+msgid "Instagram URL"
+msgstr ""
+
 #: view/common/header.phtml:90
 msgid "Install app"
+msgstr ""
+
+#: config/theme.ini:283
+msgid "Installed app name (short)"
 msgstr ""
 
 #: config/amira-pages.php:48
@@ -743,8 +927,30 @@ msgstr ""
 msgid "latitude"
 msgstr ""
 
+#: config/theme.ini:602
+msgid "Layout for Browse Pages"
+msgstr ""
+
+#: config/theme.ini:633
+#: config/theme.ini:635
+#: config/theme.ini:637
+msgid "Left sidebar"
+msgstr ""
+
+#: config/theme.ini:57
+msgid "Let visitors save records in this browser and export their working list."
+msgstr ""
+
 #: helper/RecordApparatus.php:147
 msgid "Licence of the material"
+msgstr ""
+
+#: config/theme.ini:546
+msgid "Link text for the privacy link. Leave blank to show the URL itself."
+msgstr ""
+
+#: config/theme.ini:532
+msgid "Link text for the terms link. Leave blank to show the URL itself."
 msgstr ""
 
 #: helper/RecordLinkedData.php:129
@@ -763,6 +969,11 @@ msgstr[1] ""
 msgid "Linked resources"
 msgstr ""
 
+#: config/theme.ini:490
+msgid "LinkedIn URL"
+msgstr ""
+
+#: config/theme.ini:606
 #: view/common/browse-layout-toggle.phtml:26
 msgid "List"
 msgstr ""
@@ -775,8 +986,20 @@ msgstr ""
 msgid "Loading the full text…"
 msgstr ""
 
+#: config/theme.ini:106
+msgid "Location"
+msgstr ""
+
+#: config/theme.ini:113
+msgid "Location Link"
+msgstr ""
+
 #: helper/CollectionStats.php:99
 msgid "Locations"
+msgstr ""
+
+#: config/theme.ini:252
+msgid "Logo"
 msgstr ""
 
 #: config/field-labels.php:135
@@ -787,6 +1010,27 @@ msgstr ""
 msgid "Machine-generated"
 msgstr ""
 
+#: config/theme.ini:304
+msgid "Masthead brand presence"
+msgstr ""
+
+#: config/theme.ini:389
+msgid "Masthead note"
+msgstr ""
+
+#: config/theme.ini:381
+msgid "Masthead note title"
+msgstr ""
+
+#: config/theme.ini:508
+msgid "Mastodon URL"
+msgstr ""
+
+#: config/theme.ini:244
+msgid "Maximum number of levels to show in the site's top navigation bar. Set to 0 or empty to show all levels."
+msgstr ""
+
+#: config/theme.ini:566
 #: helper/ResourceTags.php:27
 #: view/common/linked-resources.phtml:30
 #: view/common/resource-page-block-layout/media-list.phtml:9
@@ -800,6 +1044,10 @@ msgstr ""
 
 #: view/common/resource-page-block-layout/mirador.phtml:49
 msgid "Media records"
+msgstr ""
+
+#: config/theme.ini:559
+msgid "Media Settings"
 msgstr ""
 
 #: config/field-labels.php:97
@@ -826,7 +1074,7 @@ msgstr ""
 msgid "Musician"
 msgstr ""
 
-#: config/theme.ini:155
+#: config/theme.ini:183
 msgid "Name of the team or office answering the fallback email above (e.g. “the ICDL team”). Leave blank to name the Digital Research Environment (DRE)."
 msgstr ""
 
@@ -904,12 +1152,28 @@ msgstr ""
 msgid "of %s"
 msgstr ""
 
-#: config/theme.ini:189
+#: config/theme.ini:88
+msgid "Off (default)"
+msgstr ""
+
+#: config/theme.ini:75
+msgid "Off: page titles read “Record · Site title”, and the home page is titled with the site title alone. On: the installation title is added at the end of every page title, as before 2.38."
+msgstr ""
+
+#: config/theme.ini:219
 msgid "On records that link to no project but carry an access statement (dcterms:accessRights), show “Access to this material” with the online copies, the statement and the contact below. For a catalogue of works the site does not publish, such as the ICDL bibliography. Leave off on AMIRA."
+msgstr ""
+
+#: config/theme.ini:163
+msgid "On research records and project pages, say plainly that AMIRA holds descriptions only, and who to contact for access."
 msgstr ""
 
 #: view/common/record-access.phtml:105
 msgid "On this page, possibly in part"
+msgstr ""
+
+#: config/theme.ini:391
+msgid "One or two sentences shown beneath the catalogue column — access conditions, licensing, or how to cite. Since 2.24 the column leads with the corpus counts, so the note sits under them rather than in place of them."
 msgstr ""
 
 #: view/common/record-access.phtml:102
@@ -927,6 +1191,18 @@ msgstr ""
 
 #: view/common/resource-page-block-layout/linked-resources.phtml:34
 msgid "Open results as a page"
+msgstr ""
+
+#: config/theme.ini:383
+msgid "Optional short label for a standing note in the masthead's right-hand column, e.g. 'Open access'. Leave blank to hide the note."
+msgstr ""
+
+#: config/theme.ini:254
+msgid "Optional. Overrides the bundled Africa Multiple lockup shown in the header (the lockup auto-swaps a dark-mode variant). A horizontal logo, ~54px tall (recommended max size 420x108px)."
+msgstr ""
+
+#: config/theme.ini:399
+msgid "Optional. Paints the masthead with the diagonal green → gold → braun colour wash used before v2.22. Off by default: the masthead is carried by type, rule and ground (display title, gold flag, catalogue column), and the wash is decorative — it carries no information and had to work behind both a tall hero and a slim strip. On the Bold plate it also sits over an already-pigmented band."
 msgstr ""
 
 #: view/common/record-access.phtml:134
@@ -1019,6 +1295,10 @@ msgstr ""
 msgid "Part of %s"
 msgstr ""
 
+#: config/theme.ini:115
+msgid "Paste a link to the location (e.g. from Google Maps)."
+msgstr ""
+
 #: config/field-labels.php:104
 msgid "Patron"
 msgstr ""
@@ -1040,6 +1320,10 @@ msgstr ""
 msgid "Permanent link"
 msgstr ""
 
+#: config/theme.ini:122
+msgid "Phone number"
+msgstr ""
+
 #: config/field-labels.php:105
 msgid "Photographer"
 msgstr ""
@@ -1056,7 +1340,7 @@ msgstr ""
 msgid "Place of publication"
 msgstr ""
 
-#: config/theme.ini:356
+#: config/theme.ini:427
 msgid "Placeholder text inside the home masthead's search field on narrow screens. Leave blank for the default “Search records, people, places, subjects…”."
 msgstr ""
 
@@ -1104,6 +1388,14 @@ msgid_plural "principal investigators"
 msgstr[0] ""
 msgstr[1] ""
 
+#: config/theme.ini:544
+msgid "Privacy Policy Title"
+msgstr ""
+
+#: config/theme.ini:552
+msgid "Privacy Policy URL"
+msgstr ""
+
 #: view/common/resource-values.phtml:218
 #: view/common/value-annotation-resource-values.phtml:42
 msgid "Private"
@@ -1115,6 +1407,10 @@ msgstr ""
 
 #: config/field-labels.php:108
 msgid "Production company"
+msgstr ""
+
+#: config/theme.ini:268
+msgid "Progressive Web App"
 msgstr ""
 
 #: helper/CollectionStats.php:87
@@ -1254,10 +1550,15 @@ msgstr ""
 msgid "Requesting material & who to ask"
 msgstr ""
 
+#: config/theme.ini:359
+msgid "Required for the second link — unlike link 1, it has no fallback label."
+msgstr ""
+
 #: helper/CollectionStats.php:83
 msgid "Research items"
 msgstr ""
 
+#: config/theme.ini:55
 #: view/common/header.phtml:77
 #: view/common/shortlist.phtml:9
 msgid "Research shortlist"
@@ -1269,6 +1570,24 @@ msgstr ""
 
 #: config/field-labels.php:114
 msgid "Research team member"
+msgstr ""
+
+#: config/theme.ini:589
+msgid "Resource Class"
+msgstr ""
+
+#: config/theme.ini:580
+msgid "Resource Tags"
+msgstr ""
+
+#: config/theme.ini:587
+msgid "Resource Type"
+msgstr ""
+
+#: config/theme.ini:647
+#: config/theme.ini:649
+#: config/theme.ini:651
+msgid "Right sidebar"
 msgstr ""
 
 #: helper/ResourceGroups.php:138
@@ -1360,7 +1679,35 @@ msgstr ""
 msgid "Selected relationship"
 msgstr ""
 
-#: config/theme.ini:380
+#: config/theme.ini:625
+msgid "Show 4 lines and clip with an ellipsis"
+msgstr ""
+
+#: config/theme.ini:623
+msgid "Show 4 lines and fade out"
+msgstr ""
+
+#: config/theme.ini:161
+msgid "Show access notices"
+msgstr ""
+
+#: config/theme.ini:406
+msgid "Show banner on interior pages"
+msgstr ""
+
+#: config/theme.ini:415
+msgid "Show collection overview on home"
+msgstr ""
+
+#: config/theme.ini:139
+msgid "Show contact info in"
+msgstr ""
+
+#: config/theme.ini:621
+msgid "Show full value"
+msgstr ""
+
+#: config/theme.ini:454
 msgid "Show institutional marks"
 msgstr ""
 
@@ -1368,7 +1715,23 @@ msgstr ""
 msgid "Show submenu for “%s”"
 msgstr ""
 
-#: config/theme.ini:382
+#: config/theme.ini:585
+msgid "Show tags based on"
+msgstr ""
+
+#: config/theme.ini:471
+msgid "Show the Africa Multiple Facebook, Instagram and YouTube links in the footer unless a URL below replaces one. Untick for a site that should show only the accounts set below, or none."
+msgstr ""
+
+#: config/theme.ini:469
+msgid "Show the Cluster's accounts"
+msgstr ""
+
+#: config/theme.ini:397
+msgid "Show the earth-tone wash"
+msgstr ""
+
+#: config/theme.ini:456
 msgid "Show the University of Bayreuth and Africa Multiple marks in the footer. Untick for partner sites that should not carry those marks."
 msgstr ""
 
@@ -1380,8 +1743,20 @@ msgstr ""
 msgid "Showing %1$s–%2$s of %3$s matching records"
 msgstr ""
 
-#: config/theme.ini:176
+#: config/theme.ini:206
 msgid "Shown as an Access row in “Cite this record” on every record page of this site, e.g. “This media content is not freely available. Please contact us to request access.” Leave empty to show nothing."
+msgstr ""
+
+#: config/theme.ini:86
+msgid "Shows a chat button that answers questions about the records. The web server must provide the assistant at /chat/; without it no button appears. “Signed-in users only” hides the button from other visitors but does not close /chat/ itself: the web server decides who can reach it."
+msgstr ""
+
+#: config/theme.ini:351
+msgid "Shows a text link with a gold arrow under the lede when a link is set — no filled button, which competed with the catalogue column for the same attention. Optional and empty by default: the header's search field and the catalogue are the primary ways in."
+msgstr ""
+
+#: config/theme.ini:90
+msgid "Signed-in users only"
 msgstr ""
 
 #: config/field-labels.php:117
@@ -1404,8 +1779,20 @@ msgstr ""
 msgid "Skip to main content"
 msgstr ""
 
+#: config/theme.ini:192
+msgid "Slug of the site page explaining how to request material. The notices link to it once a public page with this slug exists. Default: access-contact (the Access & contact page of the menu)."
+msgstr ""
+
+#: config/theme.ini:321
+msgid "Small label shown above the title on the home hero. Leave blank to hide it. Default: 'Digital Research Environment'."
+msgstr ""
+
 #: view/common/footer/footer-masthead.phtml:73
 msgid "Social media"
+msgstr ""
+
+#: config/theme.ini:464
+msgid "Social Media"
 msgstr ""
 
 #: view/error/index.phtml:4
@@ -1485,6 +1872,18 @@ msgstr ""
 msgid "Television director"
 msgstr ""
 
+#: config/theme.ini:530
+msgid "Terms Title"
+msgstr ""
+
+#: config/theme.ini:538
+msgid "Terms URL"
+msgstr ""
+
+#: config/theme.ini:66
+msgid "The cluster's signature colour. Accents and tints follow this seed. Custom button and link colours are adjusted for readable contrast in both modes. Default: Uni-Grün (#009260)."
+msgstr ""
+
 #: config/amira-pages.php:43
 msgid "The Cluster's thematic areas"
 msgstr ""
@@ -1499,12 +1898,28 @@ msgstr[1] ""
 msgid "The Digital Research Environment (DRE): %s"
 msgstr ""
 
+#: config/theme.ini:173
+msgid "The DRE mailbox named when a project has no reachable contact, and the address error reports go to when no contact-form module is active. Default: africamultiple-digital@uni-bayreuth.de."
+msgstr ""
+
+#: config/theme.ini:133
+msgid "The Email will become a live link in the frontend so the user can send you an email directly by clicking on it."
+msgstr ""
+
 #: view/common/resource-values.phtml:167
 msgid "The full text could not be loaded. Try again"
 msgstr ""
 
+#: config/theme.ini:329
+msgid "The large title shown in the banner. Leave blank to use the site title."
+msgstr ""
+
 #: config/amira-pages.php:33
 msgid "The named entities that link every record together."
+msgstr ""
+
+#: config/theme.ini:124
+msgid "The Phone Number will become a live link in the frontend so the user can call directly by clicking on it."
 msgstr ""
 
 #: view/common/record-access.phtml:74
@@ -1521,6 +1936,10 @@ msgstr ""
 
 #: view/common/record-access.phtml:138
 msgid "The research team of %s"
+msgstr ""
+
+#: config/theme.ini:285
+msgid "The short label shown under the installed icon on a home screen / launcher — aim for about 12 characters. Leave blank to use the site title."
 msgstr ""
 
 #: view/common/shortlist.phtml:7
@@ -1575,8 +1994,24 @@ msgstr ""
 msgid "To install this app, tap the Share button, then “Add to Home Screen”."
 msgstr ""
 
+#: config/theme.ini:608
+msgid "Toggle (default: grid)"
+msgstr ""
+
+#: config/theme.ini:610
+msgid "Toggle (default: list)"
+msgstr ""
+
 #: view/common/header.phtml:102
 msgid "Toggle dark mode"
+msgstr ""
+
+#: config/theme.ini:141
+msgid "Top Header"
+msgstr ""
+
+#: config/theme.ini:242
+msgid "Top Navigation Depth"
 msgstr ""
 
 #: config/amira-pages.php:52
@@ -1599,8 +2034,16 @@ msgstr ""
 msgid "Translator"
 msgstr ""
 
+#: config/theme.ini:617
+msgid "Truncate Body Property"
+msgstr ""
+
 #: view/common/resource-page-block-layout/linked-resources.phtml:33
 msgid "Try again"
+msgstr ""
+
+#: config/theme.ini:484
+msgid "Twitter URL"
 msgstr ""
 
 #: helper/LinkedConnections.php:200
@@ -1702,6 +2145,10 @@ msgstr ""
 
 #: config/field-labels.php:73
 msgid "YouTube playlist"
+msgstr ""
+
+#: config/theme.ini:502
+msgid "YouTube URL"
 msgstr ""
 
 #: helper/CollectionStats.php:119

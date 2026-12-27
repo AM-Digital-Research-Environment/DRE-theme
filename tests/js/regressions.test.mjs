@@ -198,12 +198,18 @@ test('token bridge listeners hear a mode change, not a rewrite of the same mode'
     d.window.close();
 });
 
-test('a theme.ini value under `; @translate` reaches the translation template', () => {
-    // Omeka translates a setting's label when it renders the theme settings
-    // form, so the label must be in language/template.pot to be translatable.
+test('every admin-visible theme.ini label, help text, option and group is marked `; @translate` and reaches template.pot', () => {
+    // Omeka loads the theme catalogue on /admin/site/* routes (including Theme
+    // Settings and Resource Pages), so every admin-visible string in theme.ini
+    // must be marked for extraction or the form renders half-translated.
     const pot = readFileSync(join(root, 'language/template.pot'), 'utf8').replace(/\r\n/g, '\n');
     assert.match(pot, /#: config\/theme\.ini:\d+\nmsgid "Access notice on record pages"\n/);
     const ini = readFileSync(join(root, 'config/theme.ini'), 'utf8').split(/\r?\n/);
+    const adminVisible = /^(?:element_groups\.[^.=]+|elements\.[^.]+\.options\.(?:label|info|value_options\.[^.=]+)|resource_page_regions\.[^.]+\.[^.=]+)\s*=\s*"(?:[^"\\]|\\.)*"\s*$/;
+    ini.forEach((line, i) => {
+        if (!adminVisible.test(line.trim())) return;
+        assert.equal(ini[i - 1]?.trim(), '; @translate', `config/theme.ini:${i + 1} is missing '; @translate' above: ${line}`);
+    });
     const marked = ini.flatMap((line, i) => line.trim() === '; @translate' ? [ini[i + 1]] : []);
     assert.ok(marked.length >= 1);
     for (const line of marked) {

@@ -55,8 +55,12 @@ are names and stay as they are.
 
 ## Where the theme departs from core
 
-These apply on the public sites only: Omeka does not load a theme's catalogue
-in the admin interface.
+Omeka loads the active theme's catalogue in `MvcListeners::prepareSite()`,
+which runs on both the public site and its Site Admin pages
+(`/admin/site/s/<slug>/*`, including Theme Settings). The overrides below
+therefore also appear in Site Admin for sites using this theme when the admin
+locale is French; outside site-scoped admin pages, Omeka core's own
+translations apply.
 
 | English | Core | Here | Why |
 | --- | --- | --- | --- |

@@ -16,11 +16,32 @@ msgstr ""
 msgid "%1$s: %2$s"
 msgstr "%1$s : %2$s"
 
+msgid "%1$s–%2$s of %3$s"
+msgstr "%1$s–%2$s sur %3$s"
+
+msgid "%s (unavailable)"
+msgstr "%s (indisponible)"
+
+msgid "%s holds the descriptions of this collection only, not the material."
+msgstr "%s ne conserve que les descriptions de cette collection, pas les documents eux-mêmes."
+
+msgid "%s matching record"
+msgid_plural "%s matching records"
+msgstr[0] "%s notice correspondante"
+msgstr[1] "%s notices correspondantes"
+msgstr[2] "%s notices correspondantes"
+
+msgid "%s more"
+msgstr "%s de plus"
+
 msgid "(%s item)"
 msgid_plural "(%s items)"
 msgstr[0] "(%s contenu)"
 msgstr[1] "(%s contenus)"
 msgstr[2] "(%s contenus)"
+
+msgid "0 results"
+msgstr "0 résultat"
 
 msgid "[%1$s] Access request: project %2$s: %3$s"
 msgstr "[%1$s] Demande d’accès : projet %2$s : %3$s"
@@ -49,29 +70,20 @@ msgstr "[AMIRA] Correction de la notice %1$s : %2$s"
 msgid "[Untitled]"
 msgstr "[Sans titre]"
 
-msgid "%1$s–%2$s of %3$s"
-msgstr "%1$s–%2$s sur %3$s"
-
-msgid "%s (unavailable)"
-msgstr "%s (indisponible)"
-
-msgid "%s holds the descriptions of this collection only, not the material."
-msgstr "%s ne conserve que les descriptions de cette collection, pas les documents eux-mêmes."
-
-msgid "%s matching record"
-msgid_plural "%s matching records"
-msgstr[0] "%s notice correspondante"
-msgstr[1] "%s notices correspondantes"
-msgstr[2] "%s notices correspondantes"
-
-msgid "%s more"
-msgstr "%s de plus"
-
-msgid "0 results"
-msgstr "0 résultat"
-
 msgid "A project’s collection."
 msgstr "La collection d’un projet."
+
+msgid "A second text link beside the first, e.g. 'Maps, timelines & networks'. Renders only when both this and its label are set."
+msgstr "Un second lien textuel à côté du premier, par ex. « Cartes, chronologies et réseaux ». Ne s’affiche que lorsque ce lien et son intitulé sont tous deux renseignés."
+
+msgid "A short sentence shown below the title on the home hero."
+msgstr "Une courte phrase affichée sous le titre dans le bandeau d’accueil."
+
+msgid "A short tagline shown under the site title in the footer. Leave blank to use the Cluster's default description."
+msgstr "Une courte description affichée sous le titre du site dans le pied de page. Laissez vide pour utiliser la description par défaut du Cluster."
+
+msgid "A — Quiet"
+msgstr "A — Discret"
 
 msgid "about %s words"
 msgstr "environ %s mots"
@@ -91,6 +103,9 @@ msgstr "Accès"
 msgid "Access and contact"
 msgstr "Accès et contact"
 
+msgid "Access and corrections email"
+msgstr "Adresse courriel pour l’accès et les corrections"
+
 msgid "Access card on records with an access statement"
 msgstr "Encadré d’accès sur les notices ayant une mention d’accès"
 
@@ -106,6 +121,12 @@ msgstr "Accès refusé"
 msgid "Access notice on record pages"
 msgstr "Mention d’accès sur les pages de notice"
 
+msgid "Access notices"
+msgstr "Avis d’accès"
+
+msgid "Access page slug"
+msgstr "Identifiant (slug) de la page d’accès"
+
 msgid "Access rights"
 msgstr "Droits d’accès"
 
@@ -118,8 +139,14 @@ msgstr "Accès à ce document"
 msgid "Actor"
 msgstr "Acteur ou actrice"
 
+msgid "Add decorative border to"
+msgstr "Ajouter une bordure décorative aux"
+
 msgid "Addressee"
 msgstr "Destinataire"
+
+msgid "Adds a web app manifest, a header install button (shown only when the browser can install) and the mobile web-app metadata. No service worker and no pop-up. Favicons and theme-color metadata are always present. Uncheck to remove the install features."
+msgstr "Ajoute un manifeste d’application web, un bouton d’installation dans l’en-tête (affiché uniquement lorsque le navigateur le permet) et les métadonnées d’application web mobile. Aucun service worker ni fenêtre surgissante. Les favicons et les métadonnées de couleur du thème restent toujours présents. Décochez pour désactiver l’installation."
 
 msgid "Advanced item search"
 msgstr "Recherche de contenus avancée"
@@ -145,8 +172,14 @@ msgstr "Toutes les relations"
 msgid "All sections"
 msgstr "Toutes les rubriques"
 
+msgid "AMIRA assistant"
+msgstr "Assistant AMIRA"
+
 msgid "AMIRA holds the descriptions of this collection only, not the material."
 msgstr "AMIRA ne conserve que les descriptions de cette collection, pas les documents eux-mêmes."
+
+msgid "Append installation title to page titles"
+msgstr "Ajouter le titre de l’installation aux titres de page"
 
 msgid "Apply"
 msgstr "Appliquer"
@@ -159,6 +192,9 @@ msgstr "Artiste"
 
 msgid "Artistic director"
 msgstr "Direction artistique"
+
+msgid "Assets"
+msgstr "Ressources graphiques"
 
 msgid "Associated name"
 msgstr "Nom associé"
@@ -178,11 +214,41 @@ msgstr "Auteurs, autrices et personnes citées"
 msgid "Available languages"
 msgstr "Langues disponibles"
 
+msgid "B — Balanced"
+msgstr "B — Équilibré"
+
 msgid "Back to top"
 msgstr "Haut de page"
 
+msgid "Banner"
+msgstr "Bannière"
+
+msgid "Banner eyebrow"
+msgstr "Surtitre de la bannière"
+
+msgid "Banner link 1"
+msgstr "Lien 1 de la bannière"
+
+msgid "Banner link 1 label"
+msgstr "Intitulé du lien 1 de la bannière"
+
+msgid "Banner link 2"
+msgstr "Lien 2 de la bannière"
+
+msgid "Banner link 2 label"
+msgstr "Intitulé du lien 2 de la bannière"
+
 msgid "Banner search placeholder"
 msgstr "Texte indicatif du champ de recherche de la bannière"
+
+msgid "Banner tagline"
+msgstr "Accroche de la bannière"
+
+msgid "Banner title"
+msgstr "Titre de la bannière"
+
+msgid "Brand colour"
+msgstr "Couleur principale"
 
 msgid "Breadcrumb"
 msgstr "Fil d’Ariane"
@@ -205,6 +271,9 @@ msgstr "Parcourir les projets de façon interactive"
 msgid "Browse records"
 msgstr "Parcourir les notices"
 
+msgid "Browse Settings"
+msgstr "Paramètres de parcours"
+
 msgid "Browse the collection"
 msgstr "Parcourir la collection"
 
@@ -214,8 +283,17 @@ msgstr "Le stockage du navigateur est indisponible. Cette liste ne sera conserv�
 msgid "by %s"
 msgstr "par %s"
 
+msgid "C — Bold (default)"
+msgstr "C — Affirmé (par défaut)"
+
 msgid "Captured Date"
 msgstr "Date de captation"
+
+msgid "Catalogue column heading"
+msgstr "Titre de la colonne du catalogue"
+
+msgid "Center"
+msgstr "Centre"
 
 msgid "Check the spelling, or try another form of the word."
 msgstr "Vérifiez l’orthographe ou essayez une autre forme du mot."
@@ -271,6 +349,9 @@ msgstr "Les ressources liées n’ont pas pu être chargées. Vos résultats pr�
 msgid "Constituent"
 msgstr "Élément constitutif"
 
+msgid "Contact Info"
+msgstr "Coordonnées"
+
 msgid "Contains resources from:"
 msgstr "Contient des ressources de :"
 
@@ -291,6 +372,9 @@ msgstr "Copier le lien"
 
 msgid "Copy permanent link"
 msgstr "Copier le lien permanent"
+
+msgid "Copyright"
+msgstr "Droits d’auteur"
 
 msgid "Copyright Date"
 msgstr "Date de copyright"
@@ -355,6 +439,12 @@ msgstr "Fermer"
 msgid "Display Date"
 msgstr "Date affichée"
 
+msgid "Display the corpus counts as a catalogue column beside the masthead headline — research items, projects, people, organisations, locations, languages, subjects, publications, podcasts, videos, Cluster Chronicles — each a hairline row linking to its authority page. The figures are DRE Search's public source counts (the same ones the Visualizations 'Collection Overview' block shows), with an Omeka-API fallback when DRE Search is absent, cached hourly. Turning this off collapses the masthead to a single column."
+msgstr "Affiche les effectifs des corpus sous forme de colonne de catalogue à côté du titre du bandeau — documents de recherche, projets, personnes, organisations, lieux, langues, sujets, publications, podcasts, vidéos, Chroniques du Cluster — chaque ligne fine menant à sa page d’autorité. Les chiffres proviennent des décomptes publics de DRE Search (les mêmes que ceux du bloc « Collection Overview » de Visualizations), avec repli sur l’API Omeka en l’absence de DRE Search, mis en cache chaque heure. Désactiver cette option réduit le bandeau à une seule colonne."
+
+msgid "Display the slim title masthead on pages other than the home page."
+msgstr "Affiche le bandeau de titre fin sur les pages autres que la page d’accueil."
+
 msgid "Document & media types"
 msgstr "Types de documents et de médias"
 
@@ -376,6 +466,12 @@ msgstr "Responsable d’édition"
 msgid "Editors"
 msgstr "Responsables d’édition"
 
+msgid "Email"
+msgstr "Courriel"
+
+msgid "Enable app install"
+msgstr "Activer l’installation de l’application"
+
 msgid "Episode number"
 msgstr "Numéro d’épisode"
 
@@ -387,6 +483,9 @@ msgstr "Erreur"
 
 msgid "Error %s"
 msgstr "Erreur %s"
+
+msgid "Everyone"
+msgstr "Tout le monde"
 
 msgid "Explore the Cluster's featured collections through timelines, image galleries and maps."
 msgstr "Explorez les collections à la une du Cluster à travers des chronologies, des galeries d’images et des cartes."
@@ -400,6 +499,9 @@ msgstr "Format d’export"
 msgid "Export list"
 msgstr "Exporter la liste"
 
+msgid "Facebook URL"
+msgstr "URL Facebook"
+
 msgid "Fewer, broader terms cast a wider net."
 msgstr "Des termes moins nombreux et plus généraux élargissent la recherche."
 
@@ -408,6 +510,15 @@ msgstr "Réalisation du film"
 
 msgid "Filmmaker"
 msgstr "Cinéaste"
+
+msgid "Footer"
+msgstr "Pied de page"
+
+msgid "Footer Bottom"
+msgstr "Bas de pied de page"
+
+msgid "Footer site description"
+msgstr "Description du site en pied de page"
 
 msgid "Formats"
 msgstr "Formats"
@@ -433,6 +544,9 @@ msgstr "Financé par"
 msgid "Further details"
 msgstr "Autres informations"
 
+msgid "General Settings"
+msgstr "Paramètres généraux"
+
 msgid "Go"
 msgstr "Aller"
 
@@ -454,6 +568,12 @@ msgstr "titre traduit"
 msgid "has URL"
 msgstr "adresse web"
 
+msgid "Header"
+msgstr "En-tête"
+
+msgid "Heading above the corpus counts in the masthead's right-hand column, e.g. 'In AMIRA'. Defaults to 'In the collection'."
+msgstr "Titre au-dessus des effectifs des corpus dans la colonne de droite du bandeau, par ex. « Dans AMIRA ». Par défaut : « Dans la collection »."
+
 msgid "Home"
 msgstr "Accueil"
 
@@ -466,8 +586,17 @@ msgstr "Institution d’accueil"
 msgid "Host item"
 msgstr "Document hôte"
 
+msgid "How much Uni-Grün the masthead carries. Quiet: stone ground, green only on interactive elements. Balanced: the band follows the page surface, with green flag rules and search button (closest to releases before 2.24). Bold: a deep Uni-Grün plate with cream type and a gold rule, in both light and dark — the default, and the only treatment where the band does not inherit its contrast from the page. All three are the same component: only the masthead role tokens change, and all three are checked for AA contrast by the build."
+msgstr "Intensité de l’Uni-Grün dans le bandeau. Discret : fond pierre, vert uniquement sur les éléments interactifs. Équilibré : le bandeau suit la surface de la page, avec filet et bouton de recherche verts (proche des versions antérieures à 2.24). Affirmé : aplat Uni-Grün profond avec texte crème et filet doré, en modes clair et sombre — option par défaut, et seul traitement dont le contraste ne dépend pas du fond de page. Les trois reposent sur le même composant : seuls les jetons du bandeau changent, et tous trois respectent le contraste AA vérifié à la compilation."
+
+msgid "How to handle long values for the body property of each resource on the browse page."
+msgstr "Manière d’afficher les valeurs longues de la propriété de corps de chaque ressource sur les pages de parcours."
+
 msgid "How to reach the material, and how to reuse what AMIRA publishes."
 msgstr "Comment accéder aux documents et réutiliser ce que publie AMIRA."
+
+msgid "HTML copyright to appear in the footer"
+msgstr "Mention de droits d’auteur en HTML à afficher dans le pied de page"
 
 msgid "Id of the Person item named under “Who to ask” on those cards, linked to their record and staff page. Empty: the address above answers."
 msgstr "Identifiant du contenu Personne indiqué sous « À qui s’adresser » dans ces encadrés, avec un lien vers sa notice et sa page professionnelle. Vide : l’adresse ci-dessus répond."
@@ -484,8 +613,14 @@ msgstr "Visionneuse d’images"
 msgid "In the collection"
 msgstr "Dans la collection"
 
+msgid "Instagram URL"
+msgstr "URL Instagram"
+
 msgid "Install app"
 msgstr "Installer l’application"
+
+msgid "Installed app name (short)"
+msgstr "Nom court de l’application installée"
 
 msgid "Institutions & bodies"
 msgstr "Institutions et organismes"
@@ -550,8 +685,23 @@ msgstr "Langues représentées"
 msgid "latitude"
 msgstr "latitude"
 
+msgid "Layout for Browse Pages"
+msgstr "Mise en page des pages de parcours"
+
+msgid "Left sidebar"
+msgstr "Colonne de gauche"
+
+msgid "Let visitors save records in this browser and export their working list."
+msgstr "Permet aux visiteurs d’enregistrer des notices dans ce navigateur et d’exporter leur liste de travail."
+
 msgid "Licence of the material"
 msgstr "Licence du document"
+
+msgid "Link text for the privacy link. Leave blank to show the URL itself."
+msgstr "Intitulé du lien vers la politique de confidentialité. Laissez vide pour afficher l’URL telle quelle."
+
+msgid "Link text for the terms link. Leave blank to show the URL itself."
+msgstr "Intitulé du lien vers les conditions d’utilisation. Laissez vide pour afficher l’URL telle quelle."
 
 msgid "Linked data"
 msgstr "Données liées"
@@ -565,6 +715,9 @@ msgstr[2] "notices liées"
 msgid "Linked resources"
 msgstr "Ressources liées"
 
+msgid "LinkedIn URL"
+msgstr "URL LinkedIn"
+
 msgid "List"
 msgstr "Liste"
 
@@ -574,14 +727,38 @@ msgstr "Chargement des ressources liées…"
 msgid "Loading the full text…"
 msgstr "Chargement du texte intégral…"
 
+msgid "Location"
+msgstr "Lieu"
+
+msgid "Location Link"
+msgstr "Lien du lieu"
+
 msgid "Locations"
 msgstr "Lieux"
+
+msgid "Logo"
+msgstr "Logo"
 
 msgid "longitude"
 msgstr "longitude"
 
 msgid "Machine-generated"
 msgstr "Généré automatiquement"
+
+msgid "Masthead brand presence"
+msgstr "Présence de la couleur du bandeau"
+
+msgid "Masthead note"
+msgstr "Note du bandeau"
+
+msgid "Masthead note title"
+msgstr "Titre de la note du bandeau"
+
+msgid "Mastodon URL"
+msgstr "URL Mastodon"
+
+msgid "Maximum number of levels to show in the site's top navigation bar. Set to 0 or empty to show all levels."
+msgstr "Nombre maximal de niveaux à afficher dans la barre de navigation principale. Indiquez 0 ou laissez vide pour tout afficher."
 
 msgid "Media"
 msgstr "Médias"
@@ -591,6 +768,9 @@ msgstr "Le média est indisponible."
 
 msgid "Media records"
 msgstr "Notices de médias"
+
+msgid "Media Settings"
+msgstr "Paramètres des médias"
 
 msgid "Member(s)"
 msgstr "Membre(s)"
@@ -667,11 +847,23 @@ msgstr "Nombre de pages"
 msgid "of %s"
 msgstr "sur %s"
 
+msgid "Off (default)"
+msgstr "Désactivé (par défaut)"
+
+msgid "Off: page titles read “Record · Site title”, and the home page is titled with the site title alone. On: the installation title is added at the end of every page title, as before 2.38."
+msgstr "Désactivé : les titres de page s’affichent sous la forme « Notice · Titre du site », et la page d’accueil porte uniquement le titre du site. Activé : le titre de l’installation est ajouté à la fin de chaque titre de page, comme avant la version 2.38."
+
 msgid "On records that link to no project but carry an access statement (dcterms:accessRights), show “Access to this material” with the online copies, the statement and the contact below. For a catalogue of works the site does not publish, such as the ICDL bibliography. Leave off on AMIRA."
 msgstr "Sur les notices qui ne sont liées à aucun projet mais portent une mention d’accès (dcterms:accessRights), afficher « Accès à ce document » avec les copies en ligne, la mention et le contact ci-dessous. Pour un catalogue d’œuvres que le site ne publie pas, comme la bibliographie ICDL. Laisser désactivé sur AMIRA."
 
+msgid "On research records and project pages, say plainly that AMIRA holds descriptions only, and who to contact for access."
+msgstr "Indique clairement sur les notices de recherche et les pages de projet qu’AMIRA ne conserve que les descriptions, ainsi que la personne ou le service à contacter pour l’accès."
+
 msgid "On this page, possibly in part"
 msgstr "Sur cette page, peut-être en partie"
+
+msgid "One or two sentences shown beneath the catalogue column — access conditions, licensing, or how to cite. Since 2.24 the column leads with the corpus counts, so the note sits under them rather than in place of them."
+msgstr "Une ou deux phrases affichées sous la colonne du catalogue — conditions d’accès, licences ou règles de citation. Depuis la version 2.24, la colonne commence par les effectifs des corpus et la note se place au-dessous plutôt qu’à leur place."
 
 msgid "Online copy"
 msgstr "Copie en ligne"
@@ -684,6 +876,15 @@ msgstr "Ouvrir le menu"
 
 msgid "Open results as a page"
 msgstr "Ouvrir les résultats dans une page"
+
+msgid "Optional short label for a standing note in the masthead's right-hand column, e.g. 'Open access'. Leave blank to hide the note."
+msgstr "Intitulé court facultatif pour une note permanente dans la colonne de droite du bandeau, par ex. « Accès ouvert ». Laissez vide pour masquer la note."
+
+msgid "Optional. Overrides the bundled Africa Multiple lockup shown in the header (the lockup auto-swaps a dark-mode variant). A horizontal logo, ~54px tall (recommended max size 420x108px)."
+msgstr "Facultatif. Remplace le logo Africa Multiple intégré dans l’en-tête (qui bascule automatiquement sur une variante sombre). Logo horizontal d’environ 54 px de hauteur (dimensions maximales recommandées 420×108 px)."
+
+msgid "Optional. Paints the masthead with the diagonal green → gold → braun colour wash used before v2.22. Off by default: the masthead is carried by type, rule and ground (display title, gold flag, catalogue column), and the wash is decorative — it carries no information and had to work behind both a tall hero and a slim strip. On the Bold plate it also sits over an already-pigmented band."
+msgstr "Facultatif. Applique au bandeau le lavis diagonal vert → or → brun utilisé avant la version 2.22. Désactivé par défaut : le bandeau repose sur la typographie, le filet et le fond (titre, filet doré, colonne du catalogue), et le lavis reste décoratif. Sur l’aplat Affirmé, il se superpose en outre à un fond déjà coloré."
 
 msgid "or the project’s researchers, listed on this page"
 msgstr "ou les chercheurs et chercheuses du projet, dont la liste figure sur cette page"
@@ -751,6 +952,9 @@ msgstr "Projet parent"
 msgid "Part of %s"
 msgstr "Fait partie de %s"
 
+msgid "Paste a link to the location (e.g. from Google Maps)."
+msgstr "Collez un lien vers le lieu (par ex. depuis Google Maps)."
+
 msgid "Patron"
 msgstr "Mécénat"
 
@@ -765,6 +969,9 @@ msgstr "Mémoires périphériques de la capoeira angola à Salvador"
 
 msgid "Permanent link"
 msgstr "Lien permanent"
+
+msgid "Phone number"
+msgstr "Numéro de téléphone"
 
 msgid "Photographer"
 msgstr "Photographe"
@@ -805,14 +1012,20 @@ msgstr "Précédent"
 msgid "Primary navigation"
 msgstr "Navigation principale"
 
-msgid "Principal Investigator(s)"
-msgstr "Responsable(s) scientifique(s)"
-
 msgid "principal investigator"
 msgid_plural "principal investigators"
 msgstr[0] "responsable scientifique"
 msgstr[1] "responsables scientifiques"
 msgstr[2] "responsables scientifiques"
+
+msgid "Principal Investigator(s)"
+msgstr "Responsable(s) scientifique(s)"
+
+msgid "Privacy Policy Title"
+msgstr "Intitulé de la politique de confidentialité"
+
+msgid "Privacy Policy URL"
+msgstr "URL de la politique de confidentialité"
 
 msgid "Private"
 msgstr "Privé"
@@ -822,6 +1035,9 @@ msgstr "Production"
 
 msgid "Production company"
 msgstr "Société de production"
+
+msgid "Progressive Web App"
+msgstr "Application web progressive (PWA)"
 
 msgid "Projects"
 msgstr "Projets"
@@ -925,6 +1141,9 @@ msgstr "Dépôt"
 msgid "Requesting material & who to ask"
 msgstr "Demander un document et savoir à qui s’adresser"
 
+msgid "Required for the second link — unlike link 1, it has no fallback label."
+msgstr "Obligatoire pour le second lien — contrairement au lien 1, il n’a pas d’intitulé par défaut."
+
 msgid "Research items"
 msgstr "Documents de recherche"
 
@@ -936,6 +1155,18 @@ msgstr "Direction de l’équipe de recherche"
 
 msgid "Research team member"
 msgstr "Membre de l’équipe de recherche"
+
+msgid "Resource Class"
+msgstr "Classe de ressource"
+
+msgid "Resource Tags"
+msgstr "Étiquettes de ressource"
+
+msgid "Resource Type"
+msgstr "Type de ressource"
+
+msgid "Right sidebar"
+msgstr "Colonne de droite"
 
 msgid "Rights & access"
 msgstr "Droits et accès"
@@ -994,11 +1225,44 @@ msgstr "Type de notice sélectionné"
 msgid "Selected relationship"
 msgstr "Relation sélectionnée"
 
+msgid "Show 4 lines and clip with an ellipsis"
+msgstr "Afficher 4 lignes et tronquer avec des points de suspension"
+
+msgid "Show 4 lines and fade out"
+msgstr "Afficher 4 lignes avec fondu"
+
+msgid "Show access notices"
+msgstr "Afficher les avis d’accès"
+
+msgid "Show banner on interior pages"
+msgstr "Afficher la bannière sur les pages intérieures"
+
+msgid "Show collection overview on home"
+msgstr "Afficher l’aperçu de la collection sur l’accueil"
+
+msgid "Show contact info in"
+msgstr "Afficher les coordonnées dans"
+
+msgid "Show full value"
+msgstr "Afficher la valeur complète"
+
 msgid "Show institutional marks"
 msgstr "Afficher les logos institutionnels"
 
 msgid "Show submenu for “%s”"
 msgstr "Afficher le sous-menu de « %s »"
+
+msgid "Show tags based on"
+msgstr "Afficher les étiquettes selon"
+
+msgid "Show the Africa Multiple Facebook, Instagram and YouTube links in the footer unless a URL below replaces one. Untick for a site that should show only the accounts set below, or none."
+msgstr "Affiche les liens Facebook, Instagram et YouTube d’Africa Multiple dans le pied de page, sauf si une URL ci-dessous les remplace. Décochez pour un site ne devant afficher que les comptes renseignés ci-dessous, ou aucun."
+
+msgid "Show the Cluster's accounts"
+msgstr "Afficher les comptes du Cluster"
+
+msgid "Show the earth-tone wash"
+msgstr "Afficher le lavis de teintes terre"
 
 msgid "Show the University of Bayreuth and Africa Multiple marks in the footer. Untick for partner sites that should not carry those marks."
 msgstr "Afficher les logos de l’Université de Bayreuth et d’Africa Multiple dans le pied de page. Décocher pour les sites partenaires qui ne doivent pas porter ces logos."
@@ -1011,6 +1275,15 @@ msgstr "%1$s–%2$s sur %3$s notices correspondantes"
 
 msgid "Shown as an Access row in “Cite this record” on every record page of this site, e.g. “This media content is not freely available. Please contact us to request access.” Leave empty to show nothing."
 msgstr "Affichée comme ligne Accès dans « Citer cette notice » sur chaque page de notice de ce site, par exemple « Ce média n’est pas librement accessible. Veuillez nous contacter pour en demander l’accès. » Laisser vide pour ne rien afficher."
+
+msgid "Shows a chat button that answers questions about the records. The web server must provide the assistant at /chat/; without it no button appears. “Signed-in users only” hides the button from other visitors but does not close /chat/ itself: the web server decides who can reach it."
+msgstr "Affiche un bouton de discussion répondant aux questions sur les notices. Le serveur web doit exposer l’assistant sur /chat/ ; sans cela, aucun bouton n’apparaît. « Utilisateurs connectés uniquement » masque le bouton aux autres visiteurs mais ne ferme pas /chat/ lui-même : c’est le serveur web qui contrôle l’accès."
+
+msgid "Shows a text link with a gold arrow under the lede when a link is set — no filled button, which competed with the catalogue column for the same attention. Optional and empty by default: the header's search field and the catalogue are the primary ways in."
+msgstr "Affiche un lien textuel accompagné d’une flèche dorée sous l’accroche lorsqu’un lien est renseigné — sans bouton plein, qui concurrençait la colonne du catalogue. Facultatif et vide par défaut : le champ de recherche de l’en-tête et le catalogue constituent les accès principaux."
+
+msgid "Signed-in users only"
+msgstr "Utilisateurs connectés uniquement"
 
 msgid "Signer"
 msgstr "Signataire"
@@ -1027,6 +1300,15 @@ msgstr "Pages du site"
 msgid "Skip to main content"
 msgstr "Aller au contenu principal"
 
+msgid "Slug of the site page explaining how to request material. The notices link to it once a public page with this slug exists. Default: access-contact (the Access & contact page of the menu)."
+msgstr "Identifiant (slug) de la page du site expliquant comment demander les documents. Les avis pointent vers elle dès qu’une page publique porte cet identifiant. Par défaut : access-contact (la page Accès et contact du menu)."
+
+msgid "Small label shown above the title on the home hero. Leave blank to hide it. Default: 'Digital Research Environment'."
+msgstr "Petit intitulé affiché au-dessus du titre dans le bandeau d’accueil. Laissez vide pour le masquer. Par défaut : « Environnement de recherche numérique »."
+
+msgid "Social Media"
+msgstr "Réseaux sociaux"
+
 msgid "Social media"
 msgstr "Réseaux sociaux"
 
@@ -1042,11 +1324,11 @@ msgstr "Ingénierie du son"
 msgid "Sources, media & datasets"
 msgstr "Sources, médias et jeux de données"
 
-msgid "speaker"
-msgstr "intervention"
-
 msgid "Speaker"
 msgstr "Intervention"
+
+msgid "speaker"
+msgstr "intervention"
 
 msgid "Spokesperson"
 msgstr "Porte-parole"
@@ -1087,6 +1369,15 @@ msgstr "Public cible"
 msgid "Television director"
 msgstr "Réalisation télévisuelle"
 
+msgid "Terms Title"
+msgstr "Intitulé des conditions d’utilisation"
+
+msgid "Terms URL"
+msgstr "URL des conditions d’utilisation"
+
+msgid "The cluster's signature colour. Accents and tints follow this seed. Custom button and link colours are adjusted for readable contrast in both modes. Default: Uni-Grün (#009260)."
+msgstr "Couleur emblématique du Cluster. Les accents et teintes dérivent de cette base. Les couleurs personnalisées des boutons et des liens sont ajustées pour garantir un contraste lisible dans les deux modes. Par défaut : Uni-Grün (#009260)."
+
 msgid "The Cluster's thematic areas"
 msgstr "Les domaines thématiques du Cluster"
 
@@ -1099,11 +1390,23 @@ msgstr[2] "Les collections %s"
 msgid "The Digital Research Environment (DRE): %s"
 msgstr "L’Environnement de recherche numérique (DRE) : %s"
 
+msgid "The DRE mailbox named when a project has no reachable contact, and the address error reports go to when no contact-form module is active. Default: africamultiple-digital@uni-bayreuth.de."
+msgstr "Boîte courriel du DRE indiquée lorsqu’un projet n’a pas de contact joignable, et destinataire des signalements d’erreur lorsqu’aucun module de formulaire de contact n’est actif. Par défaut : africamultiple-digital@uni-bayreuth.de."
+
+msgid "The Email will become a live link in the frontend so the user can send you an email directly by clicking on it."
+msgstr "L’adresse courriel devient un lien actif sur le site public afin que les visiteurs puissent vous écrire directement en cliquant dessus."
+
 msgid "The full text could not be loaded. Try again"
 msgstr "Le texte intégral n’a pas pu être chargé. Réessayer"
 
+msgid "The large title shown in the banner. Leave blank to use the site title."
+msgstr "Grand titre affiché dans la bannière. Laissez vide pour utiliser le titre du site."
+
 msgid "The named entities that link every record together."
 msgstr "Les entités nommées qui relient toutes les notices entre elles."
+
+msgid "The Phone Number will become a live link in the frontend so the user can call directly by clicking on it."
+msgstr "Le numéro de téléphone devient un lien actif sur le site public afin que les visiteurs puissent appeler directement en cliquant dessus."
 
 msgid "The project team described its material following the curation guidelines of the Digital Research Environment (DRE) and answers for the descriptions. %s holds the descriptions only, not the material."
 msgstr "L’équipe du projet a décrit ses documents selon les directives de curation de l’Environnement de recherche numérique (DRE) et répond de ces descriptions. %s ne conserve que les descriptions, pas les documents eux-mêmes."
@@ -1116,6 +1419,9 @@ msgstr "Les chercheurs et chercheuses du projet, dont la liste figure sur cette 
 
 msgid "The research team of %s"
 msgstr "L’équipe de recherche de : %s"
+
+msgid "The short label shown under the installed icon on a home screen / launcher — aim for about 12 characters. Leave blank to use the site title."
+msgstr "Intitulé court affiché sous l’icône installée sur un écran d’accueil ou un lanceur — visez environ 12 caractères. Laissez vide pour utiliser le titre du site."
 
 msgid "The shortlist is full (200 records). Export or remove records before saving more."
 msgstr "La sélection est pleine (200 notices). Exportez ou retirez des notices avant d’en enregistrer d’autres."
@@ -1156,8 +1462,20 @@ msgstr "Titre (Z–A)"
 msgid "To install this app, tap the Share button, then “Add to Home Screen”."
 msgstr "Pour installer cette application, touchez le bouton Partager, puis « Sur l’écran d’accueil »."
 
+msgid "Toggle (default: grid)"
+msgstr "Sélecteur (par défaut : grille)"
+
+msgid "Toggle (default: list)"
+msgstr "Sélecteur (par défaut : liste)"
+
 msgid "Toggle dark mode"
 msgstr "Activer ou désactiver le mode sombre"
+
+msgid "Top Header"
+msgstr "Barre supérieure"
+
+msgid "Top Navigation Depth"
+msgstr "Profondeur de la navigation principale"
 
 msgid "Topics & keywords"
 msgstr "Thèmes et mots-clés"
@@ -1174,8 +1492,14 @@ msgstr "Titre traduit"
 msgid "Translator"
 msgstr "Traduction"
 
+msgid "Truncate Body Property"
+msgstr "Troncature de la propriété de corps"
+
 msgid "Try again"
 msgstr "Réessayer"
+
+msgid "Twitter URL"
+msgstr "URL Twitter"
 
 msgid "Unclassified"
 msgstr "Non classé"
@@ -1248,6 +1572,9 @@ msgstr "Année"
 
 msgid "YouTube playlist"
 msgstr "Playlist YouTube"
+
+msgid "YouTube URL"
+msgstr "URL YouTube"
 
 msgid "YouTube videos"
 msgstr "Vidéos YouTube"
