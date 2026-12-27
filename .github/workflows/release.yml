@@ -162,23 +162,20 @@ jobs:
             grep -q "^DRE-theme/$dir" "$RUNNER_TEMP/paths.txt" || { echo "::error::missing from package: $dir"; fail=1; }
           done
 
-          # Every export-ignore rule, read from .gitattributes. A rule that
-          # stopped matching (a renamed file, a typo) leaks here.
-          mapfile -t IGNORED < <(sed -n 's|^/\([^[:space:]]*\)[[:space:]]\{1,\}export-ignore.*|\1|p' .gitattributes)
-          if [ "${#IGNORED[@]}" -eq 0 ]; then
+          # Every export-ignore rule, evaluated with git's own attribute rules
+          # (including `-export-ignore` overrides such as asset/js/*.min.js).
+          rule_count="$(grep -cE '^/[^[:space:]]+[[:space:]]+export-ignore([[:space:]]|$)' .gitattributes || true)"
+          if [ "$rule_count" -eq 0 ]; then
             echo "::error::parsed no export-ignore rules from .gitattributes — this guard would pass vacuously"
             exit 1
           fi
-          echo "Checking ${#IGNORED[@]} export-ignore rules against $(wc -l < "$RUNNER_TEMP/paths.txt") archived files"
-          while IFS= read -r entry; do
-            rel="${entry#DRE-theme/}"
-            for pat in "${IGNORED[@]}"; do
-              case "$pat" in
-                */) [ "${rel#"$pat"}" != "$rel" ] && { echo "::error::$entry leaked (export-ignore /$pat)"; fail=1; } ;;
-                *)  [[ "$rel" == $pat ]] && { echo "::error::$entry leaked (export-ignore /$pat)"; fail=1; } ;;
-              esac
-            done
-          done < "$RUNNER_TEMP/paths.txt"
+          echo "Checking $rule_count export-ignore rules against $(wc -l < "$RUNNER_TEMP/paths.txt") archived files"
+          while IFS= read -r leaked; do
+            echo "::error::DRE-theme/$leaked leaked (export-ignore in .gitattributes)"
+            fail=1
+          done < <(sed 's|^DRE-theme/||' "$RUNNER_TEMP/paths.txt" \
+            | git check-attr --stdin export-ignore \
+            | sed -n 's|: export-ignore: set$||p')
 
           # The root is allowlisted: a new top-level file or folder must be classified,
           # either shipped (add it here) or export-ignored in .gitattributes.

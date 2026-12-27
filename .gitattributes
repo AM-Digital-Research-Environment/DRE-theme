@@ -42,6 +42,18 @@
 /stylelint.config.mjs   export-ignore
 /scripts/               export-ignore
 /asset/sass/            export-ignore
+# Templates load asset/js/dist/*.min.js (built by scripts/build-js.mjs); the
+# .min.js.map source maps stay in the package for live DevTools debugging,
+# while the unminified sources are never loaded at runtime. Keep already-
+# minified vendor scripts (asset/js/masonry.pkgd.min.js).
+/asset/js/*.js          export-ignore
+/asset/js/*.min.js      -export-ignore
+# Generated solely for module vendoring (scripts/vendor-lint.mjs), never loaded
+# by the theme itself.
+/asset/css/dre-tokens-fallback.css   export-ignore
+/asset/css/dre-tokens-fallback.json  export-ignore
+# Extractor-only list of template field labels ("Nothing loads it at run time").
+/config/field-labels.php export-ignore
 # The 1024px icon master: scripts/gen-pwa-icons.mjs resizes every shipped
 # icon from it, and Omeka never serves it.
 /asset/img/pwa/compass-source.png export-ignore
