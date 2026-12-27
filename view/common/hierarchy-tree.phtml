@@ -8,7 +8,7 @@
             <?php echo $this->escapeHtml($node['label']); ?>
         <?php endif; ?>
         <?php if ($node['active']): ?></strong><?php endif; ?>
-        <?php if ($node['count']): ?>
+        <?php if ($node['count'] !== null): ?>
             <span><?php echo $this->escapeHtml($this->TranslateFormat()->translatePlural('(%s item)', '(%s items)', (int) $node['count'], $this->FormatNumber($node['count']))); ?></span>
         <?php endif; ?>
         <?php if ($node['children']): ?>

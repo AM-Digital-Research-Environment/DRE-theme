@@ -76,6 +76,7 @@ const BASE_RULES = {
     leading: { allow: ['asset/sass/abstracts/variables/', 'asset/sass/generic/_normalize.scss'] },
     zindex: { allow: ['asset/sass/abstracts/variables/_tokens.scss'] },
     media: { allow: ['asset/sass/abstracts/variables/_breakpoints.scss'] },
+    pxGeometry: { allow: ['asset/sass/abstracts/variables/'] },
   // The theme's own fallbacks are the generated table's source, so checking
   // them against it would be circular.
   fallback: false,

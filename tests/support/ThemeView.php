@@ -3,6 +3,7 @@
 class ThemeTestView
 {
     public array $settings = [];
+    public array $globalSettings = [];
     public array $themeSettings = [];
     public array $query = [];
     public array $callbacks = [];
@@ -31,7 +32,15 @@ class ThemeTestView
     public function escapeHtmlAttr($text): string { return $this->escapeHtml($text); }
     public function themeSetting(string $key, $default = null) { return $this->themeSettings[$key] ?? $this->settings[$key] ?? $default; }
     public function siteSetting(string $key, $default = null) { return $this->settings[$key] ?? $default; }
-    public function setting(string $key, $default = null) { return $this->settings[$key] ?? $default; }
+    public function setting(string $key, $default = null) { return $this->globalSettings[$key] ?? $this->settings[$key] ?? $default; }
+    public function fallbackSetting(string $key, array $sources = ['site', 'global'], $default = null)
+    {
+        foreach ($sources as $source) {
+            $value = $source === 'site' ? ($this->settings[$key] ?? null) : ($this->globalSettings[$key] ?? null);
+            if ($value !== null && $value !== '') return $value;
+        }
+        return $default;
+    }
     public function lang(): string { return 'fr'; }
     // Like Omeka's renderer, plugin() hands back the theme helper instance itself,
     // so templates can call its other public methods.

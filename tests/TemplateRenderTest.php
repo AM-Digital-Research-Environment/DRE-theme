@@ -384,4 +384,29 @@ dre_check($failures, $checks, 'the media page links to its item', $x->query('//p
 dre_check($failures, $checks, 'the media page renders its blocks and its linked-data block',
     $x->query('//div[@class="main-region"]//p[@class="block-main"]')->length === 1 && str_contains($html, '<!--linked-data:40-->'));
 
+// --- Resource values: global property_label_information fallback --------------
+$rvView = new ThemeTestView();
+$rvProp = new class {
+    public function label() { return 'Title'; }
+    public function term() { return 'dcterms:title'; }
+    public function vocabulary() { return new class { public function label() { return 'Dublin Core'; } }; }
+};
+$rvVal = new class {
+    public function type() { return 'literal'; }
+    public function lang() { return ''; }
+    public function valueAnnotation() { return null; }
+    public function valueResource() { return null; }
+    public function isPublic() { return true; }
+    public function asHtml($lang = null) { return 'Sample'; }
+};
+$rvValues = ['dcterms:title' => ['property' => $rvProp, 'alternate_label' => null, 'values' => [$rvVal]]];
+$rvView->globalSettings['property_label_information'] = 'term';
+$rvHtml = $rvView->render('common/resource-values', ['values' => $rvValues]);
+dre_check($failures, $checks, 'resource-values inherits global property_label_information when the site setting is empty',
+    str_contains($rvHtml, '(dcterms:title)'));
+$rvView->settings['property_label_information'] = 'none';
+$rvHtml = $rvView->render('common/resource-values', ['values' => $rvValues]);
+dre_check($failures, $checks, 'an explicit site setting of none overrides the global property_label_information',
+    !str_contains($rvHtml, '(dcterms:title)'));
+
 dre_report('TemplateRender', $failures, $checks);

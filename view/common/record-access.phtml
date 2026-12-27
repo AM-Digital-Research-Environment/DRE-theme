@@ -147,7 +147,7 @@ if ($this->getHelperPluginManager()->has('contactUs')) {
                     <span class="record-access__item"><?php echo $linkList($access['contacts']); ?></span>
                 <?php else: ?>
                     <span class="record-access__item"><?php echo $contactLabel !== ''
-                        ? $escHtml($contactLabel) . ': ' . $mailLink
+                        ? $formatHtml->translate('%1$s: %2$s', $escHtml($contactLabel), $mailLink)
                         : $formatHtml->translate('The Digital Research Environment (DRE): %s', $mailLink); ?></span>
                 <?php endif; ?>
             </dd>

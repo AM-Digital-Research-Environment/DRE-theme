@@ -429,3 +429,10 @@ test('reduced motion suppresses mobile drawer and submenu slide transitions', as
     const durations = await page.evaluate(() => ['#menu-drawer', '#menu-clones'].map(sel => getComputedStyle(document.querySelector(sel)).transitionDuration));
     expect(durations).toEqual(['0s', '0s']);
 });
+test('stepping back in the mobile drawer does not leave .expanded on #menu-backer', async ({page}) => {
+    await fixture(page, 390);
+    await page.getByRole('button', {name: 'Open menu', exact: true}).click();
+    await page.getByRole('navigation', {name: 'Mobile navigation'}).getByRole('link', {name: 'Research', exact: true}).click();
+    await page.locator('#menu-backer').click();
+    await expect(page.locator('#menu-backer')).not.toHaveClass(/\bexpanded\b/);
+});

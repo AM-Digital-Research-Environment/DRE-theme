@@ -147,9 +147,8 @@
         }
     }
 
-    function slideMenus(target) {
+    function slideMenus() {
         backerContext();
-        target.classList.add('expanded');
         clones.style.transform = 'translateX( -' + (100 * expandedTargets.length) + '% )';
     }
 
@@ -462,7 +461,7 @@
                 setFocusableToElementsInViewPort();
 
                 expandedTargets.push(this);
-                slideMenus(this);
+                slideMenus();
                 scrollMenuToTop();
             });
         });
@@ -481,7 +480,7 @@
                 const collapse = expandedTargets.pop();
                 collapse.classList.remove('expanded');
                 setDrawerExpanded(collapse, false);
-                slideMenus(this);
+                slideMenus();
                 scrollMenuToTop();
                 // Back where the reader was, not at the top of the list; after
                 // the scroll, which focusing a link further down corrects.

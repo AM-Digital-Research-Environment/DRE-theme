@@ -11,7 +11,7 @@ $escape = $this->plugin('escapeHtml');
 $escapeAttr = $this->plugin('escapeHtmlAttr');
 
 if ($this->status()->isSiteRequest()) {
-    $labelInfo = $this->siteSetting('property_label_information');
+    $labelInfo = $this->fallbackSetting('property_label_information', ['site', 'global'], 'none');
     $showLocale = (bool) $this->siteSetting('show_locale_label', true);
     $filterLocale = $this->ValueReader()->valueLang() !== null;
     $lang = $this->lang();

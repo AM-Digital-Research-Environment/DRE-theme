@@ -151,14 +151,18 @@ final class LinkedConnections extends AbstractHelper
         $groups = [];
         foreach ($types as $type) {
             $links = [];
-            // Literal msgids, so the extractor finds them.
+            // Literal msgids, so the extractor finds them. Translate each option once.
             $all = ['compound_id' => $type . ':', 'label' => (string) ($grouped ? $translate('All') : $translate('All relationships')),
                 'matched' => $typeTotals[$type] ?? 0];
-            foreach (array_merge([$all], $propertiesByType[$type]) as $option) {
+            $options = array_merge(
+                [$all],
+                array_map(static fn (array $option): array => ['label' => (string) $translate($option['label'])] + $option, $propertiesByType[$type])
+            );
+            foreach ($options as $option) {
                 $current = $state['property'] === $option['compound_id'];
                 $known = $known || $current;
                 $links[] = [
-                    'label' => (string) $translate($option['label']),
+                    'label' => $option['label'],
                     'count' => $option['matched'],
                     'url' => self::stateUrl($baseUrl, ['property' => $option['compound_id']] + $state),
                     'current' => $current,

@@ -62,6 +62,10 @@ msgstr ""
 msgid "%1$s–%2$s of %3$s"
 msgstr ""
 
+#: view/common/record-access.phtml:150
+msgid "%1$s: %2$s"
+msgstr ""
+
 #: helper/HierarchyTree.php:89
 msgid "%s (unavailable)"
 msgstr ""
@@ -173,7 +177,7 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: helper/LinkedConnections.php:189
+#: helper/LinkedConnections.php:193
 msgid "All kinds"
 msgstr ""
 
@@ -439,7 +443,7 @@ msgstr ""
 msgid "Description"
 msgstr ""
 
-#: view/common/footer/footer-bottom.phtml:29
+#: view/common/footer/footer-bottom.phtml:30
 msgid "Designed & developed by %s"
 msgstr ""
 
@@ -447,16 +451,16 @@ msgstr ""
 msgid "Details"
 msgstr ""
 
-#: view/common/footer/footer-masthead.phtml:66
+#: view/common/footer/footer-masthead.phtml:68
 msgid "Digital collections and research data of the Africa Multiple Cluster of Excellence, University of Bayreuth."
 msgstr ""
 
-#: helper/SiteChrome.php:202
+#: helper/SiteChrome.php:204
 #: view/common/footer/footer-masthead.phtml:11
 msgid "Digital Research Environment"
 msgstr ""
 
-#: view/common/footer/footer-bottom.phtml:17
+#: view/common/footer/footer-bottom.phtml:18
 msgid "Digital Research Environment (DRE)"
 msgstr ""
 
@@ -520,7 +524,7 @@ msgstr ""
 msgid "Explore the Cluster's featured collections through timelines, image galleries and maps."
 msgstr ""
 
-#: helper/SiteChrome.php:221
+#: helper/SiteChrome.php:223
 msgid "Explore the collection"
 msgstr ""
 
@@ -640,7 +644,7 @@ msgstr ""
 msgid "Image viewer"
 msgstr ""
 
-#: helper/SiteChrome.php:250
+#: helper/SiteChrome.php:252
 msgid "In the collection"
 msgstr ""
 
@@ -1315,7 +1319,7 @@ msgstr[1] ""
 msgid "Search linked records by title"
 msgstr ""
 
-#: helper/SiteChrome.php:255
+#: helper/SiteChrome.php:257
 msgid "Search records, people, places, subjects…"
 msgstr ""
 
@@ -1348,11 +1352,11 @@ msgstr ""
 msgid "Secretary"
 msgstr ""
 
-#: helper/LinkedConnections.php:198
+#: helper/LinkedConnections.php:202
 msgid "Selected kind of record"
 msgstr ""
 
-#: helper/LinkedConnections.php:170
+#: helper/LinkedConnections.php:174
 msgid "Selected relationship"
 msgstr ""
 
@@ -1400,7 +1404,7 @@ msgstr ""
 msgid "Skip to main content"
 msgstr ""
 
-#: view/common/footer/footer-masthead.phtml:71
+#: view/common/footer/footer-masthead.phtml:73
 msgid "Social media"
 msgstr ""
 
@@ -1599,7 +1603,7 @@ msgstr ""
 msgid "Try again"
 msgstr ""
 
-#: helper/LinkedConnections.php:196
+#: helper/LinkedConnections.php:200
 msgid "Unclassified"
 msgstr ""
 

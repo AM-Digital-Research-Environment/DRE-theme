@@ -44,4 +44,9 @@ $view->settings['hierarchy_link_itemSet'] = false;
 $view->settings['hierarchy_show_count'] = false;
 $result = $helper->build([$group(1, 0, 2)], 1, [2]);
 dre_check($failures, $checks, 'all-private tree returns an empty set list and null target', $result['itemSets'] === [] && $result['nodes'][0]['url'] === null);
+$emptyHtml = $view->render('common/hierarchy-tree', ['nodes' => [[
+    'id' => 1, 'label' => 'Empty group', 'url' => '/s/a/hierarchy/1', 'active' => false, 'count' => 0, 'children' => [],
+]]]);
+dre_check($failures, $checks, 'a grouping with zero items still renders its count when counts are enabled',
+    str_contains($emptyHtml, '(0 items)'), $emptyHtml);
 dre_report('HierarchyTree', $failures, $checks);
