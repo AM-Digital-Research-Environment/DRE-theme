@@ -11,6 +11,18 @@ to create.
 
 ## [Unreleased]
 
+### Changed
+
+- **The French catalogue covers every theme setting.** All admin-visible labels, help texts, options, group titles and resource-page region names in `config/theme.ini` are marked for extraction and translated in `language/fr.po`, and `docs/GLOSSARY-FR.md` records that Omeka loads the theme catalogue on site-scoped admin pages as well as public pages.
+- **The release package omits unminified script sources and build-only files.** `asset/js/*.js` (keeping `asset/js/masonry.pkgd.min.js` and `asset/js/dist/*.min.js.map`), `asset/css/dre-tokens-fallback.{css,json}` and `config/field-labels.php` are excluded from `DRE-theme.zip`.
+
+### Fixed
+
+- **Theme-setting link fields reject unsafe URL schemes.** `contact_info_location_link` now uses `Laminas\Form\Element\Url`, and all eleven theme-setting link fields plus `ValueReader::entry()` URI values go through `ValueReader::safeHref()` before rendering `href`.
+- **Mobile drawer submenu slides honour `prefers-reduced-motion: reduce`.** Stepping back in the drawer also no longer leaves a stray `.expanded` class on `#menu-backer`.
+- **Asset blocks no longer duplicate captions or speak filenames as `alt` text.** Unlabelled asset images emit `alt=""`, matching `media-list.phtml`.
+- **Record metadata, hierarchy counts and access labels:** `common/resource-values.phtml` inherits the global `property_label_information` setting via `fallbackSetting()`; `common/hierarchy-tree.phtml` shows `(0 items)` when counts are enabled; `LinkedConnections::relationshipFilters()` translates each label once; and `common/record-access.phtml` formats custom contact labels through `TranslateFormat` for French colon spacing.
+
 ## [2.70.0] - 2026-12-23
 
 ### Added
