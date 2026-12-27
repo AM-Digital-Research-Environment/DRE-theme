@@ -101,7 +101,7 @@
     .menu-container {
         max-width: none;
         width: 100%;
-        transition: all var(--transition-base);
+        transition: transform var(--transition-base);
 
         ul {
             list-style: none;
@@ -243,5 +243,6 @@ body {
 
 // Keep state changes immediate without spatial animation.
 @media (prefers-reduced-motion: reduce) {
-    .menu-drawer { transition: none; }
+    .menu-drawer,
+    .menu-drawer .menu-container { transition: none; }
 }

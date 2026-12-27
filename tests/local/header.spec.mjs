@@ -423,3 +423,9 @@ test('without JavaScript the languages show as links in the header', async ({bro
     await expect(page.locator('.main-header__utilities').getByRole('link', {name:'Français', exact:true})).toBeVisible();
     await context.close();
 });
+test('reduced motion suppresses mobile drawer and submenu slide transitions', async ({page}) => {
+    await page.emulateMedia({reducedMotion: 'reduce'});
+    await fixture(page, 390);
+    const durations = await page.evaluate(() => ['#menu-drawer', '#menu-clones'].map(sel => getComputedStyle(document.querySelector(sel)).transitionDuration));
+    expect(durations).toEqual(['0s', '0s']);
+});
