@@ -17,9 +17,9 @@ $chain = new class {
     public function __toString(): string { return ''; }
 };
 
-// --- Asset block: deleted asset, and page links that stay paths ------------
+// --- Asset block: deleted asset, page links, and alt text -------------------
 $view = new ThemeTestView();
-$view->callbacks['thumbnail'] = fn() => '<img src="/thumb.jpg">';
+$view->callbacks['thumbnail'] = fn($asset, $type, array $attribs = []) => '<img src="/thumb.jpg" alt="' . htmlspecialchars($attribs['alt'] ?? '', ENT_QUOTES, 'UTF-8') . '">';
 $page = new class {
     public function siteUrl() { return '/s/amira/page/about-us'; }
     public function title() { return 'About <us>'; }
@@ -31,6 +31,23 @@ dre_check($failures, $checks, 'an Asset block whose asset was deleted still rend
     str_contains($html, 'Kept caption') && str_contains($html, 'About &lt;us&gt;'));
 dre_check($failures, $checks, 'Asset block page links are attribute-escaped paths, not rawurlencoded',
     str_contains($html, 'href="/s/amira/page/about-us"') && !str_contains($html, '%2F'), $html);
+
+$makeAsset = fn(?string $alt, string $name = 'IMG_4210.jpg') => new class($alt, $name) {
+    public function __construct(private ?string $alt, private string $name) {}
+    public function altText() { return $this->alt; }
+    public function name() { return $this->name; }
+};
+$htmlAuthored = $view->render('common/block-layout/asset', ['attachments' => [
+    ['asset' => $makeAsset('Market stall in Bayreuth'), 'page' => null, 'alt_link_title' => '', 'caption' => 'Photo caption'],
+]]);
+dre_check($failures, $checks, 'Asset block preserves authored alt text verbatim',
+    str_contains($htmlAuthored, 'alt="Market stall in Bayreuth"'));
+$htmlUnlabelled = $view->render('common/block-layout/asset', ['attachments' => [
+    ['asset' => $makeAsset(''), 'page' => $page, 'alt_link_title' => '', 'caption' => 'Visible caption'],
+]]);
+dre_check($failures, $checks, 'Asset block emits empty alt when unlabelled instead of repeating the caption or speaking the filename',
+    str_contains($htmlUnlabelled, 'alt=""') && !str_contains($htmlUnlabelled, 'IMG') && !str_contains($htmlUnlabelled, 'Img 4210')
+    && substr_count($htmlUnlabelled, 'Visible caption') === 1, $htmlUnlabelled);
 
 // --- Core search fallback: site pages browse through their own route ------
 $routes = [];

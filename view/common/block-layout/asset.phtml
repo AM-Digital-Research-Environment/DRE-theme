@@ -11,11 +11,11 @@ $escAttr = $this->plugin('escapeHtmlAttr');
         $asset = $attachment['asset'];
         $assetImage = '';
         if ($asset) {
-            $altText = $asset->altText() ?: $attachment['caption'] ?: '';
-            if (!$altText) {
-                $altText = pathinfo($asset->name(), PATHINFO_FILENAME);
-                $altText = ucwords(str_replace(['-', '_'], ' ', $altText));
-            }
+            // Keep authored alt text only: falling back to the caption repeats
+            // .caption right below, falling back to the filename announces raw
+            // file names, and either inside a page link doubles the link name
+            // alongside .link-title (as fixed in media-list.phtml).
+            $altText = trim((string) $asset->altText());
             $assetImage = $this->thumbnail($asset, 'large', ['alt' => $altText]);
         }
         ?>
