@@ -11,6 +11,8 @@ to create.
 
 ## [Unreleased]
 
+## [2.71.0] - 2026-12-28
+
 ### Changed
 
 - **The French catalogue covers every theme setting.** All admin-visible labels, help texts, options, group titles and resource-page region names in `config/theme.ini` are marked for extraction and translated in `language/fr.po`, and `docs/GLOSSARY-FR.md` records that Omeka loads the theme catalogue on site-scoped admin pages as well as public pages.
@@ -1079,7 +1081,8 @@ were also checked in local compiled fixtures at mobile and desktop widths.
 Versions before 2.30.2 are documented in
 [GitHub Releases](https://github.com/AM-Digital-Research-Environment/DRE-theme/releases).
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.70.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.71.0...HEAD
+[2.71.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.70.0...v2.71.0
 [2.70.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.69.0...v2.70.0
 [2.69.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.68.0...v2.69.0
 [2.68.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.67.1...v2.68.0
