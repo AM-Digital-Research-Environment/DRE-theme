@@ -1,0 +1,48 @@
+<?php
+/**
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var \Omeka\Api\Representation\SiteRepresentation|null $site
+ * @var array<string, string> $statPages AMIRA's page slugs, empty on other sites
+ */
+$translate = $this->plugin('translate');
+$configured = trim((string) $this->themeSetting('footer_links'));
+$rows = [];
+if ($configured !== '') {
+    foreach (preg_split('/\R/', $configured) as $line) {
+        if (str_contains($line, '|')) {
+            $rows[] = array_map('trim', explode('|', $line, 2));
+        }
+    }
+} elseif ($statPages) {
+    $rows = [
+        [$translate('Research items'), $statPages['researchItems']],
+        [$translate('Projects'), $statPages['projects']],
+        [$translate('Publications'), $statPages['publications']],
+        [$translate('Access and contact'), (string) $this->themeSetting('access_page_slug', 'access-contact')],
+    ];
+}
+
+// As in the banner, the site's routed base follows its language and hostname.
+// Only a bare page slug gets this treatment. Other destinations need HTTP(S).
+$links = [];
+foreach ($rows as [$label, $target]) {
+    $href = $site && preg_match('/^[\pL\pN_-]+$/uD', $target)
+        ? rtrim($site->url(), '/') . '/page/' . rawurlencode($target)
+        : $this->ValueReader()->safeHref($target);
+    if ($label !== '' && $href !== '') {
+        $links[] = [$label, $href];
+    }
+}
+if (!$links) {
+    return;
+}
+$heading = trim((string) $this->themeSetting('footer_links_heading')) ?: $translate('Explore');
+?>
+<nav class="main-footer__nav" aria-labelledby="footer-links-heading">
+    <h2 id="footer-links-heading"><?php echo $this->escapeHtml($heading); ?></h2>
+    <ul>
+        <?php foreach ($links as [$label, $href]): ?>
+            <li><a href="<?php echo $this->escapeHtmlAttr($href); ?>"><?php echo $this->escapeHtml($label); ?></a></li>
+        <?php endforeach; ?>
+    </ul>
+</nav>

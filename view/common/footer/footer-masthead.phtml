@@ -4,11 +4,9 @@ $escAttr   = $this->plugin('escapeHtmlAttr');
 $translate = $this->plugin('translate');
 
 // --- Brand identity ------------------------------------------------------
-// The site title anchors the footer (mirrors the header/banner), falling back
-// to the DRE's public name if the partial is ever rendered without a site. The
-// "Footer site description" theme setting (CKEditor) overrides the factual
-// default tagline.
-$footerTitle = (isset($site) && $site) ? $site->title() : $translate('Digital Research Environment');
+$pages = $this->SiteChrome()->pages($site ?? null);
+$footerTitle = trim((string) $this->themeSetting('footer_title'))
+    ?: ($site ? $site->title() : $translate('Digital Research Environment'));
 $footerSiteInfo = $this->themeSetting('footer_site_info');
 
 // --- Social networks -----------------------------------------------------
@@ -61,6 +59,7 @@ foreach ($socialNetworks as $network) {
     <div class="main-footer__identity">
         <p class="main-footer__brand"><?php echo $escHtml($footerTitle); ?></p>
 
+        <?php if ($footerSiteInfo || $pages['statPages']) : ?>
         <div class="main-footer__tagline">
             <?php if ($footerSiteInfo) : ?>
                 <?php echo $footerSiteInfo; ?>
@@ -68,6 +67,7 @@ foreach ($socialNetworks as $network) {
                 <p><?php echo $escHtml($translate('Digital collections and research data of the Africa Multiple Cluster of Excellence, University of Bayreuth.')); ?></p>
             <?php endif; ?>
         </div>
+        <?php endif; ?>
 
         <?php if ($socialLinks) : ?>
             <ul class="main-footer__social" aria-label="<?php echo $escAttr($translate('Social media')); ?>">
@@ -84,10 +84,10 @@ foreach ($socialNetworks as $network) {
         <?php endif; ?>
     </div>
 
-    <?php if ($this->themeSetting('footer_show_institutions') ?? true) : ?>
-    <div class="main-footer__institutions">
-        <?php echo $this->partial('common/footer/footer-institutions'); ?>
-    </div>
+    <?php if ($this->themeSetting('footer_show_links') ?? true) : ?>
+        <?php echo $this->partial('common/footer/footer-navigation', ['site' => $site, 'statPages' => $pages['statPages']]); ?>
     <?php endif; ?>
+
+    <?php echo $this->partial('common/footer/footer-institutions'); ?>
 
 </div>

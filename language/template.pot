@@ -100,12 +100,12 @@ msgstr ""
 msgid "A second text link beside the first, e.g. 'Maps, timelines & networks'. Renders only when both this and its label are set."
 msgstr ""
 
-#: config/theme.ini:337
-msgid "A short sentence shown below the title on the home hero."
+#: config/theme.ini:450
+msgid "A short description below the footer title. Only AMIRA uses the Cluster description when this is blank."
 msgstr ""
 
-#: config/theme.ini:448
-msgid "A short tagline shown under the site title in the footer. Leave blank to use the Cluster's default description."
+#: config/theme.ini:337
+msgid "A short sentence shown below the title on the home hero."
 msgstr ""
 
 #: view/common/resource-values.phtml:168
@@ -128,6 +128,7 @@ msgstr ""
 msgid "Access"
 msgstr ""
 
+#: view/common/footer/footer-navigation.phtml:21
 #: view/common/record-access.phtml:69
 msgid "Access and contact"
 msgstr ""
@@ -181,7 +182,7 @@ msgstr ""
 msgid "Actor"
 msgstr ""
 
-#: config/theme.ini:564
+#: config/theme.ini:620
 msgid "Add decorative border to"
 msgstr ""
 
@@ -201,7 +202,7 @@ msgstr ""
 msgid "Advanced item set search"
 msgstr ""
 
-#: view/common/footer/footer-institutions.phtml:23
+#: view/common/footer/footer-institutions.phtml:16
 msgid "Africa Multiple Cluster of Excellence"
 msgstr ""
 
@@ -253,7 +254,7 @@ msgstr ""
 msgid "Artistic director"
 msgstr ""
 
-#: config/theme.ini:568
+#: config/theme.ini:624
 msgid "Assets"
 msgstr ""
 
@@ -357,7 +358,7 @@ msgstr ""
 msgid "Browse records"
 msgstr ""
 
-#: config/theme.ini:596
+#: config/theme.ini:652
 msgid "Browse Settings"
 msgstr ""
 
@@ -385,9 +386,9 @@ msgstr ""
 msgid "Catalogue column heading"
 msgstr ""
 
-#: config/theme.ini:640
-#: config/theme.ini:642
-#: config/theme.ini:644
+#: config/theme.ini:696
+#: config/theme.ini:698
+#: config/theme.ini:700
 msgid "Center"
 msgstr ""
 
@@ -501,7 +502,7 @@ msgstr ""
 msgid "Copy permanent link"
 msgstr ""
 
-#: config/theme.ini:521
+#: config/theme.ini:577
 msgid "Copyright"
 msgstr ""
 
@@ -565,12 +566,12 @@ msgstr ""
 msgid "Details"
 msgstr ""
 
-#: view/common/footer/footer-masthead.phtml:68
+#: view/common/footer/footer-masthead.phtml:67
 msgid "Digital collections and research data of the Africa Multiple Cluster of Excellence, University of Bayreuth."
 msgstr ""
 
 #: helper/SiteChrome.php:204
-#: view/common/footer/footer-masthead.phtml:11
+#: view/common/footer/footer-masthead.phtml:9
 msgid "Digital Research Environment"
 msgstr ""
 
@@ -634,6 +635,10 @@ msgstr ""
 msgid "Enable app install"
 msgstr ""
 
+#: config/theme.ini:473
+msgid "Enter one link per line as Label | page-slug or Label | https://example.org. Leave blank for the four default links on AMIRA or no links on other sites."
+msgstr ""
+
 #: config/field-labels.php:72
 msgid "Episode number"
 msgstr ""
@@ -654,6 +659,10 @@ msgstr ""
 msgid "Everyone"
 msgstr ""
 
+#: view/common/footer/footer-navigation.phtml:39
+msgid "Explore"
+msgstr ""
+
 #: config/amira-pages.php:36
 msgid "Explore the Cluster's featured collections through timelines, image galleries and maps."
 msgstr ""
@@ -670,7 +679,7 @@ msgstr ""
 msgid "Export list"
 msgstr ""
 
-#: config/theme.ini:478
+#: config/theme.ini:534
 msgid "Facebook URL"
 msgstr ""
 
@@ -691,12 +700,24 @@ msgstr ""
 msgid "Footer"
 msgstr ""
 
-#: config/theme.ini:515
+#: config/theme.ini:571
 msgid "Footer Bottom"
 msgstr ""
 
-#: config/theme.ini:446
+#: config/theme.ini:471
+msgid "Footer links"
+msgstr ""
+
+#: config/theme.ini:463
+msgid "Footer links heading"
+msgstr ""
+
+#: config/theme.ini:448
 msgid "Footer site description"
+msgstr ""
+
+#: config/theme.ini:439
+msgid "Footer title"
 msgstr ""
 
 #: view/common/record-linked-data.phtml:27
@@ -743,7 +764,7 @@ msgstr ""
 msgid "Go to the home page"
 msgstr ""
 
-#: config/theme.ini:604
+#: config/theme.ini:660
 #: view/common/browse-layout-toggle.phtml:24
 msgid "Grid"
 msgstr ""
@@ -792,7 +813,7 @@ msgstr ""
 msgid "How much Uni-Grün the masthead carries. Quiet: stone ground, green only on interactive elements. Balanced: the band follows the page surface, with green flag rules and search button (closest to releases before 2.24). Bold: a deep Uni-Grün plate with cream type and a gold rule, in both light and dark — the default, and the only treatment where the band does not inherit its contrast from the page. All three are the same component: only the masthead role tokens change, and all three are checked for AA contrast by the build."
 msgstr ""
 
-#: config/theme.ini:619
+#: config/theme.ini:675
 msgid "How to handle long values for the body property of each resource on the browse page."
 msgstr ""
 
@@ -800,7 +821,7 @@ msgstr ""
 msgid "How to reach the material, and how to reuse what AMIRA publishes."
 msgstr ""
 
-#: config/theme.ini:523
+#: config/theme.ini:579
 msgid "HTML copyright to appear in the footer"
 msgstr ""
 
@@ -824,7 +845,7 @@ msgstr ""
 msgid "In the collection"
 msgstr ""
 
-#: config/theme.ini:496
+#: config/theme.ini:552
 msgid "Instagram URL"
 msgstr ""
 
@@ -927,13 +948,21 @@ msgstr ""
 msgid "latitude"
 msgstr ""
 
-#: config/theme.ini:602
+#: config/theme.ini:658
 msgid "Layout for Browse Pages"
 msgstr ""
 
-#: config/theme.ini:633
-#: config/theme.ini:635
-#: config/theme.ini:637
+#: config/theme.ini:465
+msgid "Leave blank to use “Explore”."
+msgstr ""
+
+#: config/theme.ini:441
+msgid "Leave blank to use the site title."
+msgstr ""
+
+#: config/theme.ini:689
+#: config/theme.ini:691
+#: config/theme.ini:693
 msgid "Left sidebar"
 msgstr ""
 
@@ -945,11 +974,11 @@ msgstr ""
 msgid "Licence of the material"
 msgstr ""
 
-#: config/theme.ini:546
+#: config/theme.ini:602
 msgid "Link text for the privacy link. Leave blank to show the URL itself."
 msgstr ""
 
-#: config/theme.ini:532
+#: config/theme.ini:588
 msgid "Link text for the terms link. Leave blank to show the URL itself."
 msgstr ""
 
@@ -969,11 +998,11 @@ msgstr[1] ""
 msgid "Linked resources"
 msgstr ""
 
-#: config/theme.ini:490
+#: config/theme.ini:546
 msgid "LinkedIn URL"
 msgstr ""
 
-#: config/theme.ini:606
+#: config/theme.ini:662
 #: view/common/browse-layout-toggle.phtml:26
 msgid "List"
 msgstr ""
@@ -1022,7 +1051,7 @@ msgstr ""
 msgid "Masthead note title"
 msgstr ""
 
-#: config/theme.ini:508
+#: config/theme.ini:564
 msgid "Mastodon URL"
 msgstr ""
 
@@ -1030,7 +1059,7 @@ msgstr ""
 msgid "Maximum number of levels to show in the site's top navigation bar. Set to 0 or empty to show all levels."
 msgstr ""
 
-#: config/theme.ini:566
+#: config/theme.ini:622
 #: helper/ResourceTags.php:27
 #: view/common/linked-resources.phtml:30
 #: view/common/resource-page-block-layout/media-list.phtml:9
@@ -1046,7 +1075,7 @@ msgstr ""
 msgid "Media records"
 msgstr ""
 
-#: config/theme.ini:559
+#: config/theme.ini:615
 msgid "Media Settings"
 msgstr ""
 
@@ -1193,6 +1222,10 @@ msgstr ""
 msgid "Open results as a page"
 msgstr ""
 
+#: config/theme.ini:506
+msgid "Optional link for the partner logo."
+msgstr ""
+
 #: config/theme.ini:383
 msgid "Optional short label for a standing note in the masthead's right-hand column, e.g. 'Open access'. Leave blank to hide the note."
 msgstr ""
@@ -1203,6 +1236,10 @@ msgstr ""
 
 #: config/theme.ini:399
 msgid "Optional. Paints the masthead with the diagonal green → gold → braun colour wash used before v2.22. Off by default: the masthead is carried by type, rule and ground (display title, gold flag, catalogue column), and the wash is decorative — it carries no information and had to work behind both a tall hero and a slim strip. On the Bold plate it also sits over an already-pigmented band."
+msgstr ""
+
+#: config/theme.ini:490
+msgid "Optional. Untick “Show institutional marks” to display only this logo."
 msgstr ""
 
 #: view/common/record-access.phtml:134
@@ -1293,6 +1330,18 @@ msgstr ""
 
 #: view/omeka/site/media/show.phtml:21
 msgid "Part of %s"
+msgstr ""
+
+#: config/theme.ini:488
+msgid "Partner logo"
+msgstr ""
+
+#: config/theme.ini:496
+msgid "Partner name"
+msgstr ""
+
+#: config/theme.ini:504
+msgid "Partner website"
 msgstr ""
 
 #: config/theme.ini:115
@@ -1388,11 +1437,11 @@ msgid_plural "principal investigators"
 msgstr[0] ""
 msgstr[1] ""
 
-#: config/theme.ini:544
+#: config/theme.ini:600
 msgid "Privacy Policy Title"
 msgstr ""
 
-#: config/theme.ini:552
+#: config/theme.ini:608
 msgid "Privacy Policy URL"
 msgstr ""
 
@@ -1414,6 +1463,7 @@ msgid "Progressive Web App"
 msgstr ""
 
 #: helper/CollectionStats.php:87
+#: view/common/footer/footer-navigation.phtml:19
 msgid "Projects"
 msgstr ""
 
@@ -1450,6 +1500,7 @@ msgid "Publication type"
 msgstr ""
 
 #: helper/CollectionStats.php:111
+#: view/common/footer/footer-navigation.phtml:20
 msgid "Publications"
 msgstr ""
 
@@ -1554,7 +1605,12 @@ msgstr ""
 msgid "Required for the second link — unlike link 1, it has no fallback label."
 msgstr ""
 
+#: config/theme.ini:498
+msgid "Required to display the partner logo. Used as its alternative text."
+msgstr ""
+
 #: helper/CollectionStats.php:83
+#: view/common/footer/footer-navigation.phtml:18
 msgid "Research items"
 msgstr ""
 
@@ -1572,21 +1628,21 @@ msgstr ""
 msgid "Research team member"
 msgstr ""
 
-#: config/theme.ini:589
+#: config/theme.ini:645
 msgid "Resource Class"
 msgstr ""
 
-#: config/theme.ini:580
+#: config/theme.ini:636
 msgid "Resource Tags"
 msgstr ""
 
-#: config/theme.ini:587
+#: config/theme.ini:643
 msgid "Resource Type"
 msgstr ""
 
-#: config/theme.ini:647
-#: config/theme.ini:649
-#: config/theme.ini:651
+#: config/theme.ini:703
+#: config/theme.ini:705
+#: config/theme.ini:707
 msgid "Right sidebar"
 msgstr ""
 
@@ -1679,11 +1735,11 @@ msgstr ""
 msgid "Selected relationship"
 msgstr ""
 
-#: config/theme.ini:625
+#: config/theme.ini:681
 msgid "Show 4 lines and clip with an ellipsis"
 msgstr ""
 
-#: config/theme.ini:623
+#: config/theme.ini:679
 msgid "Show 4 lines and fade out"
 msgstr ""
 
@@ -1703,11 +1759,15 @@ msgstr ""
 msgid "Show contact info in"
 msgstr ""
 
-#: config/theme.ini:621
+#: config/theme.ini:456
+msgid "Show footer links"
+msgstr ""
+
+#: config/theme.ini:677
 msgid "Show full value"
 msgstr ""
 
-#: config/theme.ini:454
+#: config/theme.ini:479
 msgid "Show institutional marks"
 msgstr ""
 
@@ -1715,15 +1775,15 @@ msgstr ""
 msgid "Show submenu for “%s”"
 msgstr ""
 
-#: config/theme.ini:585
+#: config/theme.ini:641
 msgid "Show tags based on"
 msgstr ""
 
-#: config/theme.ini:471
+#: config/theme.ini:527
 msgid "Show the Africa Multiple Facebook, Instagram and YouTube links in the footer unless a URL below replaces one. Untick for a site that should show only the accounts set below, or none."
 msgstr ""
 
-#: config/theme.ini:469
+#: config/theme.ini:525
 msgid "Show the Cluster's accounts"
 msgstr ""
 
@@ -1731,7 +1791,11 @@ msgstr ""
 msgid "Show the earth-tone wash"
 msgstr ""
 
-#: config/theme.ini:456
+#: config/theme.ini:512
+msgid "Show the globe above the logos"
+msgstr ""
+
+#: config/theme.ini:481
 msgid "Show the University of Bayreuth and Africa Multiple marks in the footer. Untick for partner sites that should not carry those marks."
 msgstr ""
 
@@ -1791,7 +1855,7 @@ msgstr ""
 msgid "Social media"
 msgstr ""
 
-#: config/theme.ini:464
+#: config/theme.ini:520
 msgid "Social Media"
 msgstr ""
 
@@ -1872,11 +1936,11 @@ msgstr ""
 msgid "Television director"
 msgstr ""
 
-#: config/theme.ini:530
+#: config/theme.ini:586
 msgid "Terms Title"
 msgstr ""
 
-#: config/theme.ini:538
+#: config/theme.ini:594
 msgid "Terms URL"
 msgstr ""
 
@@ -1994,11 +2058,11 @@ msgstr ""
 msgid "To install this app, tap the Share button, then “Add to Home Screen”."
 msgstr ""
 
-#: config/theme.ini:608
+#: config/theme.ini:664
 msgid "Toggle (default: grid)"
 msgstr ""
 
-#: config/theme.ini:610
+#: config/theme.ini:666
 msgid "Toggle (default: list)"
 msgstr ""
 
@@ -2034,7 +2098,7 @@ msgstr ""
 msgid "Translator"
 msgstr ""
 
-#: config/theme.ini:617
+#: config/theme.ini:673
 msgid "Truncate Body Property"
 msgstr ""
 
@@ -2042,7 +2106,7 @@ msgstr ""
 msgid "Try again"
 msgstr ""
 
-#: config/theme.ini:484
+#: config/theme.ini:540
 msgid "Twitter URL"
 msgstr ""
 
@@ -2058,7 +2122,7 @@ msgstr ""
 msgid "University"
 msgstr ""
 
-#: view/common/footer/footer-institutions.phtml:16
+#: view/common/footer/footer-institutions.phtml:9
 msgid "University of Bayreuth"
 msgstr ""
 
@@ -2147,7 +2211,7 @@ msgstr ""
 msgid "YouTube playlist"
 msgstr ""
 
-#: config/theme.ini:502
+#: config/theme.ini:558
 msgid "YouTube URL"
 msgstr ""
 

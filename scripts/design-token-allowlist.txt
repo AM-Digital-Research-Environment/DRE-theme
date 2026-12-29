@@ -18,7 +18,7 @@ fontSize  asset/sass/components/navigation/_navigation.scss                     
 fontSize  asset/sass/components/pagination/_resources-pagination.scss             1
 fontSize  asset/sass/utilities/_accessibility.scss                                1
 
-# pxGeometry — 26 file(s), 124 finding(s)
+# pxGeometry — 25 file(s), 118 finding(s)
 pxGeometry  asset/sass/base/elements/_fields.scss                                     3
 pxGeometry  asset/sass/base/elements/_language-tag.scss                               9
 pxGeometry  asset/sass/base/elements/_media.scss                                      4
@@ -30,7 +30,6 @@ pxGeometry  asset/sass/components/blocks/collecting/_collecting.scss            
 pxGeometry  asset/sass/components/blocks/item-with-metadata/_item-with-metadata.scss  12
 pxGeometry  asset/sass/components/blocks/media-embed/_media-embed.scss                4
 pxGeometry  asset/sass/components/blocks/table-of-contents/_table-of-contents.scss    2
-pxGeometry  asset/sass/components/footer/_footer.scss                                 6
 pxGeometry  asset/sass/components/header/_header.scss                                 4
 pxGeometry  asset/sass/components/header/_search.scss                                 15
 pxGeometry  asset/sass/components/hierarchy/_hierarchy.scss                           4

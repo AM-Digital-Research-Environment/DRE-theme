@@ -1,44 +1,72 @@
 <?php
-// Institutional marks — the host university and the cluster it belongs to.
-// Shown on light plaques so the full-colour marks stay legible on the forest
-// footer band in both light and dark mode. Rendered inside the masthead's
-// right-hand column (the wrapping .main-footer__institutions lives there), so
-// this partial emits only the grid. Each mark links out to its home page.
+/** @var \Laminas\View\Renderer\PhpRenderer $this */
 $escAttr   = $this->plugin('escapeHtmlAttr');
 $translate = $this->plugin('translate');
 
-// width/height are the files' intrinsic pixel dimensions: the CSS sizes the
-// marks (height: 34/40px, width: auto), but the attributes give the browser the
-// aspect ratio up front so it reserves the right box and never shifts on load.
-$institutions = [
+$institutions = ($this->themeSetting('footer_show_institutions') ?? true) ? [
     [
-        'file'   => 'bayreuth.webp',
-        'name'   => 'University of Bayreuth', // @translate
+        'src'    => $this->assetUrl('img/bayreuth.webp'),
+        'name'   => $translate('University of Bayreuth'),
         'url'    => 'https://www.uni-bayreuth.de/en',
         'width'  => 1279,
         'height' => 395,
     ],
     [
-        'file'   => 'uni-bayreuth-africa-multiple-logo.webp',
-        'name'   => 'Africa Multiple Cluster of Excellence', // @translate
+        'src'    => $this->assetUrl('img/uni-bayreuth-africa-multiple-logo.webp'),
+        'name'   => $translate('Africa Multiple Cluster of Excellence'),
         'url'    => 'https://www.africamultiple.uni-bayreuth.de/en',
         'width'  => 231,
         'height' => 120,
     ],
-];
-?>
+] : [];
 
-<ul class="main-footer__institution-grid">
+$partner = trim((string) $this->themeSetting('footer_partner_name'));
+if ($partner !== '' && $this->themeSetting('footer_partner_logo')) {
+    $src = $this->themeSettingAssetUrl('footer_partner_logo');
+    if ($src) {
+        $institutions[] = [
+            'src' => $src,
+            'name' => $partner,
+            'url' => $this->ValueReader()->safeHref((string) $this->themeSetting('footer_partner_url')),
+        ];
+    }
+}
+if (!$institutions) {
+    return;
+}
+?>
+<div class="main-footer__institutions">
+    <?php if ($this->themeSetting('footer_show_atlas') ?? true): ?>
+        <svg class="main-footer__atlas" viewBox="0 0 320 116" fill="none" aria-hidden="true" focusable="false">
+            <g stroke="currentColor" transform="rotate(-17 160 148)">
+                <circle cx="160" cy="148" r="132"/>
+                <ellipse cx="160" cy="148" rx="122" ry="132"/>
+                <ellipse cx="160" cy="148" rx="94" ry="132"/>
+                <ellipse cx="160" cy="148" rx="51" ry="132"/>
+                <path d="M160 16V280 M28 148H292 M38 97Q160 129 282 97 M66 55Q160 84 254 55 M109 26Q160 39 211 26"/>
+            </g>
+            <path stroke="currentColor" stroke-dasharray="3 4" d="M7 111Q93 -12 247 70Q286 92 315 71"/>
+            <g class="main-footer__route">
+                <path stroke="currentColor" d="M11 68Q60 117 142 78T307 37"/>
+                <circle cx="57" cy="93.4" r="3"/>
+                <circle cx="142" cy="78" r="4"/>
+                <circle cx="248" cy="43.3" r="3"/>
+            </g>
+        </svg>
+    <?php endif; ?>
+    <ul class="main-footer__institution-grid">
     <?php foreach ($institutions as $org): ?>
         <li class="main-footer__institution">
-            <a href="<?php echo $escAttr($org['url']); ?>"
-                target="_blank" rel="noopener noreferrer"
-                aria-label="<?php echo $escAttr($translate($org['name'])); ?>">
-                <img src="<?php echo $escAttr($this->assetUrl('img/' . $org['file'])); ?>"
-                    alt="<?php echo $escAttr($translate($org['name'])); ?>"
+            <?php if ($org['url']): ?>
+                <a href="<?php echo $escAttr($org['url']); ?>" target="_blank" rel="noopener noreferrer">
+            <?php endif; ?>
+                <img src="<?php echo $escAttr($org['src']); ?>" alt="<?php echo $escAttr($org['name']); ?>"
+                    <?php if (isset($org['width'])): ?>
                     width="<?php echo $org['width']; ?>" height="<?php echo $org['height']; ?>"
+                    <?php endif; ?>
                     loading="lazy" decoding="async" />
-            </a>
+            <?php if ($org['url']): ?></a><?php endif; ?>
         </li>
     <?php endforeach; ?>
-</ul>
+    </ul>
+</div>

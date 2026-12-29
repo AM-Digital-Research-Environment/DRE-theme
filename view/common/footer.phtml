@@ -14,15 +14,12 @@ if (is_array($contactInfo['position'])
 
 ?>
 
-<footer class="main-footer <?php echo $hasContactInfo ? 'has-contact-info' : ''; ?>">
-
-    <?php if ($hasContactInfo) : ?>
-        <?php echo $this->partial('common/footer/footer-contact-info', ['contactInfo' => $contactInfo]); ?>
-    <?php endif; ?>
-
-    <?php // One forest band: an asymmetric masthead over a quiet legal row. ?>
+<footer class="main-footer">
     <div class="main-footer__inner container">
         <?php echo $this->partial('common/footer/footer-masthead', ['site' => $site ?? null]); ?>
+        <?php if ($hasContactInfo) : ?>
+            <?php echo $this->partial('common/footer/footer-contact-info', ['contactInfo' => $contactInfo]); ?>
+        <?php endif; ?>
         <?php echo $this->partial('common/footer/footer-bottom'); ?>
     </div>
 

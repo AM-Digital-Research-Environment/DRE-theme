@@ -11,6 +11,10 @@ to create.
 
 ## [Unreleased]
 
+### Changed
+
+- **Each site can tailor its footer.** The new layout groups the logos under an optional globe and adds a menu beside the site description. AMIRA and its translations get four starting links. Other sites start without the AMIRA description or menu. Editors can set a shorter title, choose the menu heading and links, and add a linked partner logo alongside or instead of the institutional marks.
+
 ## [2.71.0] - 2026-12-28
 
 ### Changed

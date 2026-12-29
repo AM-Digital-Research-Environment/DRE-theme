@@ -72,6 +72,42 @@ dre_check($failures, $checks, 'the institution marks carry their names as alt te
     $x->query('//img[@alt="University of Bayreuth"][@width][@height]')->length === 1);
 dre_check($failures, $checks, 'without contact settings there is no contact band, without legal links no legal list',
     $x->query('//*[contains(@class,"footer-contact-info")]')->length === 0 && $x->query('//ul[@class="main-footer__links"]')->length === 0);
+dre_check($failures, $checks, 'no AMIRA description or links on an unrelated site',
+    $x->query('//nav | //*[@class="main-footer__tagline"]')->length === 0);
+$translatedSite = new class {
+    public function title() { return 'Atlas'; }
+    public function slug() { return 'atlas-fr'; }
+    public function url() { return '/atlas-fr/'; }
+};
+$view->globalSettings['internationalisation_site_groups'] = ['atlas-fr' => ['amira', 'atlas-fr']];
+$view->translations = ['Explore' => 'Explorer', 'Projects' => 'Projets'];
+$x = dre_doc($view->render('common/footer', ['site' => $translatedSite]));
+dre_check($failures, $checks, 'AMIRA translations use their own routed base, translated heading and link labels',
+    $x->query('//nav/h2[text()="Explorer"]')->length === 1 && $x->query('//nav//a')->length === 4
+    && $x->query('//nav//a[@href="/atlas-fr/page/research-projects"][text()="Projets"]')->length === 1);
+$view->translations = [];
+$view->themeSettings = ['footer_show_links' => '0'];
+dre_check($failures, $checks, 'the AMIRA defaults can be disabled',
+    dre_doc($view->render('common/footer', ['site' => $translatedSite]))->query('//nav')->length === 0);
+$view->themeSettings = [
+    'footer_title' => 'Archive <beta>', 'footer_links_heading' => 'Read & reuse',
+    'footer_links' => "About <us> | about\r\nPartner | https://example.test/\nBad | javascript:alert(1)\nNo link\n | page",
+    'footer_show_institutions' => '0', 'footer_show_atlas' => '0',
+    'footer_partner_logo' => 42, 'footer_partner_name' => 'Partner <A>', 'footer_partner_url' => 'javascript:alert(1)',
+];
+$view->callbacks['themeSettingAssetUrl'] = fn($key) => $key === 'footer_partner_logo' ? '/partner.png' : null;
+$x = dre_doc($view->render('common/footer', ['site' => $translatedSite]));
+dre_check($failures, $checks, 'custom links replace the defaults, escape labels and skip malformed and unsafe entries',
+    $x->query('//p[@class="main-footer__brand"]')->item(0)?->textContent === 'Archive <beta>'
+    && $x->query('//nav/h2')->item(0)?->textContent === 'Read & reuse' && $x->query('//nav//a')->length === 2
+    && $x->query('//nav//a[@href="/atlas-fr/page/about"]')->item(0)?->textContent === 'About <us>'
+    && $x->query('//nav//a[@href="https://example.test/"]')->length === 1);
+dre_check($failures, $checks, 'the partner mark works alone, without a globe or unsafe link',
+    $x->query('//li/img[@src="/partner.png"]')->item(0)?->getAttribute('alt') === 'Partner <A>'
+    && $x->query('//img')->length === 1 && $x->query('//*[@class="main-footer__atlas"]')->length === 0);
+$view->callbacks['themeSettingAssetUrl'] = fn() => null;
+dre_check($failures, $checks, 'a deleted partner logo leaves no empty panel',
+    dre_doc($view->render('common/footer', ['site' => $translatedSite]))->query('//*[@class="main-footer__institutions"]')->length === 0);
 $view->themeSettings = ['social_cluster_accounts' => '0', 'footer_show_institutions' => '0'];
 $x = dre_doc($view->render('common/footer', ['site' => $site]));
 dre_check($failures, $checks, 'with the Cluster accounts turned off and no URL set, there is no social list',

@@ -1,6 +1,6 @@
 <?php // Contact details, not headings: as <h6>s they were three empty sections in
       // the outline. <address> marks them as the site's contact information. ?>
-<div class="footer-contact-info container">
+<div class="footer-contact-info">
     <address class="footer-contact-info__content">
         <?php if ($contactInfo['location']) : ?>
             <?php $locationLink = $this->ValueReader()->safeHref((string) ($contactInfo['location_link'] ?? ''), true); ?>

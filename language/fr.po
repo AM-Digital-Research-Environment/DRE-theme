@@ -76,11 +76,11 @@ msgstr "La collection d’un projet."
 msgid "A second text link beside the first, e.g. 'Maps, timelines & networks'. Renders only when both this and its label are set."
 msgstr "Un second lien textuel à côté du premier, par ex. « Cartes, chronologies et réseaux ». Ne s’affiche que lorsque ce lien et son intitulé sont tous deux renseignés."
 
+msgid "A short description below the footer title. Only AMIRA uses the Cluster description when this is blank."
+msgstr "Courte description sous le titre du pied de page. Si ce champ est vide, seule AMIRA affiche la description du Cluster."
+
 msgid "A short sentence shown below the title on the home hero."
 msgstr "Une courte phrase affichée sous le titre dans le bandeau d’accueil."
-
-msgid "A short tagline shown under the site title in the footer. Leave blank to use the Cluster's default description."
-msgstr "Une courte description affichée sous le titre du site dans le pied de page. Laissez vide pour utiliser la description par défaut du Cluster."
 
 msgid "A — Quiet"
 msgstr "A — Discret"
@@ -472,6 +472,9 @@ msgstr "Courriel"
 msgid "Enable app install"
 msgstr "Activer l’installation de l’application"
 
+msgid "Enter one link per line as Label | page-slug or Label | https://example.org. Leave blank for the four default links on AMIRA or no links on other sites."
+msgstr "Saisissez un lien par ligne sous la forme Libellé | identifiant-de-page ou Libellé | https://example.org. Laissez vide pour afficher les quatre liens par défaut sur AMIRA et aucun lien sur les autres sites."
+
 msgid "Episode number"
 msgstr "Numéro d’épisode"
 
@@ -486,6 +489,9 @@ msgstr "Erreur %s"
 
 msgid "Everyone"
 msgstr "Tout le monde"
+
+msgid "Explore"
+msgstr "Explorer"
 
 msgid "Explore the Cluster's featured collections through timelines, image galleries and maps."
 msgstr "Explorez les collections à la une du Cluster à travers des chronologies, des galeries d’images et des cartes."
@@ -517,8 +523,17 @@ msgstr "Pied de page"
 msgid "Footer Bottom"
 msgstr "Bas de pied de page"
 
+msgid "Footer links"
+msgstr "Liens du pied de page"
+
+msgid "Footer links heading"
+msgstr "Titre de la liste de liens"
+
 msgid "Footer site description"
 msgstr "Description du site en pied de page"
+
+msgid "Footer title"
+msgstr "Titre du pied de page"
 
 msgid "Formats"
 msgstr "Formats"
@@ -687,6 +702,12 @@ msgstr "latitude"
 
 msgid "Layout for Browse Pages"
 msgstr "Mise en page des pages de parcours"
+
+msgid "Leave blank to use “Explore”."
+msgstr "Laissez vide pour utiliser « Explorer »."
+
+msgid "Leave blank to use the site title."
+msgstr "Laissez vide pour utiliser le titre du site."
 
 msgid "Left sidebar"
 msgstr "Colonne de gauche"
@@ -877,6 +898,9 @@ msgstr "Ouvrir le menu"
 msgid "Open results as a page"
 msgstr "Ouvrir les résultats dans une page"
 
+msgid "Optional link for the partner logo."
+msgstr "Lien facultatif pour le logo du partenaire."
+
 msgid "Optional short label for a standing note in the masthead's right-hand column, e.g. 'Open access'. Leave blank to hide the note."
 msgstr "Intitulé court facultatif pour une note permanente dans la colonne de droite du bandeau, par ex. « Accès ouvert ». Laissez vide pour masquer la note."
 
@@ -885,6 +909,9 @@ msgstr "Facultatif. Remplace le logo Africa Multiple intégré dans l’en-tête
 
 msgid "Optional. Paints the masthead with the diagonal green → gold → braun colour wash used before v2.22. Off by default: the masthead is carried by type, rule and ground (display title, gold flag, catalogue column), and the wash is decorative — it carries no information and had to work behind both a tall hero and a slim strip. On the Bold plate it also sits over an already-pigmented band."
 msgstr "Facultatif. Applique au bandeau le lavis diagonal vert → or → brun utilisé avant la version 2.22. Désactivé par défaut : le bandeau repose sur la typographie, le filet et le fond (titre, filet doré, colonne du catalogue), et le lavis reste décoratif. Sur l’aplat Affirmé, il se superpose en outre à un fond déjà coloré."
+
+msgid "Optional. Untick “Show institutional marks” to display only this logo."
+msgstr "Facultatif. Décochez « Afficher les logos institutionnels » pour afficher uniquement ce logo."
 
 msgid "or the project’s researchers, listed on this page"
 msgstr "ou les chercheurs et chercheuses du projet, dont la liste figure sur cette page"
@@ -951,6 +978,15 @@ msgstr "Projet parent"
 
 msgid "Part of %s"
 msgstr "Fait partie de %s"
+
+msgid "Partner logo"
+msgstr "Logo du partenaire"
+
+msgid "Partner name"
+msgstr "Nom du partenaire"
+
+msgid "Partner website"
+msgstr "Site web du partenaire"
 
 msgid "Paste a link to the location (e.g. from Google Maps)."
 msgstr "Collez un lien vers le lieu (par ex. depuis Google Maps)."
@@ -1144,6 +1180,9 @@ msgstr "Demander un document et savoir à qui s’adresser"
 msgid "Required for the second link — unlike link 1, it has no fallback label."
 msgstr "Obligatoire pour le second lien — contrairement au lien 1, il n’a pas d’intitulé par défaut."
 
+msgid "Required to display the partner logo. Used as its alternative text."
+msgstr "Obligatoire pour afficher le logo du partenaire. Sert de texte de remplacement."
+
 msgid "Research items"
 msgstr "Documents de recherche"
 
@@ -1243,6 +1282,9 @@ msgstr "Afficher l’aperçu de la collection sur l’accueil"
 msgid "Show contact info in"
 msgstr "Afficher les coordonnées dans"
 
+msgid "Show footer links"
+msgstr "Afficher les liens du pied de page"
+
 msgid "Show full value"
 msgstr "Afficher la valeur complète"
 
@@ -1263,6 +1305,9 @@ msgstr "Afficher les comptes du Cluster"
 
 msgid "Show the earth-tone wash"
 msgstr "Afficher le lavis de teintes terre"
+
+msgid "Show the globe above the logos"
+msgstr "Afficher le globe au-dessus des logos"
 
 msgid "Show the University of Bayreuth and Africa Multiple marks in the footer. Untick for partner sites that should not carry those marks."
 msgstr "Afficher les logos de l’Université de Bayreuth et d’Africa Multiple dans le pied de page. Décocher pour les sites partenaires qui ne doivent pas porter ces logos."
