@@ -11,6 +11,8 @@ to create.
 
 ## [Unreleased]
 
+## [2.72.0] - 2026-12-29
+
 ### Changed
 
 - **Each site can tailor its footer.** The new layout groups the logos under an optional globe and adds a menu beside the site description. AMIRA and its translations get four starting links. Other sites start without the AMIRA description or menu. Editors can set a shorter title, choose the menu heading and links, and add a linked partner logo alongside or instead of the institutional marks.
@@ -1085,7 +1087,8 @@ were also checked in local compiled fixtures at mobile and desktop widths.
 Versions before 2.30.2 are documented in
 [GitHub Releases](https://github.com/AM-Digital-Research-Environment/DRE-theme/releases).
 
-[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.71.0...HEAD
+[Unreleased]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.72.0...HEAD
+[2.72.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.71.0...v2.72.0
 [2.71.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.70.0...v2.71.0
 [2.70.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.69.0...v2.70.0
 [2.69.0]: https://github.com/AM-Digital-Research-Environment/DRE-theme/compare/v2.68.0...v2.69.0
