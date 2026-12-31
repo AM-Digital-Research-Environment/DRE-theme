@@ -378,6 +378,10 @@ a.site-banner__entry {
     border: 1px solid var(--masthead-field-border);
     border-radius: var(--radius-md);
 
+    // Under $md the form is a column (below), where `flex: 1` sets the height,
+    // to nothing: the field was half as tall as its button.
+    @include bp-down($md) { flex: none; }
+
     &::placeholder { color: var(--ink-subtle); }
 
     &:focus-visible {

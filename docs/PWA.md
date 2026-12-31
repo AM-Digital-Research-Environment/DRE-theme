@@ -26,7 +26,9 @@ metas.
 ## Why a runtime `blob:` manifest, not a static file
 
 The manifest has to carry **per-site** values — `name` (site title), `short_name`,
-and `start_url`/`scope`/`id` (the site base, e.g. `https://…/amira/`). A theme
+`start_url`/`scope` (the site's address, e.g. `https://…/amira`; Omeka answers
+none with a slash at its end) and `id` (the same with the slash, which only
+identifies the app and stays as installed copies know it). A theme
 can serve static assets but **cannot register an Omeka route**, so it can’t expose
 a real `…/manifest.webmanifest` endpoint that varies by site, and a single static
 file couldn’t hold the right values anyway.

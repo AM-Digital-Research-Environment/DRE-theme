@@ -24,7 +24,8 @@
  * stays brand-agnostic and needs no rebuild when the palette is tuned.
  *
  * It also takes the viewer's own hidden <h1> ("Mirador viewer") down a level:
- * the page's one level-one heading is the record's title.
+ * the page's one level-one heading is the record's title. And it gives the
+ * wheel back to the page, which the viewer otherwise keeps for zooming.
  *
  * Loaded deferred in <head> (resource-page-block-layout/mirador.phtml), after
  * dre-token-bridge.js and before the body's utils.js, so it uses DRETokens and
@@ -75,6 +76,23 @@
         }).length === ids.length;
     }
 
+    // OpenSeadragon zooms on every turn of the wheel, so a page being scrolled
+    // stopped at the viewer. As on the site's maps, the wheel is the page's
+    // unless Ctrl or Cmd is held; in full screen there is no page to scroll.
+    const freed = new WeakSet();
+    function freeWheel() {
+        Object.keys(window.miradors || {}).forEach((id) => {
+            const container = document.getElementById(id);
+            if (!container || freed.has(container)) return;
+            freed.add(container);
+            container.addEventListener('wheel', (event) => {
+                if (!event.ctrlKey && !event.metaKey && !document.fullscreenElement) {
+                    event.stopPropagation();
+                }
+            }, { capture: true, passive: true });
+        });
+    }
+
     // A viewer is ready once the module has reassigned its config object to the
     // Mirador.viewer() return value, which exposes `.store`.
     function viewersReady() {
@@ -88,6 +106,7 @@
     const MAX_TRIES = 100; // ~15s at 150ms
     function syncWhenReady() {
         applyToAll(currentTheme());
+        freeWheel();
         const settled = demoteHeadings() && viewersReady();
         if (!settled && tries++ < MAX_TRIES) {
             window.setTimeout(syncWhenReady, 150);

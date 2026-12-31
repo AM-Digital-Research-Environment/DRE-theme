@@ -55,6 +55,10 @@
         grid-template-columns: var(--label-col) minmax(0, 1fr);
         column-gap: var(--space-6);
         align-items: baseline;
+
+        // A logo stands on the baseline and lifts the name beside it: the
+        // label sat 26 pixels below that name.
+        &:has(dd img) { align-items: center; }
     }
 
     dt {

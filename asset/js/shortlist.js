@@ -18,13 +18,18 @@
             return url.origin === location.origin && /^https?:$/.test(url.protocol) ? url.href : null;
         } catch (_) { return null; }
     }
+    // A record has a page on every site ("/amira/item/5", "/s/amira-fr/item/5"):
+    // its own id, not the page's address, says whether it is saved.
+    function identity(url) {
+        return new URL(url).pathname.match(/\/(?:item|item-set|media)\/\d+$/)?.[0] ?? url;
+    }
     function normalize(data) {
         if (data?.version !== 1 || !Array.isArray(data.records)) return [];
         const unique = new Map();
         data.records.slice(0, limit).forEach(record => {
             const url = safeUrl(record?.url);
             if (!url || typeof record?.title !== 'string') return;
-            unique.set(url, { url, title: record.title.slice(0, 2000),
+            unique.set(identity(url), { url, title: record.title.slice(0, 2000),
                 citation: typeof record.citation === 'string' ? record.citation.slice(0, 20000) : '',
                 style: typeof record.style === 'string' ? record.style.slice(0, 100) : '',
                 downloads: Array.isArray(record.downloads) ? record.downloads.slice(0, 10)
@@ -98,13 +103,13 @@
         if (changed) persist(false);
     }
     function syncButtons() {
-        const saved = new Set(records.map(record => record.url));
+        const saved = new Set(records.map(record => identity(record.url)));
         document.querySelectorAll('[data-shortlist-save]').forEach(button => {
             const url = safeUrl(button.dataset.url);
             if (!url) return;
             button.hidden = false;
             // A toggle keeps one name; only its pressed state changes.
-            button.setAttribute('aria-pressed', String(saved.has(url)));
+            button.setAttribute('aria-pressed', String(saved.has(identity(url))));
         });
         document.querySelectorAll('[data-shortlist-count]').forEach(node => { node.textContent = records.length; });
     }
@@ -162,7 +167,7 @@
         const url = safeUrl(button.dataset.url);
         if (!url) return;
         read();
-        const index = records.findIndex(record => record.url === url);
+        const index = records.findIndex(record => identity(record.url) === identity(url));
         if (index >= 0) records.splice(index, 1);
         else {
             if (records.length >= limit) {

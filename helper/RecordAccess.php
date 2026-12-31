@@ -166,9 +166,7 @@ final class RecordAccess extends AbstractHelper
         // team is: with no team and no override the theme does not know who
         // answers, and for an external collection the holder may well be the
         // right address.
-        $holders = $contact['source'] === 'team'
-            ? array_merge($this->linkedTitles($resource, 'dcterms:provenance', true), $this->linkedTitles($resource, 'marcrel:rps', true))
-            : [];
+        $holders = $contact['source'] === 'team' ? $this->holders($resource) : [];
 
         $record = $common + [
             'kind' => 'record',
@@ -180,7 +178,7 @@ final class RecordAccess extends AbstractHelper
             'contacts' => $contact['contacts'],
             'pis' => $contact['pis'],
             'researchers' => $contact['researchers'],
-            'holders' => array_values(array_unique(array_column($holders, 'label'))),
+            'holders' => $holders,
             'links' => $this->links($resource),
             'hasMedia' => $this->hasMedia($resource),
         ];
@@ -419,7 +417,7 @@ final class RecordAccess extends AbstractHelper
         $collect = function (string $term, bool $staffPages = false) use ($projects): array {
             $out = [];
             foreach ($projects as $project) {
-                foreach ($this->linkedTitles($project, $term, false, $staffPages) as $person) {
+                foreach ($this->linkedTitles($project, $term, $staffPages) as $person) {
                     $out[$person['label']] = $person;
                 }
             }
@@ -441,6 +439,29 @@ final class RecordAccess extends AbstractHelper
     }
 
     /**
+     * The institutions a record says keep the material, by name. A current
+     * location can also be the country or town the material is in, which keeps
+     * nothing and answers nobody.
+     *
+     * @param \Omeka\Api\Representation\AbstractResourceEntityRepresentation $resource
+     * @return list<string>
+     */
+    private function holders($resource): array
+    {
+        $names = [];
+        foreach (['dcterms:provenance', 'marcrel:rps'] as $term) {
+            foreach (ValueReader::values($resource, $term) as $value) {
+                $entry = ValueReader::entry($value, true);
+                $class = $entry && $entry['resource'] ? $entry['resource']->resourceClass() : null;
+                if ($entry && !($class && $class->term() === 'dcterms:Location')) {
+                    $names[] = $entry['label'];
+                }
+            }
+        }
+        return array_values(array_unique($names));
+    }
+
+    /**
      * Labels (and record links) of a property's values, as
      * ValueReader::entries() reads them. With $staffPages, a linked item's
      * staff page rides along as `staffPage`.
@@ -448,7 +469,7 @@ final class RecordAccess extends AbstractHelper
      * @param \Omeka\Api\Representation\AbstractResourceEntityRepresentation $resource
      * @return list<Person>
      */
-    private function linkedTitles($resource, string $term, bool $linksOnly = false, bool $staffPages = false): array
+    private function linkedTitles($resource, string $term, bool $staffPages = false): array
     {
         $extra = null;
         if ($staffPages) {
@@ -458,7 +479,7 @@ final class RecordAccess extends AbstractHelper
             };
         }
         /** @var list<Person> $people */
-        $people = ValueReader::entries($resource, $term, $linksOnly, $extra);
+        $people = ValueReader::entries($resource, $term, false, $extra);
         return $people;
     }
 

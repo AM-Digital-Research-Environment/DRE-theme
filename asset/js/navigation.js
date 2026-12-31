@@ -52,7 +52,9 @@
 
     function getFocusableElements(container) {
         return Array.from(container.querySelectorAll(
-            '.main-navigation__toggle, #menu-backer, .language-switcher a, .in-viewport > li > a'
+            // The drawer's list of languages only: the header's own switcher is
+            // hidden here, and a trap that comes round to it goes nowhere.
+            '.main-navigation__toggle, #menu-backer, .language-switcher--list a, .in-viewport > li > a'
         )).filter(el => el.tabIndex >= 0 && !el.inert && el.getAttribute('aria-hidden') !== 'true');
     }
 
