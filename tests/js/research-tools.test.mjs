@@ -331,6 +331,22 @@ test('CSV export starts with a UTF-8 byte-order mark and neutralises formulas', 
     w.close();
 });
 
+test('a record saved on one site is saved on its translation, and is removed there too', () => {
+    const d = shortlistFixture(), w = d.window;
+    const button = w.document.querySelector('[data-shortlist-save]');
+    button.dataset.url = '/s/amira-fr/item/5';
+    w.localStorage.setItem('dre-research-shortlist-v1', JSON.stringify({version: 1, records: [
+        {title: 'In English', url: '/amira/item/5'}, {title: 'Another', url: '/amira/item/55'}, {title: 'A set', url: '/amira/item-set/5'},
+    ]}));
+    w.eval(source('utils.js'));w.eval(source('shortlist.js'));
+    const saved = () => [...w.document.querySelectorAll('[data-shortlist-list] li')].length;
+    assert.equal(button.getAttribute('aria-pressed'), 'true');
+    assert.equal(saved(), 3);
+    button.click();
+    assert.equal(button.getAttribute('aria-pressed'), 'false');
+    assert.equal(saved(), 2);
+    w.close();
+});
 test('saving keeps one accessible name and changes only the pressed state', () => {
     const d = shortlistFixture(), w = d.window;
     const button = w.document.querySelector('[data-shortlist-save]');

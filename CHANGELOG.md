@@ -18,6 +18,7 @@ to create.
 - **Tab moves on from the last link of the phone menu.** It stuck there on sites with more than one language.
 - **The installed app opens on the site's home page.** It started at an address ending in a slash (`/amira/`), which Omeka answers with "not found".
 - **The home page's search field has its full height on phones,** 48 pixels instead of 24.
+- **A record saved in one language is saved in the other.** The French page offered to save it again and the list then held it twice.
 
 ## [2.72.0] - 2026-12-29
 
