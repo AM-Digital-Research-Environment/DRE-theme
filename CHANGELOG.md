@@ -11,6 +11,10 @@ to create.
 
 ## [Unreleased]
 
+### Fixed
+
+- **The access panel no longer names a country or town as the keeper of the material.** Records whose current location is a place read "Not Germany: it keeps the material but does not handle access requests".
+
 ## [2.72.0] - 2026-12-29
 
 ### Changed

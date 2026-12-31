@@ -49,10 +49,13 @@ $project->values = [
     'dcterms:temporal' => [new ThemeTestValue('2020-01-01/2023-12-31', 'numeric:interval')],
 ];
 
+$country = new AccessTestResource('Germany', 8000);
+$country->classTerm = 'dcterms:Location';
+
 $record = new AccessTestResource('Painting <untitled>', 8698);
 $record->values = [
     'dcterms:isPartOf' => [access_link($project)],
-    'dcterms:provenance' => [access_link($holder), new ThemeTestValue('Germany')],
+    'dcterms:provenance' => [access_link($holder), access_link($country), new ThemeTestValue('Bayreuth')],
     'dre:collectionUrl' => [new ThemeTestValue('https://collections.uni-bayreuth.de/de/item/1', 'uri')],
     'fabio:hasURL' => [
         new ThemeTestValue('https://www.example.org/archive', 'uri'),
@@ -86,7 +89,7 @@ dre_check($failures, $checks, 'the project is named and linked', $access['projec
 dre_check($failures, $checks, 'the contact is the project team: its PI', $access['contactSource'] === 'team' && $access['pis'][0]['label'] === 'Vierke, Ulf');
 dre_check($failures, $checks, 'and its researchers, the PI not repeated among them',
     count($access['researchers']) === 6 && !in_array('Vierke, Ulf', array_column($access['researchers'], 'label'), true));
-dre_check($failures, $checks, 'only a LINKED holding institution is named as not the contact', $access['holders'] === ['Iwalewahaus Bayreuth']);
+dre_check($failures, $checks, 'only a LINKED holding institution, not a place, is named as not the contact', $access['holders'] === ['Iwalewahaus Bayreuth']);
 dre_check($failures, $checks, 'the default mailbox is the DRE', $access['email'] === RecordAccess::DEFAULT_EMAIL);
 dre_check($failures, $checks, 'a record with media is flagged', $access['hasMedia'] === true);
 $labels = array_column($access['links'], 'label', 'href');
