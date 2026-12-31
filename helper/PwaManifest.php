@@ -18,9 +18,10 @@ final class PwaManifest extends AbstractHelper
         if ($pwaEnabled) {
             try {
                 $slug = $site->slug();
-                // Absolute site base with a trailing slash — used verbatim for id /
-                // start_url / scope (scope must be a prefix of start_url).
-                $siteBase = rtrim((string) $view->url('site', ['site-slug' => $slug], ['force_canonical' => true]), '/') . '/';
+                // The site's address as Omeka answers it, without a slash at the
+                // end: with one it is a 404, and the installed app opened on that.
+                // scope has to be a prefix of start_url, so it takes none either.
+                $siteUrl = rtrim((string) $view->url('site', ['site-slug' => $slug], ['force_canonical' => true]), '/');
 
                 $pwaShortName = trim((string) $view->themeSetting('pwa_short_name', ''));
                 if ($pwaShortName === '') {
@@ -71,11 +72,13 @@ final class PwaManifest extends AbstractHelper
                 }
 
                 $pwaManifest = [
-                    'id' => $siteBase,
+                    // Never opened, only compared: the slash stays, so that an app
+                    // installed before is still the same app.
+                    'id' => $siteUrl . '/',
                     'name' => $site->title(),
                     'short_name' => $pwaShortName,
-                    'start_url' => $siteBase,
-                    'scope' => $siteBase,
+                    'start_url' => $siteUrl,
+                    'scope' => $siteUrl,
                     'display' => 'standalone',
                     'display_override' => ['standalone', 'minimal-ui'],
                     // theme_color / background_color from the light surface tokens
