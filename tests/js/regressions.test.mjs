@@ -168,6 +168,27 @@ test('Mirador’s own h1 is taken down a level, whenever it mounts, and the page
     assert.equal(queue.length, 0, 'and it stops looking');
     d.window.close();
 });
+test('the wheel over a Mirador image scrolls the page, and zooms with Ctrl or Cmd or in full screen', () => {
+    const d = dom('<body><div id="viewer"><canvas></canvas></div></body>');
+    const queue = [];
+    d.window.setTimeout = callback => queue.push(callback);
+    d.window.miradors = {viewer: {store: {dispatch() {}}}};
+    d.window.eval(source('mirador-theme.js'));
+    d.window.dispatchEvent(new d.window.Event('load'));
+    queue.shift()();
+    const canvas = d.window.document.querySelector('canvas');
+    let zooms = 0;
+    canvas.addEventListener('wheel', () => { zooms++; });
+    const wheel = init => canvas.dispatchEvent(new d.window.WheelEvent('wheel', {bubbles: true, ...init}));
+    wheel({});
+    assert.equal(zooms, 0, 'the viewer never hears a plain wheel');
+    wheel({ctrlKey: true}); wheel({metaKey: true});
+    assert.equal(zooms, 2);
+    Object.defineProperty(d.window.document, 'fullscreenElement', {value: canvas});
+    wheel({});
+    assert.equal(zooms, 3);
+    d.window.close();
+});
 test('token bridge follows explicit preferences and supports unsubscribe', async () => {
     const d = dom('<body data-theme="light"></body>');
     d.window.matchMedia = () => ({matches:true});

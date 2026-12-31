@@ -299,11 +299,10 @@
     // screen, so cap the grid at roughly one screenful and let it scroll in
     // place: the filters above and the pager below stay within reach. Short
     // pages sit under the cap and never scroll. The block padding keeps card shadows
-    // and focus rings off the clipping edge; overscroll-behavior stops the page
-    // from scrolling on when the list bottoms out.
+    // and focus rings off the clipping edge. No overscroll-behavior: it holds
+    // the wheel even over a list too short to scroll, and the page stops there.
     max-height: clamp(28rem, 62vh, 44rem);
     overflow-y: auto;
-    overscroll-behavior: contain;
     padding: var(--space-2) var(--space-1);
 
     // A quiet, always-visible scrollbar is the scroll affordance — no fade
