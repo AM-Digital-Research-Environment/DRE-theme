@@ -19,6 +19,7 @@ to create.
 - **The installed app opens on the site's home page.** It started at an address ending in a slash (`/amira/`), which Omeka answers with "not found".
 - **The home page's search field has its full height on phones,** 48 pixels instead of 24.
 - **A record saved in one language is saved in the other.** The French page offered to save it again and the list then held it twice.
+- **Small corrections.** A label beside a logo lines up with the name; the citation panel stays in place only in windows tall enough to show all of it; a card's picture and title are one stop for the keyboard and one link for a screen reader, not two.
 
 ## [2.72.0] - 2026-12-29
 

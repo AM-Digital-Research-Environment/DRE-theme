@@ -17,7 +17,7 @@ const THEME_ROOT = resolve(import.meta.dirname, '..', '..');
 
 export const SIBLINGS = {
   search: ['DRESearch', 'DRE-Search'],
-  visualizations: ['DREVisualizations'],
+  visualizations: ['DREVisualizations', 'DRE-Visualizations'],
   linkedData: ['DRE-LinkedData'],
   seo: ['DRE-SEO'],
   siteUrls: ['DRE-SiteUrls'],

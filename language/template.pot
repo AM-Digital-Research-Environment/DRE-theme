@@ -23,8 +23,8 @@ msgstr[1] ""
 msgid "[%1$s] Access request: project %2$s: %3$s"
 msgstr ""
 
-#: helper/RecordAccess.php:201
-#: helper/RecordAccess.php:275
+#: helper/RecordAccess.php:199
+#: helper/RecordAccess.php:273
 msgid "[%1$s] Access request: record %2$s: %3$s"
 msgstr ""
 
@@ -32,8 +32,8 @@ msgstr ""
 msgid "[%1$s] Correction to project %2$s: %3$s"
 msgstr ""
 
-#: helper/RecordAccess.php:194
-#: helper/RecordAccess.php:270
+#: helper/RecordAccess.php:192
+#: helper/RecordAccess.php:268
 msgid "[%1$s] Correction to record %2$s: %3$s"
 msgstr ""
 
@@ -41,7 +41,7 @@ msgstr ""
 msgid "[AMIRA] Access request: project %1$s: %2$s"
 msgstr ""
 
-#: helper/RecordAccess.php:200
+#: helper/RecordAccess.php:198
 msgid "[AMIRA] Access request: record %1$s: %2$s"
 msgstr ""
 
@@ -49,7 +49,7 @@ msgstr ""
 msgid "[AMIRA] Correction to project %1$s: %2$s"
 msgstr ""
 
-#: helper/RecordAccess.php:193
+#: helper/RecordAccess.php:191
 msgid "[AMIRA] Correction to record %1$s: %2$s"
 msgstr ""
 
@@ -334,7 +334,7 @@ msgstr ""
 msgid "Breadcrumb"
 msgstr ""
 
-#: helper/PwaManifest.php:58
+#: helper/PwaManifest.php:59
 msgid "Browse"
 msgstr ""
 
@@ -362,7 +362,7 @@ msgstr ""
 msgid "Browse Settings"
 msgstr ""
 
-#: helper/PwaManifest.php:57
+#: helper/PwaManifest.php:58
 msgid "Browse the collection"
 msgstr ""
 
@@ -1548,7 +1548,7 @@ msgstr ""
 msgid "Reason: %s"
 msgstr ""
 
-#: helper/RecordAccess.php:382
+#: helper/RecordAccess.php:380
 msgid "Record: %s"
 msgstr ""
 
@@ -1670,8 +1670,8 @@ msgstr ""
 msgid "Screenwriter"
 msgstr ""
 
-#: helper/PwaManifest.php:63
 #: helper/PwaManifest.php:64
+#: helper/PwaManifest.php:65
 #: view/common/banner.phtml:111
 #: view/common/dre-search-redirect.phtml:34
 #: view/common/error-page.phtml:52
@@ -1892,11 +1892,11 @@ msgstr ""
 msgid "Sponsor"
 msgstr ""
 
-#: helper/RecordAccess.php:488
+#: helper/RecordAccess.php:509
 msgid "staff page"
 msgstr ""
 
-#: helper/RecordAccess.php:487
+#: helper/RecordAccess.php:508
 msgid "Staff page of %s"
 msgstr ""
 
@@ -2164,14 +2164,14 @@ msgid "Vocalist"
 msgstr ""
 
 #: helper/RecordAccess.php:151
-#: helper/RecordAccess.php:195
-#: helper/RecordAccess.php:271
+#: helper/RecordAccess.php:193
+#: helper/RecordAccess.php:269
 msgid "What should be corrected or improved?"
 msgstr ""
 
 #: helper/RecordAccess.php:158
-#: helper/RecordAccess.php:202
-#: helper/RecordAccess.php:276
+#: helper/RecordAccess.php:200
+#: helper/RecordAccess.php:274
 msgid "What would you like to access, and for what purpose?"
 msgstr ""
 

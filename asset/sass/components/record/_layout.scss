@@ -92,7 +92,7 @@
         // slide underneath a pinned one; and only on screens tall enough to
         // hold it.
         > .record-apparatus:last-child {
-            @media (min-height: 40rem) {
+            @media (min-height: 45rem) {
                 position: sticky;
                 // Clear the sticky header, then breathe; follow it up when it
                 // slides away. Derived, so a header height change moves the

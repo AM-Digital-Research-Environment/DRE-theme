@@ -52,7 +52,9 @@ $classes = [$typeClass, 'resource'];
 
     <?php if ('' !== $thumbnail): ?>
         <div class="resource__thumbnail">
-            <?php echo $resource->linkRaw($thumbnail); ?>
+            <?php // The title below is the same link, with a name: one stop for
+            // the keyboard and one announcement, the picture still a target.
+            echo $resource->linkRaw($thumbnail, null, $showHeading ? ['tabindex' => '-1', 'aria-hidden' => 'true'] : []); ?>
         </div>
     <?php endif; ?>
 
