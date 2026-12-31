@@ -414,6 +414,10 @@ test('on a small screen the drawer carries the languages, within reach of the ke
     await expect(french).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(page.getByRole('navigation', {name:'Mobile navigation'}).getByRole('link', {name:'Research', exact:true})).toBeFocused();
+    // Past the last link the focus comes round to the languages again.
+    const reached = () => french.evaluate(node => node === document.activeElement);
+    for (let tabs = 0; tabs < 8 && !await reached(); tabs++) await page.keyboard.press('Tab');
+    await expect(french).toBeFocused();
 });
 test('without JavaScript the languages show as links in the header', async ({browser}) => {
     const context = await browser.newContext({javaScriptEnabled:false, viewport:{width:1280,height:850}});

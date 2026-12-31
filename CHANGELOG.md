@@ -15,6 +15,7 @@ to create.
 
 - **The access panel no longer names a country or town as the keeper of the material.** Records whose current location is a place read "Not Germany: it keeps the material but does not handle access requests".
 - **Scrolling no longer stops at the linked records or the image viewer.** The mouse wheel did nothing over either. Over an image it now scrolls the page, and zooms with Ctrl or Cmd held or in full screen, as on the maps.
+- **Tab moves on from the last link of the phone menu.** It stuck there on sites with more than one language.
 
 ## [2.72.0] - 2026-12-29
 
